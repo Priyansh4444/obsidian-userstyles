@@ -1,33 +1,48 @@
 /* ==UserStyle==
 @name         Google Search Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.3
+@version      1.0.4
 @description  Pure black Google Search, Homepage, and AI Mode with T3 Code-style glass surfaces and calm corners.
 ==/UserStyle== */
 
 @-moz-document regexp("https?://www\\.google\\.(com|co\\.[a-z]{2}|com\\.[a-z]{2}|[a-z]{2})/(webhp|search|imghp|videohp|\\?.*|$).*") {
   /* Pure black base and neutral dark tokens whenever Google Dark Theme (data-dt="1") is active. */
-  html:has(> body[data-dt="1"]) {
+  html:has(> body[data-dt="1"]),
+  body[data-dt="1"] {
     color-scheme: dark;
     --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
     --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
     --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.08);
     --EpFNW: #000000 !important;
     --ZXiaGf: #000000 !important;
+    --xhUGwc: #000000 !important;
     --YaIeMb: #080808 !important;
-    --XKMDxc: #0a0a0a !important;
+    --XKMDxc: #121212 !important;
     --DEeStf: #0a0a0a !important;
+    --cIehld: #0a0a0a !important;
+    --PBxOKe: #0a0a0a !important;
     --Ijc2tf: #0e0e0e !important;
     --TSWZIb: #0e0e0e !important;
-    --aYn2S: #101010 !important;
-    --BRLwE: #161616 !important;
-    --Lm570b: #1a1a1a !important;
+    --ZEpPmd: #101010 !important;
+    --NoaQW: #101010 !important;
+    --aYn2S: #121212 !important;
+    --BRLwE: #141414 !important;
+    --vZe0jb: #141414 !important;
+    --QWaaaf: #161616 !important;
+    --nwXobb: #161616 !important;
+    --Lm570b: #181818 !important;
     --JclFj: rgb(255 255 255 / 0.10) !important;
     --ONhrGd: rgb(255 255 255 / 0.10) !important;
     --Yi4Nb: rgb(255 255 255 / 0.10) !important;
+    --Aqn7xd: rgb(255 255 255 / 0.10) !important;
+    --kloG3: rgb(255 255 255 / 0.08) !important;
+    --gS5jXb: rgb(255 255 255 / 0.08) !important;
+    --mXZkqc: rgb(255 255 255 / 0.08) !important;
     --D9aNi: rgb(255 255 255 / 0.06) !important;
     --gVUKcd: rgb(0 0 0 / 0.72) !important;
     --qdHZF: rgb(0 0 0 / 0.72) !important;
+    --lhs-selected-background-color: rgb(255 255 255 / 0.055) !important;
+    --lhs-hover-background-color: rgb(255 255 255 / 0.035) !important;
   }
 
   html:has(> body[data-dt="1"]),
@@ -62,25 +77,29 @@
     border-bottom-color: rgb(255 255 255 / 0.06) !important;
   }
 
-  /* Main search bar: frosted obsidian glass with calm corners. */
+  /* Main search bar: YouTube-style 12px matte glass field with crisp rim. */
   body[data-dt="1"] .RNNXgb {
-    background-color: #0c0c0c !important;
-    background-image: var(--oled-sheen) !important;
+    background-color: #121212 !important;
+    background-image: none !important;
     border: 0 !important;
-    border-radius: 16px !important;
+    border-radius: 12px !important;
     box-shadow: var(--oled-rim) !important;
   }
 
-  body[data-dt="1"] .RNNXgb:hover,
+  body[data-dt="1"] .RNNXgb:hover {
+    background-color: #151515 !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+
   body[data-dt="1"].emcav .RNNXgb,
   body[data-dt="1"] .emcav .RNNXgb,
   body[data-dt="1"] .RNNXgb:focus-within {
-    background-color: #101010 !important;
-    box-shadow: var(--oled-rim-strong), 0 12px 32px -10px rgb(0 0 0 / 0.85) !important;
+    background-color: #0e0e0e !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14), 0 12px 32px -10px rgb(0 0 0 / 0.85) !important;
   }
 
   body[data-dt="1"] .emcav .RNNXgb {
-    border-radius: 16px 16px 0 0 !important;
+    border-radius: 12px 12px 0 0 !important;
   }
 
   body[data-dt="1"] .RNNXgb :is(.SDkEP, .dRYYxd, .ywK6Rd, .plR5qb) {
@@ -89,14 +108,14 @@
 
   body[data-dt="1"] .RNNXgb .bvUkz,
   body[data-dt="1"] .RNNXgb .plR5qb {
-    background-color: #161616 !important;
+    background-color: #141414 !important;
     box-shadow: var(--oled-rim) !important;
     border-radius: 10px !important;
   }
 
   body[data-dt="1"] .RNNXgb .plR5qb:hover,
   body[data-dt="1"] .RNNXgb .plR5qb:hover .bvUkz {
-    background-color: #202020 !important;
+    background-color: #1e1e1e !important;
   }
 
   /* Autocomplete suggestions panel. */
@@ -106,12 +125,12 @@
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
     backdrop-filter: blur(28px) saturate(1.4);
     border: 0 !important;
-    border-radius: 0 0 16px 16px !important;
+    border-radius: 0 0 12px 12px !important;
     box-shadow: var(--oled-rim-strong), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
   }
 
   body[data-dt="1"] .sbhl {
-    background-color: rgb(255 255 255 / 0.07) !important;
+    background-color: rgb(255 255 255 / 0.05) !important;
     border-radius: 8px !important;
   }
 
@@ -162,14 +181,57 @@
     background-color: transparent !important;
   }
 
-  body[data-dt="1"] :is(.vDOt8c, .Ql6Csf, .N4Jf1d) {
-    background-color: #141414 !important;
+  body[data-dt="1"] :is(.vDOt8c, .Ql6Csf, .niO4u.KnB5rb, .bKxaof, .eGAasd, .cEme7d, .t1Pcf, .wVj4w) {
+    background-color: #121212 !important;
+    background-image: var(--oled-sheen) !important;
     box-shadow: var(--oled-rim) !important;
     border-radius: 8px !important;
   }
 
-  body[data-dt="1"] .N4Jf1d {
-    border-radius: 9999px !important;
+  html:has(> body[data-dt="1"]) body[data-dt="1"] .N4Jf1d {
+    --XKMDxc: #121212 !important;
+    background-color: #121212 !important;
+    background-image: var(--oled-sheen) !important;
+    box-shadow: var(--oled-rim) !important;
+    border-radius: 10px !important;
+    transition: none !important;
+  }
+
+  html:has(> body[data-dt="1"]) body[data-dt="1"] .N4Jf1d:hover {
+    background-color: #1a1a1a !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+
+  body[data-dt="1"] .U0Yrcf {
+    background-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  body[data-dt="1"] .eFSEae {
+    background-color: #070707 !important;
+    border-color: rgb(255 255 255 / 0.08) !important;
+    border-radius: 16px !important;
+  }
+
+  body[data-dt="1"] .WsAdTd.epzRm {
+    background-color: #101010 !important;
+    box-shadow: var(--oled-rim) !important;
+    border-radius: 14px !important;
+  }
+
+  body[data-dt="1"] :is(.BSFG4e, .Vk1lqb) {
+    border-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  body[data-dt="1"] :is(th.BSFG4e, td.Vk1lqb:first-child) {
+    background-color: #0a0a0a !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc.u7hiGb .DJ8aee {
+    background-color: #ffffff !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc.u7hiGb svg {
+    color: #000000 !important;
   }
 
   body[data-dt="1"] .e3RQ5d {
@@ -177,26 +239,32 @@
   }
 
   body[data-dt="1"] .G8GJkb {
-    background-color: #0b0b0b !important;
-    background-image: var(--oled-sheen) !important;
+    background-color: #121212 !important;
+    background-image: none !important;
     border: 0 !important;
-    border-radius: 16px !important;
-    box-shadow: var(--oled-rim-strong), 0 12px 32px -10px rgb(0 0 0 / 0.88) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--oled-rim) !important;
   }
 
-  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc) {
-    background-color: #161616 !important;
+  body[data-dt="1"] .G8GJkb:focus-within {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14), 0 12px 32px -10px rgb(0 0 0 / 0.88) !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc, .u7hiGb) {
+    background-color: #181818 !important;
     box-shadow: var(--oled-rim) !important;
+    border-radius: 10px !important;
     color: #e5e5e5 !important;
   }
 
-  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc):hover {
+  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc, .u7hiGb):hover {
     background-color: #222222 !important;
     box-shadow: var(--oled-rim-strong) !important;
   }
 
   body[data-dt="1"] button.uMMzHc.vpw7Fc:hover {
-    background-color: rgb(255 255 255 / 0.08) !important;
+    background-color: rgb(255 255 255 / 0.06) !important;
+    border-radius: 10px !important;
   }
 
   body[data-dt="1"] :is(.PpHF4, .qacuz) {
@@ -210,15 +278,21 @@
     box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06) !important;
   }
 
-  body[data-dt="1"] .Hkr1Xb:hover {
+  body[data-dt="1"] .u987h {
+    border-radius: 10px !important;
+  }
+
+  body[data-dt="1"] .Hkr1Xb:hover,
+  body[data-dt="1"] .u987h:not(.cp7uzb):hover {
     background-color: rgb(255 255 255 / 0.04) !important;
     border-radius: 10px !important;
   }
 
-  body[data-dt="1"] .aDjCwd {
-    background-color: rgb(255 255 255 / 0.085) !important;
+  body[data-dt="1"] .aDjCwd,
+  body[data-dt="1"] .u987h.cp7uzb {
+    background-color: rgb(255 255 255 / 0.055) !important;
     background-image: var(--oled-sheen) !important;
-    box-shadow: var(--oled-rim-strong) !important;
+    box-shadow: var(--oled-rim) !important;
     border-radius: 10px !important;
   }
 
@@ -233,8 +307,9 @@
   }
 
   body[data-dt="1"] mark.b6AQX {
-    background-image: linear-gradient(90deg, rgb(255 255 255 / 0.14) 50%, transparent 50%) !important;
+    background-image: linear-gradient(90deg, rgb(255 255 255 / 0.075) 50%, transparent 50%) !important;
     color: #fff !important;
+    border-radius: 4px;
   }
 
   /* AI Mode & Search hover tooltips. */
@@ -277,7 +352,7 @@
   }
 
   body[data-dt="1"] .RNNXgb :is(input, textarea):focus-visible,
-  body[data-dt="1"] textarea.e3RQ5d:focus-visible {
+  body[data-dt="1"] textarea:is(.e3RQ5d, .ITIRGe):focus-visible {
     outline: none !important;
   }
 

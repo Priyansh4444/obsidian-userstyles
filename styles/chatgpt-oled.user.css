@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ChatGPT Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.6
+@version      1.1.7
 @description  Pure black ChatGPT with T3 Code-style glass, Iosevka, and Vesper code colors.
 ==/UserStyle== */
 
@@ -9,11 +9,11 @@
   /* Pure black surfaces. */
   :root:is(.dark, [data-theme="dark"]) {
     --bg-primary: #000;
-    --bg-secondary: #101010;
-    --bg-tertiary: #171717;
+    --bg-secondary: #0e0e0e;
+    --bg-tertiary: #141414;
     --main-surface-primary: #000;
-    --main-surface-secondary: #101010;
-    --main-surface-tertiary: #171717;
+    --main-surface-secondary: #0e0e0e;
+    --main-surface-tertiary: #141414;
     --sidebar-surface-primary: #000;
     --app-shell-sidebar-docked-background: #000;
     --app-color-background-surface: #000;
@@ -23,7 +23,7 @@
     --color-surface-tertiary: #141414;
     --color-surface-elevated: #121212;
     --color-surface-elevated-secondary: #101010;
-    --color-background-composer-surface: #0e0e0e;
+    --color-background-composer-surface: #121212;
     --app-color-background-editor-opaque: #0c0c0c;
     --app-color-background-elevated-primary-opaque: #0c0c0c;
     --app-color-background-elevated-secondary: #141414;
@@ -31,16 +31,16 @@
     --app-color-background-elevated-tertiary-opaque: #101010;
     --app-color-background-slate-elevated: #101010;
     --app-color-background-primary-inverse: #0a0a0a;
-    --app-color-background-control: #161616;
-    --color-background-control-opaque: #161616;
-    --app-color-background-button-secondary: #181818;
-    --color-background-button-outline-hover: #1f1f1f;
-    --color-background-callout-surface: #141414;
-    --app-color-ads-background-secondary: #141414;
+    --app-color-background-control: #121212;
+    --color-background-control-opaque: #121212;
+    --app-color-background-button-secondary: #141414;
+    --color-background-button-outline-hover: #1c1c1c;
+    --color-background-callout-surface: #121212;
+    --app-color-ads-background-secondary: #121212;
     --dp-surface: #0a0a0a;
-    --composer-radius: 16px;
-    --composer-single-line-radius: 16px;
-    --radius-token-composer-single-line: 16px;
+    --composer-radius: 12px;
+    --composer-single-line-radius: 12px;
+    --radius-token-composer-single-line: 12px;
     --floating-panel-radius: 16px;
     --menu-radius: 14px;
     --menu-item-radius: 8px;
@@ -104,10 +104,10 @@
     border-color: #1e1e1e !important;
   }
 
-  /* Composer: clear the outer 28px grey pill wrapper so only [data-composer-body] draws 16px glass. */
+  /* Composer: clear the outer 28px grey pill wrapper so only [data-composer-body] draws 12px glass. */
   :root:is(.dark, [data-theme="dark"]) :is([role="presentation"], fieldset) div:has(> [data-composer-body]),
   :root:is(.dark, [data-theme="dark"]) [role="presentation"]:has(> [data-composer-body]) {
-    border-radius: 16px !important;
+    border-radius: 12px !important;
     background: transparent !important;
     background-color: transparent !important;
     box-shadow: none !important;
@@ -115,24 +115,24 @@
     backdrop-filter: none !important;
   }
 
-  /* Composer: dark glass with a top-lit rim. */
+  /* Composer: dark matte glass with a crisp top-lit rim matching YouTube search bar. */
   :root:is(.dark, [data-theme="dark"]) [data-composer-body] {
-    border-radius: 16px !important;
-    background-color: rgb(10 10 10 / 0.78) !important;
-    background-image: var(--oled-sheen);
+    border-radius: 12px !important;
+    background-color: rgb(16 16 16 / 0.88) !important;
+    background-image: none;
     -webkit-backdrop-filter: blur(20px) saturate(1.3);
     backdrop-filter: blur(20px) saturate(1.3);
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.065),
-      inset 0 1px 0 rgb(255 255 255 / 0.11),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.06),
       0 12px 32px -10px rgb(0 0 0 / 0.85) !important;
     transition: box-shadow 150ms ease;
   }
 
   :root:is(.dark, [data-theme="dark"]) [data-composer-body]:focus-within {
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.12),
-      inset 0 1px 0 rgb(255 255 255 / 0.13),
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
       0 12px 32px -10px rgb(0 0 0 / 0.85) !important;
   }
 
@@ -189,11 +189,11 @@
     box-shadow: var(--oled-rim);
   }
 
-  /* Sidebar: glass highlight on the open chat. */
+  /* Sidebar: subtle obsidian highlight on the open chat. */
   :root:is(.dark, [data-theme="dark"]) [data-sidebar-cycle-item][aria-current="page"] {
-    background-color: rgb(255 255 255 / 0.085) !important;
+    background-color: rgb(255 255 255 / 0.055) !important;
     background-image: var(--oled-sheen);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
     border-radius: 10px !important;
   }
 

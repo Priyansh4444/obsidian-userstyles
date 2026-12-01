@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Instagram Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.8
+@version      1.1.9
 @description  Pure black Instagram with neutral panels and T3 Code-style glass touches.
 ==/UserStyle== */
 
@@ -12,22 +12,22 @@
   html.__fb-dark-mode.__fb-dark-mode :is(.__fb-dark-mode, .x1ieun6i, .x9wf97o, .x1uwsscb, ._aa4c, ._aa4d):not(.__fb-light-mode) {
     --ig-primary-background: 0, 0, 0;
     --ig-stroke-prism: 0, 0, 0;
-    --ig-secondary-background: 16, 16, 16;
-    --ig-elevated-background: 16, 16, 16;
-    --ig-secondary-elevated-background: 22, 22, 22;
-    --ig-bubble-background: 16, 16, 16;
-    --ig-banner-background: 16, 16, 16;
-    --ig-highlight-background: 22, 22, 22;
-    --ig-dropdown-background: 16, 16, 16;
-    --ig-menu-background-color: 16, 16, 16;
+    --ig-secondary-background: 14, 14, 14;
+    --ig-elevated-background: 14, 14, 14;
+    --ig-secondary-elevated-background: 18, 18, 18;
+    --ig-bubble-background: 14, 14, 14;
+    --ig-banner-background: 14, 14, 14;
+    --ig-highlight-background: 12, 12, 12;
+    --ig-dropdown-background: 14, 14, 14;
+    --ig-menu-background-color: 14, 14, 14;
     --ig-separator: 30, 30, 30;
     --ig-elevated-separator: 36, 36, 36;
-    --ig-incoming-message-bubble: 24, 24, 24;
-    --ig-input-disabled-background-color: 16, 16, 16;
-    --ig-colors-button-secondary-background: 24, 24, 24;
-    --ig-colors-button-secondary-background--hover: 34, 34, 34;
-    --ig-colors-button-secondary-background--pressed: 34, 34, 34;
-    --ig-colors-button-secondary-elevated-background: 28, 28, 28;
+    --ig-incoming-message-bubble: 20, 20, 20;
+    --ig-input-disabled-background-color: 14, 14, 14;
+    --ig-colors-button-secondary-background: 18, 18, 18;
+    --ig-colors-button-secondary-background--hover: 26, 26, 26;
+    --ig-colors-button-secondary-background--pressed: 26, 26, 26;
+    --ig-colors-button-secondary-elevated-background: 22, 22, 22;
     --ig-background-blur: 16, 16, 16, 1;
     --ig-background-always-dark-blur: rgb(16 16 16 / 0.82);
     --ig-toast-prism-background-color: rgba(16, 16, 16, .95);
@@ -178,12 +178,38 @@
     scrollbar-color: rgb(255 255 255 / 0.12) transparent;
   }
 
-  /* Search field (/explore and search drawer): 10px glass field instead of a 25px pill. */
+  /* Inputs across Explore/Drawer Search, DM Search, DM Message composer, and Reels/Post Comments match YouTube search bar glass. */
   .__fb-dark-mode input[aria-label="Search input"],
+  .__fb-dark-mode label:has(> input[placeholder="Search" i]),
+  .__fb-dark-mode div:has(> div > div > input[placeholder*="comment" i]),
+  .__fb-dark-mode div:has(> div > input[placeholder*="comment" i]),
+  .__fb-dark-mode form:has(> div > textarea[aria-label*="comment" i]),
+  .__fb-dark-mode form:has(> textarea[aria-label*="comment" i]),
+  .__fb-dark-mode div:has(> div > div > div > div > [role="textbox"][contenteditable="true"]) {
+    border-radius: 12px !important;
+    background-color: #121212 !important;
+    background-image: none !important;
+    border-color: transparent !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
+  }
+
+  .__fb-dark-mode input[aria-label="Search input"]:focus,
+  .__fb-dark-mode label:has(> input[placeholder="Search" i]):focus-within,
+  .__fb-dark-mode div:has(> div > div > input[placeholder*="comment" i]):focus-within,
+  .__fb-dark-mode div:has(> div > input[placeholder*="comment" i]):focus-within,
+  .__fb-dark-mode form:has(> div > textarea[aria-label*="comment" i]):focus-within,
+  .__fb-dark-mode form:has(> textarea[aria-label*="comment" i]):focus-within,
+  .__fb-dark-mode div:has(> div > div > div > div > [role="textbox"][contenteditable="true"]):focus-within {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
+  }
+
+  .__fb-dark-mode input[placeholder="Search" i],
+  .__fb-dark-mode div:has(> div > div > [role="textbox"][contenteditable="true"]),
   .__fb-dark-mode div:has(> input[aria-label="Search input"]) div[role="button"],
   .__fb-dark-mode div:has(> input[aria-label="Search input"]) + div[role="button"] {
-    border-radius: 10px !important;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    border-radius: 12px !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
   }
 
   /* Floating Messages pill: dark glass with a top-lit rim. */

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Calendar Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.1
+@version      1.0.2
 @description  Pure black Google Calendar with T3 Code-style glass, calmer corners, and preserved event colors.
 ==/UserStyle== */
 
@@ -15,23 +15,23 @@
       --gm3-sys-color-surface: #000;
       --gm3-sys-color-surface-rgb: 0, 0, 0;
       --gm3-sys-color-surface-dim: #000;
-      --gm3-sys-color-surface-bright: #161616;
-      --gm3-sys-color-surface-bright-rgb: 22, 22, 22;
+      --gm3-sys-color-surface-bright: #101010;
+      --gm3-sys-color-surface-bright-rgb: 16, 16, 16;
       --gm3-sys-color-surface-container-lowest: #000;
       --gm3-sys-color-surface-container-lowest-rgb: 0, 0, 0;
       --gm3-sys-color-surface-container-low: #000;
       --gm3-sys-color-surface-container-low-rgb: 0, 0, 0;
       --gm3-sys-color-surface-container: #0a0a0a;
       --gm3-sys-color-surface-container-rgb: 10, 10, 10;
-      --gm3-sys-color-surface-container-high: #121212;
-      --gm3-sys-color-surface-container-high-rgb: 18, 18, 18;
-      --gm3-sys-color-surface-container-highest: #1c1c1c;
-      --gm3-sys-color-surface-container-highest-rgb: 28, 28, 28;
-      --gm3-sys-color-surface-variant: #222;
-      --gm3-sys-color-surface-variant-rgb: 34, 34, 34;
-      --gm3-sys-color-inverse-on-surface: #141414;
+      --gm3-sys-color-surface-container-high: #101010;
+      --gm3-sys-color-surface-container-high-rgb: 16, 16, 16;
+      --gm3-sys-color-surface-container-highest: #141414;
+      --gm3-sys-color-surface-container-highest-rgb: 20, 20, 20;
+      --gm3-sys-color-surface-variant: #141414;
+      --gm3-sys-color-surface-variant-rgb: 20, 20, 20;
+      --gm3-sys-color-inverse-on-surface: #121212;
       --gm3-sys-color-inverse-surface: #eaeaea;
-      --gm3-sys-color-outline: rgb(255 255 255 / 0.16);
+      --gm3-sys-color-outline: rgb(255 255 255 / 0.14);
       --gm3-sys-color-outline-variant: rgb(255 255 255 / 0.08);
       --gm3-sys-color-primary: #fff;
       --gm3-sys-color-primary-rgb: 255, 255, 255;
@@ -40,7 +40,7 @@
       --gm3-sys-color-primary-container: #fff;
       --gm3-sys-color-on-primary-container: #000;
       --gm3-sys-color-secondary: #d4d4d4;
-      --gm3-sys-color-secondary-container: rgb(255 255 255 / 0.11);
+      --gm3-sys-color-secondary-container: rgb(255 255 255 / 0.06);
       --gm3-sys-color-on-secondary-container: #fff;
     }
   }
@@ -52,23 +52,23 @@
     --gm3-sys-color-surface: #000;
     --gm3-sys-color-surface-rgb: 0, 0, 0;
     --gm3-sys-color-surface-dim: #000;
-    --gm3-sys-color-surface-bright: #161616;
-    --gm3-sys-color-surface-bright-rgb: 22, 22, 22;
+    --gm3-sys-color-surface-bright: #101010;
+    --gm3-sys-color-surface-bright-rgb: 16, 16, 16;
     --gm3-sys-color-surface-container-lowest: #000;
     --gm3-sys-color-surface-container-lowest-rgb: 0, 0, 0;
     --gm3-sys-color-surface-container-low: #000;
     --gm3-sys-color-surface-container-low-rgb: 0, 0, 0;
     --gm3-sys-color-surface-container: #0a0a0a;
     --gm3-sys-color-surface-container-rgb: 10, 10, 10;
-    --gm3-sys-color-surface-container-high: #121212;
-    --gm3-sys-color-surface-container-high-rgb: 18, 18, 18;
-    --gm3-sys-color-surface-container-highest: #1c1c1c;
-    --gm3-sys-color-surface-container-highest-rgb: 28, 28, 28;
-    --gm3-sys-color-surface-variant: #222;
-    --gm3-sys-color-surface-variant-rgb: 34, 34, 34;
-    --gm3-sys-color-inverse-on-surface: #141414;
+    --gm3-sys-color-surface-container-high: #101010;
+    --gm3-sys-color-surface-container-high-rgb: 16, 16, 16;
+    --gm3-sys-color-surface-container-highest: #141414;
+    --gm3-sys-color-surface-container-highest-rgb: 20, 20, 20;
+    --gm3-sys-color-surface-variant: #141414;
+    --gm3-sys-color-surface-variant-rgb: 20, 20, 20;
+    --gm3-sys-color-inverse-on-surface: #121212;
     --gm3-sys-color-inverse-surface: #eaeaea;
-    --gm3-sys-color-outline: rgb(255 255 255 / 0.16);
+    --gm3-sys-color-outline: rgb(255 255 255 / 0.14);
     --gm3-sys-color-outline-variant: rgb(255 255 255 / 0.08);
     --gm3-sys-color-primary: #fff;
     --gm3-sys-color-primary-rgb: 255, 255, 255;
@@ -77,18 +77,18 @@
     --gm3-sys-color-primary-container: #fff;
     --gm3-sys-color-on-primary-container: #000;
     --gm3-sys-color-secondary: #d4d4d4;
-    --gm3-sys-color-secondary-container: rgb(255 255 255 / 0.11);
+    --gm3-sys-color-secondary-container: rgb(255 255 255 / 0.06);
     --gm3-sys-color-on-secondary-container: #fff;
 
     /* Component color and shape overrides (calmer T3 Code corners). */
     --gm3-menu-container-color: #080808;
     --gm3-menu-surface-container-color: #080808;
     --gm3-select-shared-menu-container-color: #080808;
-    --gm3-select-filled-text-field-container-color: #141414;
-    --gm3-autocomplete-filled-text-field-container-color: #141414;
-    --gm3-text-field-filled-container-color: #141414;
-    --gm3-list-list-item-selected-container-color: rgb(255 255 255 / 0.10);
-    --gm3-menu-list-item-selected-container-color: rgb(255 255 255 / 0.10);
+    --gm3-select-filled-text-field-container-color: #121212;
+    --gm3-autocomplete-filled-text-field-container-color: #121212;
+    --gm3-text-field-filled-container-color: #121212;
+    --gm3-list-list-item-selected-container-color: rgb(255 255 255 / 0.055);
+    --gm3-menu-list-item-selected-container-color: rgb(255 255 255 / 0.055);
     --gm3-tooltip-plain-container-color: #101010;
     --gm3-tooltip-plain-container-shape: 8px;
     --gm3-tooltip-rich-container-color: #0e0e0e;
@@ -214,19 +214,27 @@
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
   }
 
-  /* Drawer "Search for people" and GM3 filled text fields: 10px obsidian glass instead of 4px grey box. */
+  /* Drawer "Search for people" and GM3 filled text fields match YouTube search bar glass. */
   body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe {
-    border-radius: 10px !important;
-    background-color: #0e0e0e !important;
+    border-radius: 12px !important;
+    background-color: #121212 !important;
     box-shadow: var(--oled-rim) !important;
+  }
+
+  body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe:focus-within {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
   }
 
   /* Header search input & suggestions dropdown. */
   body.DO879e.CcsDpe header#gb .gb_4d {
     border-radius: 12px !important;
-    background-color: #0e0e0e !important;
+    background-color: #121212 !important;
     border: 0 !important;
     box-shadow: var(--oled-rim) !important;
+  }
+
+  body.DO879e.CcsDpe header#gb .gb_4d:focus-within {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
   }
 
   body.DO879e.CcsDpe .gssb_e,
@@ -302,9 +310,29 @@
     box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6) !important;
   }
 
-  /* Event blocks: keep calendar colors untouched, add a subtle hairline top rim. */
+  /* Event blocks: darken bland grey/graphite blocks into crisp OLED cards while preserving colored calendars. */
   body.DO879e.CcsDpe .GTG3wb {
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+
+  body.DO879e.CcsDpe :is(.GTG3wb, .KF4T6b, [data-eventchip]):is([style*="rgb(82, 82, 82)"], [style*="rgb(97, 97, 97)"], [style*="rgb(66, 66, 66)"], [style*="rgb(117, 117, 117)"], [style*="#525252"], [style*="#616161"], [style*="#424242"]) {
+    background-color: #141414 !important;
+    background-image: var(--oled-sheen);
+    border-color: rgb(255 255 255 / 0.13) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.10), inset 0 1px 0 rgb(255 255 255 / 0.08) !important;
+    transition: none !important;
+  }
+
+  body.DO879e.CcsDpe .vEJ0bc:is([style*="rgb(82, 82, 82)"], [style*="rgb(97, 97, 97)"], [style*="rgb(66, 66, 66)"], [style*="rgb(117, 117, 117)"]) {
+    background-color: transparent !important;
+    border-color: transparent !important;
+  }
+
+  body.DO879e.CcsDpe .F262Ye:is([style*="rgb(82, 82, 82)"], [style*="rgb(97, 97, 97)"], [style*="rgb(66, 66, 66)"], [style*="rgb(117, 117, 117)"]) {
+    background-color: #0e0e0e !important;
+    border-color: rgb(255 255 255 / 0.09) !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08) !important;
   }
 
   /* Thin neutral scrollbars inside drawer and grid scrollers. */

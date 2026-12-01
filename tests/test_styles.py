@@ -112,12 +112,20 @@ class StaticUiRegressionTests(unittest.TestCase):
         css = read_style("youtube-oled.user.css")
         self.assertRegex(
             css,
-            r"tp-yt-paper-listbox\.yt-dropdown-menu\.yt-dropdown-menu\s*\{[^}]*background-color:\s*#0b0b0b\s*!important;",
+            r"tp-yt-paper-listbox\.yt-dropdown-menu\.yt-dropdown-menu\s*\{[^}]*background-color:\s*#090909\s*!important;",
         )
         self.assertRegex(
             css,
             r":is\(#shorts-cinematic-container,\s*ytd-reel-video-renderer #cinematic-container,\s*ytd-shorts #cinematics\)\s*\{[^}]*display:\s*none\s*!important;",
         )
+        # Focused unified search bar, thumbnail corner clipping, 3-dot sheet padding, and queue panel obsidian tokens.
+        self.assertIn(".ytSearchboxComponentInputWrapperIsFocused", css)
+        self.assertRegex(
+            css,
+            r":is\(\.ytThumbnailViewModelCinematic,\s*ytd-playlist-custom-thumbnail-renderer\[watch-feed-thumbnail\]\)\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*overflow:\s*hidden\s*!important;",
+        )
+        self.assertIn("yt-list-view-model", css)
+        self.assertIn("--yt-active-playlist-panel-background-color: #101010 !important;", css)
 
     def test_instagram_dialog_textarea_focus_has_no_oval_ring(self) -> None:
         css = read_style("instagram-oled.user.css")
@@ -183,12 +191,60 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Both homepage and autocomplete dropdown Google Search / I'm Feeling Lucky buttons must be dark glass.
         self.assertRegex(css, r"\.eemHY,\s*\.T14B5e\)\s+input:is\(\.gNO89b")
         # AI Mode composer opaque surface & bottom scrim + + button + SERP fade + dark tooltip + ogs iframe.
-        self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*#0b0b0b\s*!important;")
-        self.assertIn("button.uMMzHc:not(.vpw7Fc)", css)
+        self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*#121212\s*!important;")
+        self.assertIn("button.uMMzHc:not(.vpw7Fc, .u7hiGb)", css)
         self.assertIn(":is(.iIXkZe, .LrrQLb)", css)
         self.assertIn("mark.b6AQX", css)
         self.assertIn(".LGKDTe.BQmez", css)
         self.assertIn('iframe[src*="ogs.google.com"]', css)
+        self.assertRegex(
+            css,
+            r'html:has\(> body\[data-dt="1"\]\) body\[data-dt="1"\] \.N4Jf1d\s*\{[^}]*border-radius:\s*10px\s*!important;[^}]*transition:\s*none\s*!important;',
+        )
+        self.assertIn('body[data-dt="1"] .U0Yrcf', css)
+        self.assertIn('body[data-dt="1"] textarea:is(.e3RQ5d, .ITIRGe):focus-visible', css)
+        self.assertRegex(
+            css,
+            r'body\[data-dt="1"\] \.u987h\.cp7uzb\s*\{[^}]*rgb\(255 255 255 / 0\.055\)',
+        )
+
+    def test_obsidian_unified_inputs_and_dark_highlights(self) -> None:
+        ig = read_style("instagram-oled.user.css")
+        self.assertIn('input[aria-label="Search input"]', ig)
+        self.assertIn('input[placeholder*="comment" i]', ig)
+        self.assertIn('[role="textbox"][contenteditable="true"]', ig)
+        self.assertIn("--comment-background: #161616;", ig)
+
+        cal = read_style("calendar-oled.user.css")
+        self.assertIn("body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe", cal)
+        self.assertRegex(
+            cal,
+            r":is\(\.GTG3wb,\s*\.KF4T6b,\s*\[data-eventchip\]\)[^\{]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none\s*!important;",
+        )
+
+        gmail = read_style("gmail-oled.user.css")
+        self.assertIn("form#aso_search_form_anchor#aso_search_form_anchor", gmail)
+        self.assertIn(":is(.QlRAxe, .YfAtle, .kMEVYd)", gmail)
+        self.assertIn("body.aAU .aDG", gmail)
+
+        nb = read_style("gemini-notebook-oled.user.css")
+        self.assertIn("body.dark-theme .chat-panel-bottom-fade", nb)
+        self.assertRegex(
+            nb,
+            r"body\.dark-theme \.input-group\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#121212\s*!important;",
+        )
+
+        gem = read_style("gemini-oled.user.css")
+        self.assertRegex(
+            gem,
+            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#121212\s*!important;",
+        )
+
+        gpt = read_style("chatgpt-oled.user.css")
+        self.assertRegex(
+            gpt,
+            r":root:is\(\.dark,\s*\[data-theme=\"dark\"\]\) \[data-composer-body\]\s*\{[^}]*border-radius:\s*12px\s*!important;",
+        )
 
 
 class StaticPerformanceTests(unittest.TestCase):

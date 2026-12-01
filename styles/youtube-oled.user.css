@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.13
+@version      1.1.14
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 ==/UserStyle== */
 
@@ -67,6 +67,10 @@
     --t518e925f61bdcb91: #0e0e0e;
     --t08a7c6c176cbc5c2: #121212;
     --te1b64e6971040396: #181818;
+    --t7f4f2c6d54836ce0: rgb(255 255 255 / 0.055);
+    --tf3fc855af2285f5f: rgb(255 255 255 / 0.09);
+    --yt-spec-10-percent-layer: rgb(255 255 255 / 0.055);
+    --yt-spec-additive-background: rgb(255 255 255 / 0.055);
 
     /* Shared T3 Code glass tokens. */
     --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
@@ -99,18 +103,57 @@
     box-shadow: var(--oled-rim);
   }
 
-  /* Focused unified search bar & suggestions dropdown: 12px-14px obsidian glass instead of 28px-32px #282828. */
+  /* Focused unified search bar & suggestions dropdown: stay one calm 12px obsidian bar without nested boxes. */
   html[dark] .ytSearchboxComponentHostIsFocused.ytSearchboxComponentHostUnified {
-    border-radius: 14px !important;
+    max-height: 48px !important;
+    height: 48px !important;
+    margin-top: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
   }
 
-  html[dark] .ytSearchboxComponentInputWrapperIsFocused {
+  html[dark] .ytSearchboxComponentInputWrapperIsFocused.ytSearchboxComponentInputWrapperNoSuggestions {
+    border-radius: 12px !important;
+    background-color: var(--obs-surface) !important;
+    padding: 0 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
+  }
+
+  html[dark] .ytSearchboxComponentInputWrapperIsFocused:not(.ytSearchboxComponentInputWrapperNoSuggestions) {
     border-radius: 12px 12px 0 0 !important;
-    background-color: #0a0a0a !important;
+    background-color: #0e0e0e !important;
+    padding: 0 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
+  }
+
+  html[dark] .ytSearchboxComponentInputContainerIsFocused.ytSearchboxComponentInputContainerUnified {
+    background-color: transparent !important;
+    border-radius: 12px !important;
+    padding: 0 !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    max-height: 48px !important;
+    gap: 0 !important;
+    align-items: center !important;
+    flex-direction: row !important;
+  }
+
+  html[dark] .ytSearchboxComponentInputContainerUnified .ytSearchboxComponentInputBoxHasFocus {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    height: 48px !important;
+    padding: 2px 4px 2px 44px !important;
+  }
+
+  html[dark] .ytSearchboxComponentActions {
+    padding-inline-end: 4px !important;
+    gap: 2px !important;
   }
 
   html[dark] .ytSearchboxComponentSuggestionsContainer {
-    border-radius: 0 0 14px 14px !important;
+    border-radius: 0 0 12px 12px !important;
     background-color: rgb(8 8 8 / 0.92) !important;
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
@@ -122,34 +165,34 @@
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
-  /* Buttons inside the search field stay flat so the field reads as one piece.
-     The doubled class beats the general button rules below. */
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) {
+  /* Buttons inside the search field (both unfocused and focused unified actions) stay flat so the bar reads as one piece. */
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) {
     border-radius: 8px !important;
     background-color: transparent !important;
     background-image: none !important;
     box-shadow: none !important;
   }
 
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
     border-radius: 8px !important;
   }
 
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox .contribYtLightShapeStaticWashLight {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .contribYtLightShapeStaticWashLight {
     background: transparent !important;
     background-color: transparent !important;
   }
 
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox yt-light-shape::before {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) yt-light-shape::before {
     display: none !important;
   }
 
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost):hover {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost):hover {
     background-color: rgb(255 255 255 / 0.07) !important;
   }
 
   /* A hairline between the text and the Ask/Search buttons. */
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(.ytSearchboxComponentSearchButton, .ytSpecButtonViewModelHost):first-of-type {
+  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(.ytSearchboxComponentSearchButton, .ytSpecButtonViewModelHost):first-of-type,
+  html[dark] .ytSearchboxComponentActions.ytSearchboxComponentActions :is(.ytSearchboxComponentActionsButton, .ytSpecButtonViewModelHost):first-child {
     box-shadow: -1px 0 0 rgb(255 255 255 / 0.06) !important;
   }
 
@@ -248,11 +291,11 @@
     background-color: var(--obs-surface-hover) !important;
   }
 
-  /* Guide: T3-style highlight on the current page. */
+  /* Guide: subtle obsidian glass highlight on the current page. */
   html[dark] ytd-guide-entry-renderer[active] {
-    background-color: var(--obs-surface) !important;
-    background-image: none !important;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07);
+    background-color: rgb(255 255 255 / 0.055) !important;
+    background-image: var(--oled-sheen) !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
 
   html[dark] :is(#guide-inner-content, ytd-guide-renderer #sections) {
@@ -301,9 +344,39 @@
     overflow: hidden;
   }
 
-  /* Sort-by and paper-listbox dropdowns: opaque backing + inner padding so items clear rounded edges. */
+  /* Keep preview/cinematic wrappers clipped and rounded so no #000 corner peeks out on hovered cards. */
+  html[dark] :is(.ytThumbnailViewModelCinematic, ytd-playlist-custom-thumbnail-renderer[watch-feed-thumbnail]) {
+    background-color: transparent !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  html[dark] :is(.ytdVideoPreviewMediaContainer, a.ytdVideoPreviewMediaContainerLink, .ytdVideoPreviewPlayerContainerWrapper, #inline-preview-player.html5-video-player, #video-preview-container.ytd-video-preview, ytd-thumbnail #thumbnail.ytd-thumbnail, ytd-playlist-thumbnail #thumbnail.ytd-playlist-thumbnail, .ytCollectionsStackCollectionStack1, .ytdShortsCarouselThumbnail, .reel-video-in-sequence-thumbnail.ytd-shorts) {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  html[dark] :is(ytm-shorts-lockup-view-model, ytd-compact-video-renderer, #related yt-lockup-view-model) :is(ytd-thumbnail #thumbnail.ytd-thumbnail, .ytThumbnailViewModelHost, .ytThumbnailViewModelCinematic) {
+    border-radius: 8px !important;
+  }
+
+  /* Live & secondary inputs match the desktop search bar. */
+  html[dark] :is(.ytAiSearchInputViewModelForm, .input-container.ytd-transcript-search-box-renderer) {
+    border-radius: 12px !important;
+    background-color: var(--obs-surface) !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  /* Sort-by and paper-listbox dropdowns: opaque backing + inner padding + dark OLED highlights (never stacked #444 focus fills). */
+  html[dark] tp-yt-iron-dropdown {
+    --paper-item-focused-before-background: transparent;
+    --paper-item-focused-before-opacity: 0;
+    --paper-item-focused-background-color: transparent;
+    --paper-item-selected-background: transparent;
+  }
+
   html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu.yt-dropdown-menu {
-    background-color: #0b0b0b !important;
+    background-color: #090909 !important;
     padding: 6px !important;
   }
 
@@ -313,17 +386,39 @@
     overflow: hidden;
   }
 
-  html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu > a.iron-selected,
-  html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu > a:hover {
-    background-color: rgb(255 255 255 / 0.09) !important;
+  html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu > a:hover:not(.iron-selected) {
+    background-color: rgb(255 255 255 / 0.04) !important;
+  }
+
+  html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu > a.iron-selected {
+    background-color: rgb(255 255 255 / 0.055) !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07) !important;
   }
 
   html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu > a tp-yt-paper-item {
     background: transparent !important;
   }
 
+  html[dark] tp-yt-iron-dropdown tp-yt-paper-item::before {
+    opacity: 0 !important;
+  }
+
+  html[dark] tp-yt-iron-dropdown :is(yt-list-view-model, yt-contextual-sheet-layout > yt-list-view-model) {
+    padding: 6px !important;
+  }
+
   html[dark] tp-yt-iron-dropdown :is(tp-yt-paper-item, yt-list-item-view-model, ytd-menu-service-item-renderer, ytd-compact-link-renderer) {
-    border-radius: 8px;
+    border-radius: 8px !important;
+    overflow: hidden;
+  }
+
+  html[dark] tp-yt-iron-dropdown :is(tp-yt-paper-item, yt-list-item-view-model, ytd-menu-service-item-renderer, ytd-compact-link-renderer):hover {
+    background-color: rgb(255 255 255 / 0.045) !important;
+  }
+
+  html[dark] tp-yt-iron-dropdown .ytListItemViewModelKeyboardFocused:focus-within {
+    background-color: rgb(255 255 255 / 0.05) !important;
+    outline: none !important;
   }
 
   html[dark] tp-yt-iron-dropdown ytd-menu-popup-renderer tp-yt-paper-listbox {
@@ -343,15 +438,66 @@
       0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
   }
 
-  /* Engagement panels (Description, Transcript, Chapters), playlist drawer, miniplayer, and promo cards. */
+  /* Engagement panels (Description, Transcript, Chapters), playlist/queue drawer, miniplayer, and promo cards. */
   html[dark] ytd-engagement-panel-section-list-renderer:not([live-chat-engagement-panel]) {
     border-radius: 14px !important;
     background-color: #080808 !important;
     box-shadow: var(--oled-rim) !important;
   }
 
-  html[dark] :is(#header.ytd-engagement-panel-title-header-renderer, ytd-playlist-panel-renderer .header, .ytdMiniplayerComponentContent, ytd-miniplayer-info-bar) {
+  html[dark] :is(#header.ytd-engagement-panel-title-header-renderer, .ytdMiniplayerComponentContent, ytd-miniplayer-info-bar) {
     background-color: #0a0a0a !important;
+  }
+
+  html[dark] ytd-playlist-panel-renderer {
+    --yt-active-playlist-panel-background-color: #101010 !important;
+    --yt-lightsource-section2-color: #101010 !important;
+    --yt-lightsource-section4-color: #101010 !important;
+  }
+
+  html[dark] ytd-playlist-panel-renderer:not([within-miniplayer]) #container.ytd-playlist-panel-renderer {
+    border: 1px solid rgb(255 255 255 / 0.08) !important;
+    border-radius: 14px !important;
+    background-color: #080808 !important;
+    overflow: hidden !important;
+  }
+
+  html[dark] ytd-playlist-panel-renderer .header.ytd-playlist-panel-renderer {
+    background-color: #0a0a0a !important;
+    padding: 12px 14px 10px 16px !important;
+    border-bottom: 1px solid rgb(255 255 255 / 0.06) !important;
+  }
+
+  html[dark] ytd-playlist-panel-renderer #end-actions-in-header :is(button, .ytSpecButtonShapeNextHost),
+  html[dark] ytd-playlist-panel-renderer #playlist-actions :is(button, .ytSpecButtonShapeNextHost) {
+    border-radius: 8px !important;
+    background-color: #141414 !important;
+    background-image: none !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  html[dark] ytd-playlist-panel-renderer #end-actions-in-header :is(button, .ytSpecButtonShapeNextHost):hover,
+  html[dark] ytd-playlist-panel-renderer #playlist-actions :is(button, .ytSpecButtonShapeNextHost):hover {
+    background-color: #1c1c1c !important;
+  }
+
+  html[dark] ytd-playlist-panel-renderer .playlist-items.ytd-playlist-panel-renderer {
+    background-color: #080808 !important;
+    padding: 6px !important;
+  }
+
+  html[dark] ytd-playlist-panel-video-renderer.ytd-playlist-panel-renderer {
+    border-radius: 8px !important;
+    margin-bottom: 2px;
+  }
+
+  html[dark] ytd-playlist-panel-video-renderer[selected] {
+    background-color: #121212 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08) !important;
+  }
+
+  html[dark] ytd-playlist-panel-video-renderer:not([selected]):hover {
+    background-color: rgb(255 255 255 / 0.035) !important;
   }
 
   html[dark] #text-image-container.ytd-text-image-no-button-layout-renderer {
