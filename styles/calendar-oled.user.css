@@ -1,0 +1,317 @@
+/* ==UserStyle==
+@name         Calendar Obsidian
+@namespace    github.com/Priyansh4444/oled-userstyles
+@version      1.0.0
+@description  Pure black Google Calendar with T3 Code-style glass, calmer corners, and preserved event colors.
+==/UserStyle== */
+
+@-moz-document domain("calendar.google.com") {
+  /* Pure black and neutral dark Material 3 tokens across Calendar dark mode and device dark mode. */
+  @media (prefers-color-scheme: dark) {
+    body.DO879e.PC2yOb,
+    body.DO879e.PC2yOb :not(.GTG3wb, .GTG3wb *) {
+      --gm3-sys-color-background: #000;
+      --gm3-sys-color-background-rgb: 0, 0, 0;
+      --gm3-sys-color-surface: #000;
+      --gm3-sys-color-surface-rgb: 0, 0, 0;
+      --gm3-sys-color-surface-dim: #000;
+      --gm3-sys-color-surface-bright: #161616;
+      --gm3-sys-color-surface-bright-rgb: 22, 22, 22;
+      --gm3-sys-color-surface-container-lowest: #000;
+      --gm3-sys-color-surface-container-lowest-rgb: 0, 0, 0;
+      --gm3-sys-color-surface-container-low: #000;
+      --gm3-sys-color-surface-container-low-rgb: 0, 0, 0;
+      --gm3-sys-color-surface-container: #0a0a0a;
+      --gm3-sys-color-surface-container-rgb: 10, 10, 10;
+      --gm3-sys-color-surface-container-high: #121212;
+      --gm3-sys-color-surface-container-high-rgb: 18, 18, 18;
+      --gm3-sys-color-surface-container-highest: #1c1c1c;
+      --gm3-sys-color-surface-container-highest-rgb: 28, 28, 28;
+      --gm3-sys-color-surface-variant: #222;
+      --gm3-sys-color-surface-variant-rgb: 34, 34, 34;
+      --gm3-sys-color-inverse-on-surface: #141414;
+      --gm3-sys-color-inverse-surface: #eaeaea;
+      --gm3-sys-color-outline: rgb(255 255 255 / 0.16);
+      --gm3-sys-color-outline-variant: rgb(255 255 255 / 0.08);
+      --gm3-sys-color-primary: #fff;
+      --gm3-sys-color-primary-rgb: 255, 255, 255;
+      --gm3-sys-color-on-primary: #000;
+      --gm3-sys-color-on-primary-rgb: 0, 0, 0;
+      --gm3-sys-color-primary-container: #fff;
+      --gm3-sys-color-on-primary-container: #000;
+      --gm3-sys-color-secondary: #d4d4d4;
+      --gm3-sys-color-secondary-container: rgb(255 255 255 / 0.11);
+      --gm3-sys-color-on-secondary-container: #fff;
+    }
+  }
+
+  body.DO879e.CcsDpe,
+  body.DO879e.CcsDpe :is(.tEhMVd, [role="dialog"], .O68mGe-xl07Ob, .tB5Jxf-xl07Ob-XxIAqe, .Kk7lMc-Ia7Qfc-to915) {
+    --gm3-sys-color-background: #000;
+    --gm3-sys-color-background-rgb: 0, 0, 0;
+    --gm3-sys-color-surface: #000;
+    --gm3-sys-color-surface-rgb: 0, 0, 0;
+    --gm3-sys-color-surface-dim: #000;
+    --gm3-sys-color-surface-bright: #161616;
+    --gm3-sys-color-surface-bright-rgb: 22, 22, 22;
+    --gm3-sys-color-surface-container-lowest: #000;
+    --gm3-sys-color-surface-container-lowest-rgb: 0, 0, 0;
+    --gm3-sys-color-surface-container-low: #000;
+    --gm3-sys-color-surface-container-low-rgb: 0, 0, 0;
+    --gm3-sys-color-surface-container: #0a0a0a;
+    --gm3-sys-color-surface-container-rgb: 10, 10, 10;
+    --gm3-sys-color-surface-container-high: #121212;
+    --gm3-sys-color-surface-container-high-rgb: 18, 18, 18;
+    --gm3-sys-color-surface-container-highest: #1c1c1c;
+    --gm3-sys-color-surface-container-highest-rgb: 28, 28, 28;
+    --gm3-sys-color-surface-variant: #222;
+    --gm3-sys-color-surface-variant-rgb: 34, 34, 34;
+    --gm3-sys-color-inverse-on-surface: #141414;
+    --gm3-sys-color-inverse-surface: #eaeaea;
+    --gm3-sys-color-outline: rgb(255 255 255 / 0.16);
+    --gm3-sys-color-outline-variant: rgb(255 255 255 / 0.08);
+    --gm3-sys-color-primary: #fff;
+    --gm3-sys-color-primary-rgb: 255, 255, 255;
+    --gm3-sys-color-on-primary: #000;
+    --gm3-sys-color-on-primary-rgb: 0, 0, 0;
+    --gm3-sys-color-primary-container: #fff;
+    --gm3-sys-color-on-primary-container: #000;
+    --gm3-sys-color-secondary: #d4d4d4;
+    --gm3-sys-color-secondary-container: rgb(255 255 255 / 0.11);
+    --gm3-sys-color-on-secondary-container: #fff;
+
+    /* Component color and shape overrides (calmer T3 Code corners). */
+    --gm3-menu-container-color: #080808;
+    --gm3-menu-surface-container-color: #080808;
+    --gm3-select-shared-menu-container-color: #080808;
+    --gm3-select-filled-text-field-container-color: #141414;
+    --gm3-autocomplete-filled-text-field-container-color: #141414;
+    --gm3-text-field-filled-container-color: #141414;
+    --gm3-list-list-item-selected-container-color: rgb(255 255 255 / 0.10);
+    --gm3-menu-list-item-selected-container-color: rgb(255 255 255 / 0.10);
+    --gm3-tooltip-plain-container-color: #101010;
+    --gm3-tooltip-plain-container-shape: 8px;
+    --gm3-tooltip-rich-container-color: #0e0e0e;
+    --gm3-tooltip-rich-container-shape: 12px;
+    --ae-sidekick-container-color: #080808;
+    --cal-sys-color-scrollbar: rgb(255 255 255 / 0.14);
+    --cal-sys-color-scrollbar-hover: rgb(255 255 255 / 0.24);
+    --cal-sys-color-scrollbar-active: rgb(255 255 255 / 0.34);
+
+    --gm3-fab-container-shape-start-start: 12px;
+    --gm3-fab-container-shape-start-end: 12px;
+    --gm3-fab-container-shape-end-start: 12px;
+    --gm3-fab-container-shape-end-end: 12px;
+    --gm3-button-outlined-container-shape-start-start: 10px;
+    --gm3-button-outlined-container-shape-start-end: 10px;
+    --gm3-button-outlined-container-shape-end-start: 10px;
+    --gm3-button-outlined-container-shape-end-end: 10px;
+    --gm3-button-filled-container-shape-start-start: 10px;
+    --gm3-button-filled-container-shape-start-end: 10px;
+    --gm3-button-filled-container-shape-end-start: 10px;
+    --gm3-button-filled-container-shape-end-end: 10px;
+    --gm3-button-filled-tonal-container-shape-start-start: 10px;
+    --gm3-button-filled-tonal-container-shape-start-end: 10px;
+    --gm3-button-filled-tonal-container-shape-end-start: 10px;
+    --gm3-button-filled-tonal-container-shape-end-end: 10px;
+    --gm3-button-text-container-shape-start-start: 10px;
+    --gm3-button-text-container-shape-start-end: 10px;
+    --gm3-button-text-container-shape-end-start: 10px;
+    --gm3-button-text-container-shape-end-end: 10px;
+    --gm3-dropdown-button-outlined-container-shape-start-start: 10px;
+    --gm3-dropdown-button-outlined-container-shape-start-end: 10px;
+    --gm3-dropdown-button-outlined-container-shape-end-start: 10px;
+    --gm3-dropdown-button-outlined-container-shape-end-end: 10px;
+    --gm3-dropdown-button-filled-container-shape-start-start: 10px;
+    --gm3-dropdown-button-filled-container-shape-start-end: 10px;
+    --gm3-dropdown-button-filled-container-shape-end-start: 10px;
+    --gm3-dropdown-button-filled-container-shape-end-end: 10px;
+    --gm3-menu-container-shape: 14px;
+    --gm3-menu-active-container-shape: 14px;
+    --gm3-menu-list-item-container-shape: 8px;
+    --gm3-menu-list-item-first-shape: 8px;
+    --gm3-menu-list-item-last-shape: 8px;
+    --gm3-select-shared-menu-container-shape: 14px;
+    --gm3-text-field-filled-container-shape: 10px;
+    --gm3-text-field-outlined-container-shape: 10px;
+
+    /* Shared T3 Code glass tokens. */
+    --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
+    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  /* Selection & neutral keyboard focus ring. */
+  body.DO879e.CcsDpe ::selection {
+    background-color: rgb(255 255 255 / 0.22);
+  }
+
+  body.DO879e.CcsDpe :is(button, a, [role="button"], input, textarea):focus-visible {
+    outline: 1.5px solid rgb(255 255 255 / 0.36) !important;
+    outline-offset: 2px;
+  }
+
+  /* Pure black outer shell, header, drawer, and companion panel. */
+  body.DO879e.CcsDpe,
+  body.DO879e.CcsDpe .tEhMVd,
+  body.DO879e.CcsDpe .R6TFwe,
+  body.DO879e.CcsDpe .R6TFwe.YCE1ke,
+  body.DO879e.CcsDpe .PyEKPe,
+  body.DO879e.CcsDpe .hEtGGf {
+    background-color: #000 !important;
+  }
+
+  /* Hard-coded companion side panel (#131314 / #282a2c). */
+  body.DO879e.CcsDpe .Kk7lMc-Ia7Qfc-to915 .Kk7lMc-Ku9FSb-yalH5-to915-Ia7Qfc,
+  body.DO879e.CcsDpe .Kk7lMc-Ia7Qfc-to915 .Kk7lMc-Ku9FSb-yalH5-to915-Ia7Qfc .Kk7lMc-ae3xF-bN97Pc-LYNcwc,
+  body.DO879e.CcsDpe .Kk7lMc-ae3xF.Kk7lMc-Ia7Qfc-to915 .Kk7lMc-Ku9FSb-yalH5-to915-Ia7Qfc .Kk7lMc-ae3xF-tJHJj,
+  body.DO879e.CcsDpe :not(.Kk7lMc-ae3xF).Kk7lMc-Ia7Qfc-to915 .Kk7lMc-ae3xF-tJHJj {
+    background-color: #000 !important;
+    border-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  /* Offscreen mobile app drawer guard. */
+  body.DO879e.CcsDpe .gb_wd.gb_td.gb_Ad {
+    background-color: #080808 !important;
+    color: #e3e3e3 !important;
+  }
+
+  /* Main calendar grid surface: pure black seamless canvas without an outer frame outline. */
+  body.DO879e.CcsDpe .pbeTDb {
+    background-color: #000 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Header controls: Today, View switcher, Search bar, and Calendar | Tasks switch. */
+  body.DO879e.CcsDpe header#gb .AeBiU-LgbsSe {
+    border-radius: 10px !important;
+    background-color: rgb(255 255 255 / 0.04) !important;
+    background-image: var(--oled-sheen);
+    border-color: transparent !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  body.DO879e.CcsDpe header#gb .AeBiU-LgbsSe:hover {
+    background-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  body.DO879e.CcsDpe header#gb .nUt0vb.dg8yV {
+    border-color: rgb(255 255 255 / 0.10) !important;
+  }
+
+  body.DO879e.CcsDpe header#gb .nUt0vb.dg8yV.aOXrUc {
+    border-radius: 10px 0 0 10px !important;
+  }
+
+  body.DO879e.CcsDpe header#gb .nUt0vb.dg8yV.rzhZMe {
+    border-radius: 0 10px 10px 0 !important;
+  }
+
+  body.DO879e.CcsDpe header#gb .nUt0vb.dg8yV.aOXrUc,
+  body.DO879e.CcsDpe[data-viewfamily="TASKS"] header#gb .nUt0vb.dg8yV.rzhZMe {
+    background-color: rgb(255 255 255 / 0.11) !important;
+    background-image: var(--oled-sheen);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  }
+
+  /* Drawer "Search for people" and GM3 filled text fields: 10px obsidian glass instead of 4px grey box. */
+  body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe {
+    border-radius: 10px !important;
+    background-color: #0e0e0e !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  /* Header search input & suggestions dropdown. */
+  body.DO879e.CcsDpe header#gb .gb_4d {
+    border-radius: 12px !important;
+    background-color: #0e0e0e !important;
+    border: 0 !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  body.DO879e.CcsDpe .gssb_e,
+  body.DO879e.CcsDpe .gssb_e .ASO_SUGGESTIONS_CONTAINER {
+    background-color: rgb(8 8 8 / 0.92) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    backdrop-filter: blur(28px) saturate(1.4);
+    border-radius: 14px !important;
+    box-shadow: var(--oled-rim), 0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
+  }
+
+  /* + Create FAB & expanded Create pill: T3 glass chip with 12px corners. */
+  body.DO879e.CcsDpe .dwlvNd:has(.gPr58d),
+  body.DO879e.CcsDpe .dwlvNd :is(.t9Sj3d-BIzmGd, .nUt0vb.gPr58d) {
+    border-radius: 12px !important;
+    background-color: #121212 !important;
+    background-image: var(--oled-sheen) !important;
+    box-shadow: var(--oled-rim), 0 8px 24px -6px rgb(0 0 0 / 0.85) !important;
+  }
+
+  body.DO879e.CcsDpe .dwlvNd:has(.gPr58d):hover,
+  body.DO879e.CcsDpe .dwlvNd :is(.t9Sj3d-BIzmGd, .nUt0vb.gPr58d):hover {
+    background-color: #1a1a1a !important;
+  }
+
+  /* Menus: T3 Code frosted obsidian glass. */
+  body.DO879e.CcsDpe :is(.O68mGe-xl07Ob, .tB5Jxf-xl07Ob-XxIAqe) {
+    border-radius: 14px !important;
+    background-color: rgb(8 8 8 / 0.90) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    backdrop-filter: blur(28px) saturate(1.4);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.11),
+      inset 0 1px 0 rgb(255 255 255 / 0.17),
+      0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
+  }
+
+  body.DO879e.CcsDpe :is(.O68mGe-xl07Ob, .tB5Jxf-xl07Ob-XxIAqe) :is([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], .aqdrmf-rymPhb-ibnC6b) {
+    border-radius: 8px !important;
+  }
+
+  /* Event detail / quick-create popovers & modal dialogs: 16px frosted glass. */
+  body.DO879e.CcsDpe :is(.ecHOgf, .uW2Fw-Sx9Kwc .uW2Fw-P5QLlc) {
+    border-radius: 16px !important;
+    background-color: rgb(8 8 8 / 0.92) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    backdrop-filter: blur(28px) saturate(1.4);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.11),
+      inset 0 1px 0 rgb(255 255 255 / 0.15),
+      0 24px 60px -10px rgb(0 0 0 / 0.92) !important;
+  }
+
+  body.DO879e.CcsDpe .ecHOgf .kma42e {
+    background: transparent !important;
+  }
+
+  body.DO879e.CcsDpe .cySkyb.RuSUmb {
+    border-radius: 16px !important;
+    background: rgb(10 10 10 / 0.92) !important;
+    box-shadow: var(--oled-rim), 0 16px 40px rgb(0 0 0 / 0.85) !important;
+  }
+
+  /* Tooltips: small glass. */
+  body.DO879e.CcsDpe .ne2Ple-suEOdc .ne2Ple-z59Tgd-OiiCO,
+  body.DO879e.CcsDpe .HPTfYd-suEOdc .HPTfYd-z59Tgd {
+    background-color: rgb(16 16 16 / 0.92) !important;
+    color: #eaeaea !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6) !important;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  /* Event blocks: keep calendar colors untouched, add a subtle hairline top rim. */
+  body.DO879e.CcsDpe .GTG3wb {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+
+  /* Thin neutral scrollbars inside drawer and grid scrollers. */
+  body.DO879e.CcsDpe :is(.hEtGGf, .YqtBEc, .v83gc) {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+  }
+}

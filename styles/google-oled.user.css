@@ -1,0 +1,396 @@
+/* ==UserStyle==
+@name         Google Search Obsidian
+@namespace    github.com/Priyansh4444/oled-userstyles
+@version      1.0.2
+@description  Pure black Google Search, Homepage, and AI Mode with T3 Code-style glass surfaces and calm corners.
+==/UserStyle== */
+
+@-moz-document regexp("https?://www\\.google\\.(com|co\\.[a-z]{2}|com\\.[a-z]{2}|[a-z]{2})/(webhp|search|imghp|videohp|\\?.*|$).*") {
+  /* Pure black base and neutral dark tokens whenever Google Dark Theme (data-dt="1") is active. */
+  html:has(> body[data-dt="1"]) {
+    color-scheme: dark;
+    --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
+    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --EpFNW: #000000 !important;
+    --ZXiaGf: #000000 !important;
+    --YaIeMb: #080808 !important;
+    --XKMDxc: #0a0a0a !important;
+    --DEeStf: #0a0a0a !important;
+    --Ijc2tf: #0e0e0e !important;
+    --TSWZIb: #0e0e0e !important;
+    --aYn2S: #101010 !important;
+    --BRLwE: #161616 !important;
+    --Lm570b: #1a1a1a !important;
+    --JclFj: rgb(255 255 255 / 0.10) !important;
+    --ONhrGd: rgb(255 255 255 / 0.10) !important;
+    --Yi4Nb: rgb(255 255 255 / 0.10) !important;
+    --D9aNi: rgb(255 255 255 / 0.06) !important;
+    --gVUKcd: rgb(0 0 0 / 0.72) !important;
+    --qdHZF: rgb(0 0 0 / 0.72) !important;
+  }
+
+  html:has(> body[data-dt="1"]),
+  body[data-dt="1"],
+  body[data-dt="1"].srp,
+  body[data-dt="1"] :is(#main, #cnt, #rcnt, .sfbg, .sfbgg, #searchform, #hdtb, #appbar, #top_nav, .DZ13He, .LAJCWc, .lE72Gc, .Casj2d, .qEn1od, .ho072b, .o3j99.c93Gbe, .KxwPGc, #fbar, .Ij8KCd) {
+    background-color: #000000 !important;
+  }
+
+  /* AI Overview bottom expand gradient and AI Mode bottom composer/thread fade. */
+  body[data-dt="1"] .zNsLfb,
+  body[data-dt="1"] .bPlg5e {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0), #000000 72%) !important;
+    background-color: transparent !important;
+  }
+
+  body[data-dt="1"] .Zze5V {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0) 0px, rgb(0 0 0 / 0.95) 16px, #000000 32px) !important;
+    background-color: transparent !important;
+  }
+
+  /* Homepage & SERP top header + footer hairlines. */
+  body[data-dt="1"] .sfbg {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) !important;
+  }
+
+  body[data-dt="1"] :is(.o3j99.c93Gbe, #fbar, .Ij8KCd) {
+    border-top: 1px solid rgb(255 255 255 / 0.06) !important;
+  }
+
+  body[data-dt="1"] .b2hzT {
+    border-bottom-color: rgb(255 255 255 / 0.06) !important;
+  }
+
+  /* Main search bar: frosted obsidian glass with calm corners. */
+  body[data-dt="1"] .RNNXgb {
+    background-color: #0c0c0c !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  body[data-dt="1"] .RNNXgb:hover,
+  body[data-dt="1"].emcav .RNNXgb,
+  body[data-dt="1"] .emcav .RNNXgb,
+  body[data-dt="1"] .RNNXgb:focus-within {
+    background-color: #101010 !important;
+    box-shadow: var(--oled-rim-strong), 0 12px 32px -10px rgb(0 0 0 / 0.85) !important;
+  }
+
+  body[data-dt="1"] .emcav .RNNXgb {
+    border-radius: 16px 16px 0 0 !important;
+  }
+
+  body[data-dt="1"] .RNNXgb :is(.SDkEP, .dRYYxd, .ywK6Rd, .plR5qb) {
+    background-color: transparent !important;
+  }
+
+  body[data-dt="1"] .RNNXgb .bvUkz,
+  body[data-dt="1"] .RNNXgb .plR5qb {
+    background-color: #161616 !important;
+    box-shadow: var(--oled-rim) !important;
+    border-radius: 10px !important;
+  }
+
+  body[data-dt="1"] .RNNXgb .plR5qb:hover,
+  body[data-dt="1"] .RNNXgb .plR5qb:hover .bvUkz {
+    background-color: #202020 !important;
+  }
+
+  /* Autocomplete suggestions panel. */
+  body[data-dt="1"] :is(.UUbT9 .aajZCb, .OBMEnb) {
+    background-color: rgb(10 10 10 / 0.96) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 120px) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    backdrop-filter: blur(28px) saturate(1.4);
+    border: 0 !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: var(--oled-rim-strong), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
+  }
+
+  body[data-dt="1"] .sbhl {
+    background-color: rgb(255 255 255 / 0.07) !important;
+    border-radius: 8px !important;
+  }
+
+  body[data-dt="1"] .xtSCL {
+    border-top-color: rgb(255 255 255 / 0.07) !important;
+  }
+
+  /* Homepage "Google Search" & "I'm Feeling Lucky" buttons. */
+  body[data-dt="1"] :is(.FPdoLc, .CqAVzb) input:is(.gNO89b, .RNmpXc),
+  body[data-dt="1"] :is(.FPdoLc, .CqAVzb) input[type="submit"] {
+    background-color: #141414 !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: var(--oled-rim) !important;
+    color: #eaeaea !important;
+  }
+
+  body[data-dt="1"] :is(.FPdoLc, .CqAVzb) input:is(.gNO89b, .RNmpXc, [type="submit"]):hover {
+    background-color: #1e1e1e !important;
+    box-shadow: var(--oled-rim-strong) !important;
+    color: #ffffff !important;
+  }
+
+  /* AI Overview & AI Mode (udm=50): prompt bubble, citation pills, source cards, and floating composer. */
+  body[data-dt="1"] .tbIZh {
+    background-color: #0e0e0e !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 14px 4px 14px 14px !important;
+    box-shadow: var(--oled-rim) !important;
+    color: #f0f0f0 !important;
+  }
+
+  body[data-dt="1"] .WvMdHd {
+    background-color: #0b0b0b !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  body[data-dt="1"] .WvMdHd:hover {
+    background-color: #131313 !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+
+  body[data-dt="1"] .Wz64kf {
+    background-color: transparent !important;
+  }
+
+  body[data-dt="1"] :is(.vDOt8c, .Ql6Csf, .N4Jf1d) {
+    background-color: #141414 !important;
+    box-shadow: var(--oled-rim) !important;
+    border-radius: 8px !important;
+  }
+
+  body[data-dt="1"] .N4Jf1d {
+    border-radius: 9999px !important;
+  }
+
+  body[data-dt="1"] .e3RQ5d {
+    background-color: transparent !important;
+  }
+
+  body[data-dt="1"] .G8GJkb {
+    background-color: #0b0b0b !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: var(--oled-rim-strong), 0 12px 32px -10px rgb(0 0 0 / 0.88) !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc) {
+    background-color: #161616 !important;
+    box-shadow: var(--oled-rim) !important;
+    color: #e5e5e5 !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc):hover {
+    background-color: #222222 !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc.vpw7Fc:hover {
+    background-color: rgb(255 255 255 / 0.08) !important;
+  }
+
+  body[data-dt="1"] :is(.PpHF4, .qacuz) {
+    background-color: #161616 !important;
+    box-shadow: var(--oled-rim) !important;
+    border-radius: 10px !important;
+  }
+
+  body[data-dt="1"] .ho072b,
+  body[data-dt="1"] .LAJCWc {
+    box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.06) !important;
+  }
+
+  body[data-dt="1"] .Hkr1Xb:hover {
+    background-color: rgb(255 255 255 / 0.04) !important;
+    border-radius: 10px !important;
+  }
+
+  body[data-dt="1"] .aDjCwd {
+    background-color: rgb(255 255 255 / 0.085) !important;
+    background-image: var(--oled-sheen) !important;
+    box-shadow: var(--oled-rim-strong) !important;
+    border-radius: 10px !important;
+  }
+
+  body[data-dt="1"] .ecHJbe {
+    background-color: #0b0b0b !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  /* SERP AI Overview bottom fade scrim and passage highlight in neutral Obsidian tones. */
+  body[data-dt="1"] :is(.iIXkZe, .LrrQLb) {
+    background-image: linear-gradient(transparent 0px, rgb(0 0 0 / 0.9) 52px, #000 80px) !important;
+  }
+
+  body[data-dt="1"] mark.b6AQX {
+    background-image: linear-gradient(90deg, rgb(255 255 255 / 0.14) 50%, transparent 50%) !important;
+    color: #fff !important;
+  }
+
+  /* AI Mode & Search hover tooltips. */
+  body[data-dt="1"] .LGKDTe.BQmez {
+    background-color: #121212 !important;
+    color: #f0f0f0 !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim), 0 8px 24px rgb(0 0 0 / 0.85) !important;
+  }
+
+  body[data-dt="1"] .LGKDTe.BQmez .xYn6Gf {
+    color: #f0f0f0 !important;
+  }
+
+  /* Search result cards, People Also Ask, Knowledge Panel, and menus. */
+  body[data-dt="1"] :is(.kp-blk, .I6TXqe, .g-blk, g-card) {
+    background-color: #090909 !important;
+    border-color: rgb(255 255 255 / 0.08) !important;
+    border-radius: 14px !important;
+  }
+
+  body[data-dt="1"] [role="menu"],
+  body[data-dt="1"] [role="dialog"] {
+    background-color: rgb(10 10 10 / 0.96) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    backdrop-filter: blur(28px) saturate(1.4);
+    border: 0 !important;
+    border-radius: 14px !important;
+    box-shadow: var(--oled-rim-strong), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
+  }
+
+  body[data-dt="1"] ::selection {
+    background-color: rgb(255 255 255 / 0.22);
+  }
+
+  body[data-dt="1"] :focus-visible {
+    outline: 1.5px solid rgb(255 255 255 / 0.34) !important;
+    outline-offset: 2px;
+  }
+
+  body[data-dt="1"] .RNNXgb :is(input, textarea):focus-visible,
+  body[data-dt="1"] textarea.e3RQ5d:focus-visible {
+    outline: none !important;
+  }
+
+  /* Embedded Google Apps launcher iframe container: match dark color-scheme & rounded corners so zero outer square shows. */
+  body[data-dt="1"] div:has(> iframe[src*="ogs.google.com"]),
+  body[data-dt="1"] iframe[src*="ogs.google.com"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    color-scheme: dark !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Google Apps launcher iframe on Google Search/Homepage. */
+@-moz-document regexp("https://ogs\\.google\\.com/.*origin=(https%3A%2F%2F|https%3a%2f%2f)www\\.google\\..*") {
+  html,
+  body.EIlDfe {
+    color-scheme: dark !important;
+    background: transparent !important;
+    --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
+    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.13), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  .EHzcec,
+  .nz9sqb.EHzcec {
+    color-scheme: dark !important;
+    --gm3-sys-color-surface: #050505 !important;
+    --gm3-sys-color-surface-container-low: #0c0c0c !important;
+    --gm3-sys-color-surface-container-high: #141414 !important;
+    --gm3-sys-color-surface-container-highest: #1c1c1c !important;
+    --gm3-sys-color-on-surface: #eaeaea !important;
+    --gm3-sys-color-on-surface-variant: #a6a6a6 !important;
+    --gm3-sys-color-primary: #eaeaea !important;
+    --gm3-sys-color-outline: rgb(255 255 255 / 0.14) !important;
+    background: #050505 !important;
+    background-color: #050505 !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    box-shadow: var(--oled-rim-strong), 0 16px 40px -8px rgb(0 0 0 / 0.92) !important;
+    color: #eaeaea !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgb(255 255 255 / 0.18) transparent !important;
+  }
+
+  .EHzcec::-webkit-scrollbar {
+    width: 10px !important;
+  }
+
+  .EHzcec::-webkit-scrollbar-track,
+  .EHzcec::-webkit-scrollbar-track:hover {
+    background: transparent !important;
+  }
+
+  .EHzcec::-webkit-scrollbar-thumb {
+    background: padding-box rgb(255 255 255 / 0.18) !important;
+    border: 3px solid transparent !important;
+    border-radius: 8px !important;
+    min-height: 44px;
+  }
+
+  .EHzcec .LVal7b,
+  .nz9sqb.EHzcec .LVal7b {
+    background-color: #0c0c0c !important;
+    background-image: var(--oled-sheen) !important;
+    color: #c8c8c8 !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  .EHzcec .kejiBe {
+    color: #f0f0f0 !important;
+  }
+
+  .EHzcec .XOaCHd {
+    background-color: #161616 !important;
+    background-image: var(--oled-sheen) !important;
+    color: #eaeaea !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+
+  .EHzcec .XOaCHd:hover {
+    background-color: #222222 !important;
+  }
+
+  .EHzcec .XOaCHd :is(g, path):not(clipPath *) {
+    fill: #e5e5e5 !important;
+  }
+
+  .EHzcec .tX9u1b:hover,
+  .nz9sqb .tX9u1b:hover {
+    background: #141414 !important;
+    box-shadow: var(--oled-rim) !important;
+    border-radius: 10px !important;
+  }
+
+  .EHzcec .Rq5Gcb,
+  .nz9sqb .Rq5Gcb,
+  .EHzcec .NPEKs {
+    color: #e5e5e5 !important;
+  }
+
+  .EHzcec .NQV3m,
+  .nz9sqb .NQV3m {
+    background-color: #141414 !important;
+    background-image: var(--oled-sheen) !important;
+    color: #eaeaea !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+}

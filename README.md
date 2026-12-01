@@ -1,0 +1,117 @@
+# Obsidian Userstyles
+
+Pure `#000000` OLED dark themes for your daily web workspace — with crisp glass surfaces, subtle top-lit hairlines, calmer corners, neutral focus rings, and zero slate-blue wash.
+
+Built for **Gemini**, **NotebookLM / Gemini Notebook**, **ChatGPT**, **YouTube**, **Instagram**, **Gmail + Chat**, **Google Calendar**, and **Google Search + AI Mode**.
+
+> [!NOTE]
+> Every stylesheet respects the host app's dark mode toggle and preserves embedded media, charts, video controls, calendar event colors, and rich emails.
+
+---
+
+## Showcase
+
+<table>
+  <tr>
+    <td width="50%">
+      <a href="styles/gemini-oled.user.css"><img src="assets/thumbnails/gemini-obsidian.jpg" alt="Gemini Obsidian"></a>
+      <br><strong>Gemini Obsidian</strong> · <code>v1.3.8</code> — Seamless <code>#000</code> canvas, Canvas preview, Daily Brief, Calendar cards &amp; opaque composer menus (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/gemini-oled.user.css">Install</a>)
+    </td>
+    <td width="50%">
+      <a href="styles/chatgpt-oled.user.css"><img src="assets/thumbnails/chatgpt-obsidian.jpg" alt="ChatGPT Obsidian"></a>
+      <br><strong>ChatGPT Obsidian</strong> · <code>v1.1.5</code> — Pure black workspace, Vesper code colors, Iosevka Fixed &amp; crisp framed code blocks (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/chatgpt-oled.user.css">Install</a>)
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="styles/gmail-oled.user.css"><img src="assets/thumbnails/gmail-obsidian.jpg" alt="Gmail Obsidian"></a>
+      <br><strong>Gmail Obsidian</strong> · <code>v1.1.6</code> — Obsidian inbox, compose glass, Workspace Apps launcher, and native-neutral embedded Google Chat (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/gmail-oled.user.css">Install</a>)
+    </td>
+    <td width="50%">
+      <a href="styles/google-oled.user.css"><img src="assets/thumbnails/google-obsidian.jpg" alt="Google Search Obsidian"></a>
+      <br><strong>Google Search Obsidian</strong> · <code>v1.0.2</code> — Homepage, Search SERP, AI Overview, AI Mode (<code>udm=50</code>), and Search Apps grid (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/google-oled.user.css">Install</a>)
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="styles/youtube-oled.user.css"><img src="assets/thumbnails/youtube-obsidian.jpg" alt="YouTube Obsidian"></a>
+      <br><strong>YouTube Obsidian</strong> · <code>v1.1.12</code> — Pure OLED feed, watch page, Shorts without ambient wash &amp; opaque dropdowns (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/youtube-oled.user.css">Install</a>)
+    </td>
+    <td width="50%">
+      <a href="styles/calendar-oled.user.css"><img src="assets/thumbnails/calendar-obsidian.jpg" alt="Calendar Obsidian"></a>
+      <br><strong>Calendar Obsidian</strong> · <code>v1.0.0</code> — Pure black grid, floating glass popovers &amp; intact event/calendar colors (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/calendar-oled.user.css">Install</a>)
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="styles/gemini-notebook-oled.user.css"><img src="assets/thumbnails/notebook-obsidian.jpg" alt="Gemini Notebook Obsidian"></a>
+      <br><strong>Gemini Notebook Obsidian</strong> · <code>v1.1.2</code> — Obsidian Studio, source viewer, and note cards for NotebookLM (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/gemini-notebook-oled.user.css">Install</a>)
+    </td>
+    <td width="50%">
+      <a href="styles/instagram-oled.user.css"><img src="assets/thumbnails/instagram-obsidian.jpg" alt="Instagram Obsidian"></a>
+      <br><strong>Instagram Obsidian</strong> · <code>v1.1.7</code> — Pure black feed, DMs, Reels, and calmer post modals without stray focus rings (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/instagram-oled.user.css">Install</a>)
+    </td>
+  </tr>
+</table>
+
+---
+
+## Quick Install
+
+1. Install the **[Stylus](https://add0n.com/stylus.html)** browser extension.
+2. Enable **Dark mode** on each target website.
+3. Click any **Install** link above (or import all 8 themes at once via [`stylus-oled-import.json`](stylus-oled-import.json) in Stylus **Manage → Backup → Import**).
+
+Full walkthrough & troubleshooting live in [`docs/INSTALL.md`](docs/INSTALL.md).
+
+---
+
+## Stylesheets Included
+
+| Style | Version | Domains / Scope | Key Touches |
+| :--- | :--- | :--- | :--- |
+| [Gemini Obsidian](styles/gemini-oled.user.css) | `1.3.8` | `gemini.google.com` | Pure `#000` canvas, Daily Brief & Canvas preview, Calendar cards, opaque `+` upload menu, crisp video lightbox |
+| [ChatGPT Obsidian](styles/chatgpt-oled.user.css) | `1.1.5` | `chatgpt.com` | `#000` sidebar & thread canvas, bordered code blocks with compact symmetric padding, Vesper syntax & Iosevka Fixed |
+| [Gmail Obsidian](styles/gmail-oled.user.css) | `1.1.6` | `mail.google.com`, `ogs.google.com`, `chat.google.com` | Preserved email contrast, single `Inbox` chip, Unsubscribe modal, Chat `Active` flyout & neutral embedded Chat frames |
+| [Google Search Obsidian](styles/google-oled.user.css) | `1.0.2` | `www.google.*` search, `ogs.google.com` | Dark-theme-gated (`data-dt="1"`), SERP cards, `#000` AI Overview scrim, AI Mode composer & Search Apps popover |
+| [YouTube Obsidian](styles/youtube-oled.user.css) | `1.1.12` | `youtube.com` | `#000` watch & browse pages, opaque Sort-by/action menus, clean Shorts frame with ambient glow disabled |
+| [Calendar Obsidian](styles/calendar-oled.user.css) | `1.0.0` | `calendar.google.com` | Pure `#000` calendar grid, Obsidian glass menus & popovers, preserved category colors |
+| [Gemini Notebook Obsidian](styles/gemini-notebook-oled.user.css) | `1.1.2` | `notebook.google.com`, `notebooklm.google.com` | `#000` workspace & source cards with cohesive Obsidian borders & tooltips |
+| [Instagram Obsidian](styles/instagram-oled.user.css) | `1.1.7` | `instagram.com` | `#000` feed/Messages/Reels, neutral dark panels, focus-ring polish on dialog comment boxes |
+
+---
+
+## Design Language
+
+Every stylesheet uses the same visual tokens so tabs feel unified:
+
+- **True OLED Canvas**: `#000000` backgrounds with zero muddy `#131314` or `#202124` slate wash.
+- **Elevated Obsidian Glass**: `#080808`–`#0e0e0e` surfaces with subtle top sheen (`linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%)`).
+- **Crisp Hairline Rims**: `rgb(255 255 255 / 0.08)`–`0.14` inner borders instead of harsh drop-shadows or Material pastel fills.
+- **Neutral Focus & Selection**: Soft monochrome focus outlines (`rgb(255 255 255 / 0.34)`), omitting rings on search boxes and textareas.
+
+---
+
+## Development & Static Tests
+
+All `@-moz-document` blocks, UserStyle headers, Stylus bundle parity (`stylus-oled-import.json`), regex matchers, and UI regression guards are tested statically on every push:
+
+```bash
+# Validate UserStyle metadata, brace/string/comment balance, regexes, PII rules & bundle parity
+python3 scripts/validate_styles.py
+
+# Regenerate stylus-oled-import.json from styles/*.user.css (or pass --check in CI)
+python3 scripts/build_bundle.py
+python3 scripts/build_bundle.py --check
+
+# Run unit + UI regression test suite
+python3 -m unittest discover -s tests -v
+```
+
+See [`.github/workflows/validate.yml`](.github/workflows/validate.yml) for CI setup.
+
+---
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

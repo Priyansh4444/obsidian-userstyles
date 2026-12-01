@@ -1,0 +1,199 @@
+/* ==UserStyle==
+@name         Instagram Obsidian
+@namespace    github.com/Priyansh4444/oled-userstyles
+@version      1.1.7
+@description  Pure black Instagram with neutral panels and T3 Code-style glass touches.
+==/UserStyle== */
+
+@-moz-document domain("instagram.com") {
+  /* Specificity (0,3,1) beats Instagram's .x19zaf39.x19zaf39:root / .x1fi1vna.x1fi1vna:root (0,3,0) tokens. */
+  html.__fb-dark-mode.__fb-dark-mode:root,
+  html.__fb-dark-mode.__fb-dark-mode,
+  html.__fb-dark-mode.__fb-dark-mode :not(.__fb-light-mode, .__fb-light-mode *) {
+    --ig-primary-background: 0, 0, 0;
+    --ig-stroke-prism: 0, 0, 0;
+    --ig-secondary-background: 16, 16, 16;
+    --ig-elevated-background: 16, 16, 16;
+    --ig-secondary-elevated-background: 22, 22, 22;
+    --ig-bubble-background: 16, 16, 16;
+    --ig-banner-background: 16, 16, 16;
+    --ig-highlight-background: 22, 22, 22;
+    --ig-dropdown-background: 16, 16, 16;
+    --ig-menu-background-color: 16, 16, 16;
+    --ig-separator: 30, 30, 30;
+    --ig-elevated-separator: 36, 36, 36;
+    --ig-incoming-message-bubble: 24, 24, 24;
+    --ig-input-disabled-background-color: 16, 16, 16;
+    --ig-colors-button-secondary-background: 24, 24, 24;
+    --ig-colors-button-secondary-background--hover: 34, 34, 34;
+    --ig-colors-button-secondary-background--pressed: 34, 34, 34;
+    --ig-colors-button-secondary-elevated-background: 28, 28, 28;
+    --ig-background-blur: 16, 16, 16, 1;
+    --ig-background-always-dark-blur: rgb(16 16 16 / 0.82);
+    --ig-toast-prism-background-color: rgba(16, 16, 16, .95);
+    --ig-toggle-background-off-prism: 40, 40, 40;
+
+    /* Meta Prism & BSLDS bluish-slate dark tokens (#0c1014, #191c1f, #25292e, #2b3036, #323435). */
+    --background-primary: #000000;
+    --background-elevated: #0a0a0a;
+    --background-raised: #101010;
+    --background-secondary: #101010;
+    --background-secondary-strong: #181818;
+    --background-secondary-stronger: #222222;
+    --background-inverse-weakest: #161616;
+    --background-blur: rgb(16 16 16 / 0.72);
+    --background-blur-fallback: rgb(8 8 8 / 0.94);
+    --background-blur-hover: rgb(26 26 26 / 0.8);
+    --background-blur-hover-fallback: rgb(26 26 26 / 0.94);
+    --background-blur-menu: rgb(16 16 16 / 0.85);
+    --background-blur-strong: rgb(12 12 12 / 0.88);
+    --background-blur-strong-fallback: rgb(12 12 12 / 0.95);
+    --fixed-always-dark-blur: rgb(16 16 16 / 0.78);
+    --fixed-always-dark-blur-fallback: rgb(12 12 12 / 0.95);
+    --overlay-primary: rgb(0 0 0 / 0.75);
+    --overlay-secondary: rgb(0 0 0 / 0.55);
+    --bslds-gray-0300: #141414;
+    --bslds-gray-0400: #1a1a1a;
+    --base-colors-legacy-grayscale-gray-08: #1a1a1a;
+    --border-secondary: #222222;
+    --border-primary-weaker: #444444;
+    --toast-background-web: #101010;
+    --tooltip-background: rgb(16 16 16 / 0.92);
+    --callout-background: #121212;
+    --button-filled-secondary-background: #181818;
+    --igds-dialog-border-radius: 16px;
+    --igds-menu-border-radius: 14px;
+
+    --web-wash: #000;
+    --wash: #161616;
+    --surface-background: #101010;
+    --card-background: #101010;
+    --card-background-flat: #161616;
+    --popover-background: #161616;
+    --popover-card-background: #101010;
+    --messenger-card-background: #101010;
+    --input-background: #101010;
+    --input-background-hover: #101010;
+    --nav-bar-background: #000;
+    --comment-background: #161616;
+    --chat-incoming-message-bubble-background-color: #181818;
+    --toast-background: #101010;
+    --overlay-alpha-80: rgba(0, 0, 0, .7);
+    --always-dark-overlay: rgba(16, 16, 16, .8);
+  }
+
+  :root.__fb-dark-mode body {
+    background-color: #000;
+  }
+
+  /* Prism portals (.x1fi1vna) set oversized 22px-32px radii locally. */
+  html.__fb-dark-mode.__fb-dark-mode .x1fi1vna:not(.__fb-light-mode, .__fb-light-mode *) {
+    --dialog-corner-radius: 16px;
+    --card-container-radius: 16px;
+    --media-large-corner-radius: 16px;
+    --bottom-sheet-corner-radius: 16px;
+    --bottom-sheet-background-corner-radius: 16px;
+    --toast-corner-radius: 12px;
+    --tooltip-corner-radius: 8px;
+    --callout-corner-radius: 12px;
+    --button-corner-radius: 10px;
+    --button-corner-radius-medium: 10px;
+    --button-large-corner-radius: 12px;
+    --button-medium-corner-radius: 10px;
+    --button-small-corner-radius: 8px;
+    --input-corner-radius: 10px;
+  }
+
+  /* Post and reel dialogs: a neutral near-black panel instead of blue-grey. */
+  .__fb-dark-mode [role="dialog"] :not(.__fb-light-mode, .__fb-light-mode *) {
+    --ig-primary-background: 10, 10, 10;
+  }
+
+  :root.__fb-dark-mode,
+  .__fb-dark-mode :not(.__fb-light-mode, .__fb-light-mode *) {
+    --web-always-black: 0, 0, 0;
+    --overlay-alpha-80: rgba(0, 0, 0, .78);
+  }
+
+  /* Hard-coded #212328 surfaces (post dialog side panel, header, and fixed dark overlays). */
+  .__fb-dark-mode :is(.x1b5io7h, ._at8n) {
+    background-color: rgb(var(--ig-elevated-background)) !important;
+  }
+
+  .__fb-dark-mode .x3fzhgg {
+    background-color: rgb(16 16 16 / 0.65) !important;
+  }
+
+  .__fb-dark-mode .xiey6ah {
+    background-color: rgb(12 12 12 / 0.95) !important;
+  }
+
+  /* Post dialog: a hairline glass rim so its edge reads against the backdrop. */
+  .__fb-dark-mode [role="dialog"] [role="presentation"]:has([role="presentation"]) {
+    border-radius: 16px;
+    outline: 1px solid rgb(255 255 255 / 0.08);
+    outline-offset: -1px;
+  }
+
+  .__fb-dark-mode [role="dialog"] [role="presentation"] [role="presentation"] {
+    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .__fb-dark-mode div[role="button"]:has(> svg[aria-label="Close"]):focus-visible,
+  .__fb-dark-mode div[role="button"]:has(svg[aria-label="Close"]):focus-visible {
+    outline: 1px solid rgb(255 255 255 / 0.18) !important;
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+
+  /* Reels: drop the blurred ambient glow so the page around each reel stays true black. */
+  .__fb-dark-mode img[aria-hidden="true"].x1ornlvm {
+    display: none !important;
+  }
+
+  /* Auto-focused items (the linked comment) get a soft rim, not a 2px grey box. */
+  .__fb-dark-mode [role="dialog"] :is(button, a, [role="button"], [tabindex]):not(input, textarea):focus-visible {
+    outline: 1px solid rgb(255 255 255 / 0.18) !important;
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+
+  .__fb-dark-mode [role="dialog"] :is(input, textarea):focus-visible {
+    outline: none !important;
+  }
+
+  /* T3 Code touches. */
+  .__fb-dark-mode ::selection {
+    background-color: rgb(255 255 255 / 0.22);
+  }
+
+  .__fb-dark-mode :focus-visible {
+    outline-color: rgb(255 255 255 / 0.45) !important;
+  }
+
+  :root.__fb-dark-mode,
+  .__fb-dark-mode :is([role="dialog"], [role="listbox"]) {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+  }
+
+  /* Search field (/explore and search drawer): 10px glass field instead of a 25px pill. */
+  .__fb-dark-mode input[aria-label="Search input"],
+  .__fb-dark-mode div:has(input[aria-label="Search input"]):not(:has(main, nav)) div[role="button"] {
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+
+  /* Floating Messages pill: dark glass with a top-lit rim. */
+  .__fb-dark-mode div[role="button"]:has(> * svg[aria-label="Messages"]),
+  .__fb-dark-mode div[role="button"]:has(svg[aria-label="Messages"]):not(a *, nav *) {
+    background-color: rgb(10 10 10 / 0.78) !important;
+    background-image: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.10),
+      0 10px 28px -8px rgb(0 0 0 / 0.85) !important;
+  }
+}
