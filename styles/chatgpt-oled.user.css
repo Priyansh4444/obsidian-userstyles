@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ChatGPT Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.5
+@version      1.1.6
 @description  Pure black ChatGPT with T3 Code-style glass, Iosevka, and Vesper code colors.
 ==/UserStyle== */
 
@@ -71,7 +71,7 @@
     --color-surface: #000;
   }
 
-  :root:is(.dark, [data-theme="dark"]) ::selection {
+  :root:is(.dark, [data-theme="dark"]) :is(p, li, a, h1, h2, h3, h4, td, th, code, pre, blockquote, .cm-line)::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -82,13 +82,17 @@
 
   html,
   body,
-  * {
-    letter-spacing: -0.5px !important;
+  button,
+  input,
+  select,
+  textarea {
+    letter-spacing: -0.5px;
     font-family: "Iosevka Fixed";
   }
 
-  :is(code, .hljs) {
+  :is(code, pre, .hljs, .cm-scroller, .cm-content, .cm-line) {
     font-family: "Iosevka Fixed", monospace !important;
+    letter-spacing: -0.5px;
   }
 
   /* Calmer corners, matching T3 Code. */
@@ -101,7 +105,7 @@
   }
 
   /* Composer: clear the outer 28px grey pill wrapper so only [data-composer-body] draws 16px glass. */
-  :root:is(.dark, [data-theme="dark"]) :is([role="presentation"], fieldset) :has(> [data-composer-body]),
+  :root:is(.dark, [data-theme="dark"]) :is([role="presentation"], fieldset) div:has(> [data-composer-body]),
   :root:is(.dark, [data-theme="dark"]) [role="presentation"]:has(> [data-composer-body]) {
     border-radius: 16px !important;
     background: transparent !important;
@@ -206,11 +210,15 @@
     --dp-surface: #0a0a0a;
   }
 
-  :root:is(.dark, [data-theme="dark"]) .dark\:bg-\[\#212121\]\!:not([data-user-message-bubble] *) {
+  :root:is(.dark, [data-theme="dark"]) :is([data-message-author-role="assistant"], [data-radix-menu-content], [role="dialog"]) :is(.dark\:bg-\[\#212121\]\!, .dark\:bg-\[\#303030\]\!) {
+    background-color: #101010 !important;
+  }
+
+  :root:is(.dark, [data-theme="dark"]) .dark\:bg-\[\#212121\]\!:not([data-user-message-bubble]) {
     background-color: #0e0e0e !important;
   }
 
-  :root:is(.dark, [data-theme="dark"]) .dark\:bg-\[\#303030\]\!:not([data-user-message-bubble] *) {
+  :root:is(.dark, [data-theme="dark"]) .dark\:bg-\[\#303030\]\!:not([data-user-message-bubble]) {
     background-color: #141414 !important;
   }
 
@@ -335,11 +343,9 @@
   :root:is(.dark, [data-theme="dark"]) [data-radix-popper-content-wrapper] [role="tooltip"],
   :root:is(.dark, [data-theme="dark"]) [data-radix-popper-content-wrapper] > [data-side]:not([data-radix-menu-content]),
   :root:is(.dark, [data-theme="dark"]) .Mybt3y4Q {
-    background-color: rgb(16 16 16 / 0.92) !important;
+    background-color: rgb(16 16 16 / 0.94) !important;
     border-radius: 8px !important;
     box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6) !important;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
   }
 
   /* Neutral focus ring. */

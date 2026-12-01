@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gemini Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.3.8
+@version      1.3.9
 @description  Pure black Gemini with T3 Code-style glass, calmer corners, and sheen.
 ==/UserStyle== */
 
@@ -104,7 +104,7 @@
     outline-offset: 2px;
   }
 
-  body.dark-theme ::selection {
+  body.dark-theme :is(p, li, a, h1, h2, h3, h4, td, th, code, pre, blockquote)::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -207,10 +207,8 @@
     --gem-sys-color--surface: #101010;
     --gem-sys-color--surface-bright: #101010;
     border-radius: 20px !important;
-    background-color: rgb(10 10 10 / 0.72) !important;
+    background-color: rgb(10 10 10 / 0.94) !important;
     background-image: var(--oled-sheen);
-    -webkit-backdrop-filter: blur(20px) saturate(1.3);
-    backdrop-filter: blur(20px) saturate(1.3);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.065),
       inset 0 1px 0 rgb(255 255 255 / 0.11),
@@ -351,8 +349,8 @@
   }
 
   /* Rows without a slider: the selected button draws the chip itself. */
-  body.dark-theme .gem-segmented-button-row:not(:has(.gem-segmented-button-row-slider)) .gem-segmented-button.gem-segmented-button-selected .gem-segmented-button-action,
-  body.dark-theme .gem-segmented-button.gem-segmented-button-selected:not(gem-segmented-button-row *) .gem-segmented-button-action {
+  body.dark-theme .gem-segmented-button-row:not(:has(> .gem-segmented-button-row-slider)) .gem-segmented-button.gem-segmented-button-selected .gem-segmented-button-action,
+  body.dark-theme .gem-segmented-button.gem-segmented-button-selected:not(.gem-segmented-button-row .gem-segmented-button) .gem-segmented-button-action {
     background-color: rgb(255 255 255 / 0.08) !important;
     background-image: var(--oled-sheen) !important;
     box-shadow: var(--oled-rim) !important;
@@ -551,13 +549,11 @@
     padding-bottom: 8px;
   }
 
-  /* Toast snackbars ("Deleted ...", etc.): frosted T3 obsidian glass instead of flat #282828. */
+  /* Toast snackbars ("Deleted ...", etc.): obsidian glass instead of flat #282828. */
   body.dark-theme .mat-mdc-snack-bar-container :is(.mdc-snackbar__surface, .mat-mdc-snackbar-surface) {
-    background-color: rgb(12 12 12 / 0.96) !important;
+    background-color: rgb(14 14 14 / 0.96) !important;
     background-image: var(--oled-sheen) !important;
     border-radius: 12px !important;
-    -webkit-backdrop-filter: blur(24px) saturate(1.3);
-    backdrop-filter: blur(24px) saturate(1.3);
     box-shadow: var(--oled-rim-strong), 0 12px 32px rgb(0 0 0 / 0.85) !important;
   }
 
@@ -641,20 +637,16 @@
 
   /* Small glass pieces: scroll-to-bottom and tooltips. */
   body.dark-theme :is(.scroll-to-bottom-button, button[aria-label="Scroll to bottom"]) {
-    background-color: rgb(10 10 10 / 0.8) !important;
+    background-color: rgb(14 14 14 / 0.94) !important;
     background-image: var(--oled-sheen);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
     box-shadow: var(--oled-rim), 0 6px 16px rgb(0 0 0 / 0.6) !important;
   }
 
   body.dark-theme .mdc-tooltip__surface {
-    background-color: rgb(16 16 16 / 0.92) !important;
+    background-color: rgb(16 16 16 / 0.94) !important;
     color: #eaeaea !important;
     border-radius: 8px !important;
     box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
   }
 
   /* Library rows & Media tiles: neutral obsidian glass instead of #141414 / #353637. */

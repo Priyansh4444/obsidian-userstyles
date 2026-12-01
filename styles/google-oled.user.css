@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Google Search Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.2
+@version      1.0.3
 @description  Pure black Google Search, Homepage, and AI Mode with T3 Code-style glass surfaces and calm corners.
 ==/UserStyle== */
 
@@ -119,9 +119,8 @@
     border-top-color: rgb(255 255 255 / 0.07) !important;
   }
 
-  /* Homepage "Google Search" & "I'm Feeling Lucky" buttons. */
-  body[data-dt="1"] :is(.FPdoLc, .CqAVzb) input:is(.gNO89b, .RNmpXc),
-  body[data-dt="1"] :is(.FPdoLc, .CqAVzb) input[type="submit"] {
+  /* Homepage & autocomplete dropdown "Google Search" / "I'm Feeling Lucky" buttons. */
+  body[data-dt="1"] :is(.FPdoLc, .CqAVzb, .eemHY, .T14B5e) input:is(.gNO89b, .RNmpXc, [type="submit"]) {
     background-color: #141414 !important;
     background-image: var(--oled-sheen) !important;
     border: 0 !important;
@@ -130,7 +129,7 @@
     color: #eaeaea !important;
   }
 
-  body[data-dt="1"] :is(.FPdoLc, .CqAVzb) input:is(.gNO89b, .RNmpXc, [type="submit"]):hover {
+  body[data-dt="1"] :is(.FPdoLc, .CqAVzb, .eemHY, .T14B5e) input:is(.gNO89b, .RNmpXc, [type="submit"]):hover {
     background-color: #1e1e1e !important;
     box-shadow: var(--oled-rim-strong) !important;
     color: #ffffff !important;
@@ -268,7 +267,7 @@
     box-shadow: var(--oled-rim-strong), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
   }
 
-  body[data-dt="1"] ::selection {
+  body[data-dt="1"] :is(p, span, li, a, h1, h2, h3, h4, td, th, code, pre, blockquote)::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -367,7 +366,7 @@
     background-color: #222222 !important;
   }
 
-  .EHzcec .XOaCHd :is(g, path):not(clipPath *) {
+  .EHzcec .XOaCHd :is(g, path):not(clipPath g, clipPath path) {
     fill: #e5e5e5 !important;
   }
 

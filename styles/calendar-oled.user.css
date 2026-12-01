@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Calendar Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.0
+@version      1.0.1
 @description  Pure black Google Calendar with T3 Code-style glass, calmer corners, and preserved event colors.
 ==/UserStyle== */
 
@@ -9,7 +9,7 @@
   /* Pure black and neutral dark Material 3 tokens across Calendar dark mode and device dark mode. */
   @media (prefers-color-scheme: dark) {
     body.DO879e.PC2yOb,
-    body.DO879e.PC2yOb :not(.GTG3wb, .GTG3wb *) {
+    body.DO879e.PC2yOb :is(.tEhMVd, [role="dialog"], .O68mGe-xl07Ob, .tB5Jxf-xl07Ob-XxIAqe, .Kk7lMc-Ia7Qfc-to915) {
       --gm3-sys-color-background: #000;
       --gm3-sys-color-background-rgb: 0, 0, 0;
       --gm3-sys-color-surface: #000;
@@ -141,7 +141,7 @@
   }
 
   /* Selection & neutral keyboard focus ring. */
-  body.DO879e.CcsDpe ::selection {
+  body.DO879e.CcsDpe :is(p, span, a, h1, h2, h3, li, input, textarea)::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -296,12 +296,10 @@
   /* Tooltips: small glass. */
   body.DO879e.CcsDpe .ne2Ple-suEOdc .ne2Ple-z59Tgd-OiiCO,
   body.DO879e.CcsDpe .HPTfYd-suEOdc .HPTfYd-z59Tgd {
-    background-color: rgb(16 16 16 / 0.92) !important;
+    background-color: rgb(16 16 16 / 0.94) !important;
     color: #eaeaea !important;
     border-radius: 8px !important;
     box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6) !important;
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
   }
 
   /* Event blocks: keep calendar colors untouched, add a subtle hairline top rim. */

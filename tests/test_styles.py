@@ -13,7 +13,16 @@ STYLES_DIR = ROOT / "styles"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from style_parser import parse_moz_document_sections, parse_userstyle_metadata  # noqa: E402
-from validate_styles import validate_all  # noqa: E402
+from validate_styles import (  # noqa: E402
+    ACTIVE_BACKDROP_RE,
+    ATTR_SUBSTRING_RE,
+    DESCENDANT_SELECTION_RE,
+    MAX_BACKDROP_FILTERS_PER_STYLE,
+    UNANCHORED_HAS_RE,
+    iter_selector_lists,
+    strip_comments_and_strings,
+    validate_all,
+)
 
 
 def read_style(filename: str) -> str:
@@ -75,6 +84,8 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Compact header & symmetric code body padding without .min-h-24 extra bottom blank space.
         self.assertRegex(css, r'\[data-code-block="true"\]\s+\.min-h-24\s*\{[^}]*min-height:\s*0\s*!important;')
         self.assertIn('[data-code-block="true"] .cm-content', css)
+        # CodeMirror code blocks must keep Iosevka Fixed without relying on a universal '*' rule.
+        self.assertRegex(css, r":is\([^)]*\.cm-content[^)]*\)\s*\{[^}]*Iosevka Fixed")
 
     def test_gemini_lightbox_canvas_plus_menu_calendar_and_daily_brief(self) -> None:
         css = read_style("gemini-oled.user.css")
@@ -133,12 +144,21 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex("https://chat.google.com/u/1/frame?shell=6&pt=15", chat_re)
 
         # Workspace UCI/domain badge should stay sharp & un-inverted on dark chip.
-        self.assertRegex(css, r"header#gb\s+\.gb_rb\s*\{[^}]*filter:\s*none\s*!important;")
+        self.assertRegex(css, r"header#gb(?::not\(\.gb_K\))?\s+\.gb_rb\s*\{[^}]*filter:\s*none\s*!important;")
         # Rail hover pseudo-element artifact suppressed.
         self.assertIn(".Xa .V6.CL::after", css)
         # Toolbar Select focus, Settings Options blue link, Unsub modal, #talk_flyout & embedded Chat (oMuP2d).
         for marker in (".G-atb .T-I.T-Pm:focus-visible", ".r4 .alH", ".uW2Fw-bHo", "ul.aqdrmf-rymPhb.pa1Qpd", "body.oMuP2d"):
             self.assertIn(marker, css)
+
+    def test_notebooklm_callout_and_scroll_fab(self) -> None:
+        css = read_style("gemini-notebook-oled.user.css")
+        # Studio notice banner must clear the native purple-blue linear-gradient.
+        self.assertRegex(
+            css,
+            r"\.artifact-callout\s*\{[^}]*background-color:\s*#101010\s*!important;[^}]*background-image:\s*var\(--oled-sheen\)\s*!important;",
+        )
+        self.assertIn("button.jump-to-bottom-button", css)
 
     def test_google_search_theme_gating_domains_and_aimode_polish(self) -> None:
         css = read_style("google-oled.user.css")
@@ -160,6 +180,8 @@ class StaticUiRegressionTests(unittest.TestCase):
 
         # Never force dark theme globally when data-dt != "1".
         self.assertIn('html:has(> body[data-dt="1"])', css)
+        # Both homepage and autocomplete dropdown Google Search / I'm Feeling Lucky buttons must be dark glass.
+        self.assertRegex(css, r"\.eemHY,\s*\.T14B5e\)\s+input:is\(\.gNO89b")
         # AI Mode composer opaque surface & bottom scrim + + button + SERP fade + dark tooltip + ogs iframe.
         self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*#0b0b0b\s*!important;")
         self.assertIn("button.uMMzHc:not(.vpw7Fc)", css)
@@ -167,6 +189,37 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("mark.b6AQX", css)
         self.assertIn(".LGKDTe.BQmez", css)
         self.assertIn('iframe[src*="ogs.google.com"]', css)
+
+
+class StaticPerformanceTests(unittest.TestCase):
+    """Guard against selector and compositor bottlenecks across all stylesheets."""
+
+    def test_no_universal_star_descendant_selection_or_unanchored_has(self) -> None:
+        for path in sorted(STYLES_DIR.glob("*.user.css")):
+            text = path.read_text(encoding="utf-8")
+            secs = parse_moz_document_sections(text)
+            bf_count = 0
+            for sec in secs:
+                skel = strip_comments_and_strings(sec.body)
+                bf_count += len(ACTIVE_BACKDROP_RE.findall(skel))
+                for sel in iter_selector_lists(skel):
+                    sel_clean = ATTR_SUBSTRING_RE.sub("ATTR_SUB=", sel)
+                    self.assertNotIn("*", sel_clean, f"{path.name}: universal '*' in {sel!r}")
+                    self.assertIsNone(DESCENDANT_SELECTION_RE.search(sel), f"{path.name}: universal ::selection in {sel!r}")
+                    self.assertIsNone(UNANCHORED_HAS_RE.search(sel), f"{path.name}: unanchored :has() in {sel!r}")
+            self.assertLessEqual(bf_count, MAX_BACKDROP_FILTERS_PER_STYLE, f"{path.name}: too many backdrop-filters ({bf_count})")
+
+    def test_no_unbounded_substring_scans_on_large_youtube_dom(self) -> None:
+        yt = strip_comments_and_strings(read_style("youtube-oled.user.css"))
+        self.assertIsNone(ATTR_SUBSTRING_RE.search(yt), "youtube-oled.user.css must avoid attribute substring '*=' scans")
+
+    def test_tooltips_and_stationary_composers_skip_backdrop_blur(self) -> None:
+        for path in sorted(STYLES_DIR.glob("*.user.css")):
+            text = path.read_text(encoding="utf-8")
+            for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", strip_comments_and_strings(text)):
+                sel, decls = m.group(1), m.group(2)
+                if any(tok in sel for tok in ("tooltip", "input-area-v2", ".input-group", "scroll-to-bottom-button")):
+                    self.assertIsNone(ACTIVE_BACKDROP_RE.search(decls), f"{path.name}: avoid backdrop-filter on {sel.strip()!r}")
 
 
 if __name__ == "__main__":

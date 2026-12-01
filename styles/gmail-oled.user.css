@@ -1,13 +1,13 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.6
+@version      1.1.7
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
 @-moz-document domain("mail.google.com") {
   /* Force pure-black obsidian surfaces across both Gmail Light/Default and Dark themes. */
-  html:has(body.aAU),
+  html:has(> body.aAU),
   body.aAU {
     color-scheme: dark !important;
   }
@@ -53,7 +53,7 @@
     --pkw-on-secondary-container: #fff;
   }
 
-  body.aAU ::selection {
+  body.aAU :is(p, li, a, h1, h2, h3, h4, td, th, code, pre, blockquote)::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -279,8 +279,7 @@
       0 12px 32px -10px rgb(0 0 0 / 0.9) !important;
   }
 
-  body.aAU header#gb form#aso_search_form_anchor.gb_4d.gb_5d:has(.gb_hf),
-  body.aAU :has(.gssb_e) form#aso_search_form_anchor.gb_4d.gb_5d {
+  body.aAU header#gb form#aso_search_form_anchor.gb_4d.gb_5d:has(.gb_hf, .gssb_e) {
     border-radius: 12px 12px 0 0 !important;
   }
 
@@ -347,7 +346,8 @@
   }
 
   /* Default grey Inbox label chips, search highlights, AI Overview, filter chips, and readable footer links. */
-  body.aAU :is(.ar.as .at, .ar.as .au, .hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"], :has([title="Inbox"])) {
+  body.aAU :is(.ar.as .at, .ar.as .au, .hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
+  body.aAU :is(.hN, .hO):has([title="Inbox"]) {
     background-color: #161616 !important;
     color: #dcdcdc !important;
     border-radius: 6px !important;
@@ -371,7 +371,8 @@
     box-shadow: inset -1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
   }
 
-  body.aAU :is(.ar.as .at, .ar.as .au, .hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"], :has([title="Inbox"])) .av {
+  body.aAU :is(.ar.as .at, .ar.as .au, .hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) .av,
+  body.aAU :is(.ar.as, .hN, .hO):has([title="Inbox"]) .av {
     color: #dcdcdc !important;
   }
 
@@ -392,24 +393,29 @@
     background-color: #1f1f1f !important;
   }
 
-  body.aAU .einvLd :is(button, [role="button"], .T-I) * {
+  body.aAU .einvLd :is(button, [role="button"], .T-I) :is(span, div, svg, path) {
     color: inherit !important;
   }
 
-  body.aAU .ahR > .hO:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"], :has([title="Inbox"])),
-  body.aAU .hO:is([data-name="Inbox"], :has([title="Inbox"])) {
+  body.aAU .ahR > .hO:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
+  body.aAU .ahR > .hO:has([title="Inbox"]),
+  body.aAU .hO[data-name="Inbox"],
+  body.aAU .hO:has([title="Inbox"]) {
     border-radius: 0 6px 6px 0 !important;
     color: #9e9e9e !important;
     box-shadow: inset -1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
   }
 
-  body.aAU .ahR > .hN:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"], :has([title="Inbox"])),
-  body.aAU .hN:is([data-name="Inbox"], :has([title="Inbox"])) {
+  body.aAU .ahR > .hN:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
+  body.aAU .ahR > .hN:has([title="Inbox"]),
+  body.aAU .hN[data-name="Inbox"],
+  body.aAU .hN:has([title="Inbox"]) {
     border-radius: 6px 0 0 6px !important;
     box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
   }
 
-  body.aAU .ahR > .hN:only-child:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"], :has([title="Inbox"])) {
+  body.aAU .ahR > .hN:only-child:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
+  body.aAU .ahR > .hN:only-child:has([title="Inbox"]) {
     border-radius: 6px !important;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08) !important;
   }
@@ -488,7 +494,7 @@
     color: #fff !important;
   }
 
-  body.aAU .FOBRw-I * {
+  body.aAU .FOBRw-I :is(span, div, svg, path) {
     color: inherit !important;
   }
 
@@ -776,7 +782,7 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
-  body.aAU .nH.a98.iY :is(.MiaGM, .hi, .a8X, .adF, .b8 .vh, .bAp.b8.UC .vh, [role="alert"], [role="status"]):not(.a3s *) {
+  body.aAU .nH.a98.iY :is(.MiaGM, .hi, .a8X, .adF, .b8 .vh, .bAp.b8.UC .vh, [role="alert"], [role="status"]):not(.a3s [role="alert"], .a3s [role="status"]) {
     background-color: #121212 !important;
     background-image: var(--oled-sheen) !important;
     color: #eaeaea !important;
@@ -965,7 +971,7 @@
     color: #d8d8d8 !important;
   }
 
-  body.aAU .aM7 :is(button, [role="tab"], svg):not(:has(img)) {
+  body.aAU .aM7 :is(button, [role="tab"], svg):not(:has(> img)) {
     color: #d8d8d8 !important;
   }
 
@@ -1352,12 +1358,12 @@
   }
 
   /* Header UCI/Workspace organization badge & search bar tab hint chip. */
-  body.aAU:not(:has(header#gb.gb_K)) header#gb .gb_lb {
+  body.aAU header#gb:not(.gb_K) .gb_lb {
     border-color: rgb(255 255 255 / 0.14) !important;
     background-color: #0a0a0a !important;
   }
 
-  body.aAU:not(:has(header#gb.gb_K)) header#gb .gb_rb {
+  body.aAU header#gb:not(.gb_K) .gb_rb {
     filter: none !important;
     background-color: #f4f4f5 !important;
     border-radius: 16px !important;
@@ -1572,18 +1578,18 @@
     color: #c2d9ff !important;
   }
 
-  body.aAU:not(:has(header#gb.gb_K)) header#gb img[src*="logo_gmail_lockup_default"] {
+  body.aAU header#gb:not(.gb_K) img[src*="logo_gmail_lockup_default"] {
     content: image-set(
       url("https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_1x_r7.png") 1x,
       url("https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_2x_r7.png") 2x
     );
   }
 
-  body.aAU:not(:has(header#gb.gb_K)) header#gb input::placeholder {
+  body.aAU header#gb:not(.gb_K) input::placeholder {
     color: #8e8e8e !important;
   }
 
-  body.aAU:not(:has(header#gb.gb_K)) header#gb :is(button, [role="button"], a):not([aria-label="Gmail"]):not([aria-label*="Gemini" i]) :is(svg, path:not([fill="none"])) {
+  body.aAU header#gb:not(.gb_K) :is(button, [role="button"], a):not([aria-label="Gmail"]):not([aria-label*="Gemini" i]) :is(svg, path:not([fill="none"])) {
     color: #d8d8d8 !important;
     fill: #d8d8d8 !important;
   }
@@ -1975,7 +1981,7 @@
     background-color: #222222 !important;
   }
 
-  .EHzcec .XOaCHd :is(g, path):not(clipPath *) {
+  .EHzcec .XOaCHd :is(g, path):not(clipPath g, clipPath path) {
     fill: #e5e5e5 !important;
   }
 
@@ -2118,8 +2124,8 @@
   }
 
   /* Embedded Chat roster drawer (iframe.ir) & Chat Home frame (iframe.aAtlvd) under parent invert(1) hue-rotate(180deg): neutralize Material blue tints to pure grayscale so inversion produces #000 Obsidian. */
-  html:has(body.oMuP2d),
-  html:has(body.oMuP2d) body.oMuP2d {
+  html:has(> body.oMuP2d),
+  html:has(> body.oMuP2d) body.oMuP2d {
     --gm3-sys-color-background: #ffffff !important;
     --gm3-sys-color-surface: #ffffff !important;
     --gm3-sys-color-surface-container-lowest: #ffffff !important;
@@ -2135,53 +2141,53 @@
     --gm3-sys-color-outline-variant: #dcdcdc !important;
   }
 
-  html:has(body.oMuP2d) :is(.XKUUFc.WOOqHb, .x6eWOb.GLBjob, .hP4Yld.gtlJLd) {
+  body.oMuP2d :is(.XKUUFc.WOOqHb, .x6eWOb.GLBjob, .hP4Yld.gtlJLd) {
     background: #ffffff !important;
     background-color: #ffffff !important;
   }
 
-  html:has(body.oMuP2d) .hP4Yld.gtlJLd {
+  body.oMuP2d .hP4Yld.gtlJLd {
     border-bottom: 1px solid #e6e6e6 !important;
   }
 
-  html:has(body.oMuP2d) .hP4Yld :is(button, .T57Ued-Q0XOV, .T57Ued-nBWOSb, svg, path) {
+  body.oMuP2d .hP4Yld :is(button, .T57Ued-Q0XOV, .T57Ued-nBWOSb, svg, path) {
     color: #141414 !important;
   }
 
-  html:has(body.oMuP2d) .fqMOM.Qb1ood {
+  body.oMuP2d .fqMOM.Qb1ood {
     background-color: #e6e6e6 !important;
     color: #111111 !important;
   }
 
-  html:has(body.oMuP2d) .fqMOM.Qb1ood :is(svg, path, .Mywrue, .nozSKe) {
+  body.oMuP2d .fqMOM.Qb1ood :is(svg, path, .Mywrue, .nozSKe) {
     color: #111111 !important;
   }
 
-  html:has(body.oMuP2d) .fqMOM:not(.Qb1ood):hover {
+  body.oMuP2d .fqMOM:not(.Qb1ood):hover {
     background-color: #f2f2f2 !important;
   }
 
-  html:has(body.oMuP2d) .KM9vFe.IAktu {
+  body.oMuP2d .KM9vFe.IAktu {
     background-color: #f6f6f6 !important;
     border: 1px solid #e8e8e8 !important;
     border-radius: 14px !important;
   }
 
-  html:has(body.oMuP2d) button.tUXrCe {
+  body.oMuP2d button.tUXrCe {
     color: #383838 !important;
   }
 
-  html:has(body.oMuP2d) .MElLh {
+  body.oMuP2d .MElLh {
     background-color: #ededed !important;
   }
 
-  html:has(body.oMuP2d) .d0bc8c,
-  html:has(body.oMuP2d) .d0bc8c * {
+  body.oMuP2d .d0bc8c,
+  body.oMuP2d .d0bc8c :is(span, div, svg, path) {
     background-color: #e6e6e6 !important;
     color: #141414 !important;
   }
 
-  html:has(body.oMuP2d) .ZQFl4 {
+  body.oMuP2d .ZQFl4 {
     background-color: #555555 !important;
   }
 }

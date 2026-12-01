@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.12
+@version      1.1.13
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 ==/UserStyle== */
 
@@ -86,7 +86,7 @@
     --app-drawer-content-container-background-color: #000;
   }
 
-  html[dark] ::selection {
+  html[dark] :is(yt-formatted-string, span, p, a, h1, h2, h3, li, code, pre)::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -135,7 +135,7 @@
     border-radius: 8px !important;
   }
 
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox [class*="StaticWash"] {
+  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox .contribYtLightShapeStaticWashLight {
     background: transparent !important;
     background-color: transparent !important;
   }
@@ -149,7 +149,7 @@
   }
 
   /* A hairline between the text and the Ask/Search buttons. */
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(.ytSearchboxComponentSearchButton, [class*="AskButton" i], [class*="ask-button" i]):first-of-type {
+  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(.ytSearchboxComponentSearchButton, .ytSpecButtonViewModelHost):first-of-type {
     box-shadow: -1px 0 0 rgb(255 255 255 / 0.06) !important;
   }
 
@@ -177,10 +177,14 @@
   }
 
   /* Icon buttons that sit on a surface (Share, Save, More…) square off to match the text buttons
-     beside them. Transparent icon buttons (masthead, comments) keep their round hover. Shorts are left alone. */
-  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)):not(ytd-reel-video-renderer *, ytd-shorts *, yt-reel-player-overlay-view-model *, .ytSearchboxComponentInputBox *),
-  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)):not(ytd-reel-video-renderer *, ytd-shorts *, yt-reel-player-overlay-view-model *, .ytSearchboxComponentInputBox *) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+     beside them. Transparent icon buttons (masthead, comments) and Shorts keep their round shape. */
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)),
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
     border-radius: 10px !important;
+  }
+
+  html[dark] :is(ytd-shorts, .ytSearchboxComponentInputBox) :is(.yt-spec-button-shape-next--icon-button, .ytSpecButtonShapeNextIconButton, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+    border-radius: 9999px !important;
   }
 
   /* Segmented pairs (like | dislike): one 10px shape split down the middle. */
@@ -229,7 +233,7 @@
   }
 
   /* YouTube's own white wash on tonal buttons (and segmented light-shape) would lighten them unevenly. */
-  html[dark] :is(.ytSpecButtonShapeNextTonal, .yt-spec-button-shape-next--tonal, #voice-search-button, segmented-like-dislike-button-view-model, ytd-segmented-like-dislike-button-renderer) [class*="StaticWash"] {
+  html[dark] :is(.ytSpecButtonShapeNextTonal, .yt-spec-button-shape-next--tonal, #voice-search-button, segmented-like-dislike-button-view-model, ytd-segmented-like-dislike-button-renderer) .contribYtLightShapeStaticWashLight {
     background: transparent !important;
     background-color: transparent !important;
   }
