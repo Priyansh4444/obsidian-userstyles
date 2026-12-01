@@ -158,6 +158,15 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Toolbar Select focus, Settings Options blue link, Unsub modal, #talk_flyout & embedded Chat (oMuP2d).
         for marker in (".G-atb .T-I.T-Pm:focus-visible", ".r4 .alH", ".uW2Fw-bHo", "ul.aqdrmf-rymPhb.pa1Qpd", "body.oMuP2d"):
             self.assertIn(marker, css)
+        # Inbox list chip (.ar.as .at) and unified thread header pill (.ahR::after) must not split borders.
+        self.assertRegex(
+            css,
+            r"body\.aAU \.ar\.as \.at:is\([^\)]*\)[^{]*\{[^}]*border-radius:\s*6px\s*!important;",
+        )
+        self.assertRegex(
+            css,
+            r"body\.aAU \.ahR:has\([^\n]+\)::after\s*\{[^}]*border-radius:\s*6px;",
+        )
 
     def test_notebooklm_callout_and_scroll_fab(self) -> None:
         css = read_style("gemini-notebook-oled.user.css")

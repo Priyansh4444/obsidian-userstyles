@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.8
+@version      1.1.9
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
@@ -347,34 +347,27 @@
     background-color: rgb(255 255 255 / 0.08) !important;
   }
 
-  /* Default grey Inbox label chips, search highlights, AI Overview, filter chips, and readable footer links. */
-  body.aAU :is(.ar.as .at, .ar.as .au, .hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
-  body.aAU :is(.hN, .hO):has([title="Inbox"]) {
+  /* Default grey Inbox label chips (list rows + unified thread pill), search highlights, AI Overview, filter chips, and footer links. */
+  body.aAU .ar.as .at:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
+  body.aAU .ar.as:has([title="Inbox"]) .at {
     background-color: #161616 !important;
     color: #dcdcdc !important;
+    border-color: transparent !important;
     border-radius: 6px !important;
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08) !important;
   }
 
-  body.aAU .ar.as:has([title="Inbox"]) :is(.at, .au) {
-    background-color: #161616 !important;
-    color: #dcdcdc !important;
-    border-color: transparent !important;
-  }
-
-  body.aAU .ar.as:has([title="Inbox"]) .at {
-    border-radius: 6px 0 0 6px !important;
-    box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
-  }
-
+  body.aAU .ar.as .au:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
   body.aAU .ar.as:has([title="Inbox"]) .au {
-    border-radius: 0 6px 6px 0 !important;
-    color: #a6a6a6 !important;
-    box-shadow: inset -1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    border-radius: inherit !important;
+    box-shadow: none !important;
+    color: #dcdcdc !important;
   }
 
-  body.aAU :is(.ar.as .at, .ar.as .au, .hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) .av,
-  body.aAU :is(.ar.as, .hN, .hO):has([title="Inbox"]) .av {
+  body.aAU :is(.ar.as .at, .ahR .hN, .ahR .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) .av,
+  body.aAU :is(.ar.as, .ahR):has([title="Inbox"], [data-name="Inbox"]) .av {
     color: #dcdcdc !important;
   }
 
@@ -399,27 +392,47 @@
     color: inherit !important;
   }
 
-  body.aAU .ahR > .hO:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
-  body.aAU .ahR > .hO:has([title="Inbox"]),
-  body.aAU .hO[data-name="Inbox"],
-  body.aAU .hO:has([title="Inbox"]) {
+  /* Thread header label chip (.ahR wraps .hN + .hO inside .wYeeg spans): draw one continuous rim via .ahR::after. */
+  body.aAU .ahR:has(:is(.hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"])) {
+    position: relative !important;
+    background-color: #161616 !important;
+    border-radius: 6px !important;
+    transition: none !important;
+  }
+
+  body.aAU .ahR:has(:is(.hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]))::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    pointer-events: none;
+  }
+
+  body.aAU .ahR :is(.hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) {
+    background-color: #161616 !important;
+    color: #dcdcdc !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.aAU .ahR :is(.hN, .hO):is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]):hover {
+    background-color: #202020 !important;
+  }
+
+  body.aAU .ahR .hN:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) {
+    border-radius: 6px 0 0 6px !important;
+  }
+
+  body.aAU .ahR .hO:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) {
     border-radius: 0 6px 6px 0 !important;
     color: #9e9e9e !important;
-    box-shadow: inset -1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
+    margin-left: -1px !important;
+    padding-left: 3.5px !important;
   }
 
-  body.aAU .ahR > .hN:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
-  body.aAU .ahR > .hN:has([title="Inbox"]),
-  body.aAU .hN[data-name="Inbox"],
-  body.aAU .hN:has([title="Inbox"]) {
-    border-radius: 6px 0 0 6px !important;
-    box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
-  }
-
-  body.aAU .ahR > .hN:only-child:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]),
-  body.aAU .ahR > .hN:only-child:has([title="Inbox"]) {
+  body.aAU .ahR:not(:has(.hO)) .hN:is([style*="221"], [style*="225"], [style*="#ddd"], [style*="#e1e3e1"], [title="Inbox"], [data-name="Inbox"]) {
     border-radius: 6px !important;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08) !important;
   }
 
   body.aAU .id .il {
