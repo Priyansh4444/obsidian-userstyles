@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.15
+@version      1.1.16
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 ==/UserStyle== */
 
@@ -94,20 +94,22 @@
     background-color: rgb(255 255 255 / 0.22);
   }
 
-  /* Search: 12px glass field instead of a pill. */
+  /* Search: 12px glass field centered vertically with the 56px masthead. */
   html[dark] .ytSearchboxComponentInputBox {
     border-radius: 12px !important;
     border-color: transparent !important;
     background-color: var(--obs-surface) !important;
     background-image: none !important;
     box-shadow: var(--oled-rim);
+    gap: 4px !important;
+    box-sizing: border-box !important;
   }
 
-  /* Focused unified search bar & suggestions dropdown: stay one calm 12px obsidian bar without nested boxes. */
+  /* Focused unified search bar & suggestions dropdown: stay vertically centered (margin-top: 4px) on a strict 4px grid. */
   html[dark] .ytSearchboxComponentHostIsFocused.ytSearchboxComponentHostUnified {
     max-height: 48px !important;
     height: 48px !important;
-    margin-top: 0 !important;
+    margin-top: 4px !important;
     border-radius: 12px !important;
     box-shadow: none !important;
   }
@@ -143,13 +145,33 @@
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
+    box-sizing: border-box !important;
     height: 48px !important;
-    padding: 2px 4px 2px 44px !important;
+    padding: 0 4px 0 44px !important;
+  }
+
+  html[dark] .ytSearchboxComponentInnerSearchIcon {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin-top: 0 !important;
+    padding: 0 12px 0 16px !important;
   }
 
   html[dark] .ytSearchboxComponentActions {
-    padding-inline-end: 4px !important;
-    gap: 2px !important;
+    height: 48px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    padding: 4px !important;
+    margin-inline-start: 4px !important;
+    gap: 4px !important;
+    box-shadow: -1px 0 0 rgb(255 255 255 / 0.08) !important;
+  }
+
+  html[dark] .ytSearchboxComponentActions .ytSearchboxComponentActionsButton {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: auto !important;
+    box-shadow: none !important;
   }
 
   html[dark] .ytSearchboxComponentSuggestionsContainer {
@@ -165,12 +187,16 @@
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14);
   }
 
-  /* Buttons inside the search field (both unfocused and focused unified actions) stay flat so the bar reads as one piece. */
+  /* Buttons inside the search field stay flat with concentric 8px corners and single calm hover (never stacked touch-feedback). */
   html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) {
     border-radius: 8px !important;
     background-color: transparent !important;
     background-image: none !important;
     box-shadow: none !important;
+  }
+
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect) {
+    opacity: 0 !important;
   }
 
   html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
@@ -187,22 +213,27 @@
   }
 
   html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost):hover {
-    background-color: rgb(255 255 255 / 0.07) !important;
+    background-color: rgb(255 255 255 / 0.055) !important;
   }
 
-  /* A hairline between the text and the Ask/Search buttons. */
-  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox :is(.ytSearchboxComponentSearchButton, .ytSpecButtonViewModelHost):first-of-type,
-  html[dark] .ytSearchboxComponentActions.ytSearchboxComponentActions :is(.ytSearchboxComponentActionsButton, .ytSpecButtonViewModelHost):first-child {
-    box-shadow: -1px 0 0 rgb(255 255 255 / 0.06) !important;
+  /* Symmetrical 4px spacing around the hairline divider between search text and Ask YouTube. */
+  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox > div:has(> .ytSpecButtonViewModelHost),
+  html[dark] .ytSearchboxComponentInputBox.ytSearchboxComponentInputBox > .ytSearchboxComponentSearchButton:first-of-type {
+    padding-inline-start: 4px !important;
+    margin-inline-start: 4px !important;
+    box-shadow: -1px 0 0 rgb(255 255 255 / 0.08) !important;
   }
 
-  /* Voice search matches the 40px masthead controls and keeps breathing room before + Create. */
+  /* Voice search: clear native 100px grey outer ring and match 12px search bar geometry. */
   html[dark] #voice-search-button {
-    margin-inline: 8px 10px !important;
+    margin-inline: 8px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 12px !important;
   }
 
   html[dark] #voice-search-button :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, yt-touch-feedback-shape) {
-    border-radius: 10px !important;
+    border-radius: 12px !important;
   }
 
   html[dark] #voice-search-button :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) {
@@ -226,7 +257,7 @@
     border-radius: 10px !important;
   }
 
-  html[dark] :is(ytd-shorts, .ytSearchboxComponentInputBox) :is(.yt-spec-button-shape-next--icon-button, .ytSpecButtonShapeNextIconButton, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] ytd-shorts :is(.yt-spec-button-shape-next--icon-button, .ytSpecButtonShapeNextIconButton, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
     border-radius: 9999px !important;
   }
 

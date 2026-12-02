@@ -126,6 +126,18 @@ class StaticUiRegressionTests(unittest.TestCase):
         )
         self.assertIn("yt-list-view-model", css)
         self.assertIn("--yt-active-playlist-panel-background-color: #101010 !important;", css)
+        self.assertRegex(
+            css,
+            r"\.ytSearchboxComponentHostIsFocused\.ytSearchboxComponentHostUnified\s*\{[^}]*margin-top:\s*4px\s*!important;",
+        )
+        self.assertRegex(
+            css,
+            r"\.ytSearchboxComponentActions\s*\{[^}]*padding:\s*4px\s*!important;",
+        )
+        self.assertRegex(
+            css,
+            r"html\[dark\] #voice-search-button\s*\{[^}]*background-color:\s*transparent\s*!important;\s*border-radius:\s*12px\s*!important;",
+        )
 
     def test_instagram_dialog_textarea_focus_has_no_oval_ring(self) -> None:
         css = read_style("instagram-oled.user.css")
