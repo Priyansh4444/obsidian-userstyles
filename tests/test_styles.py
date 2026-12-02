@@ -189,10 +189,12 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertNotIn(".aqdrmf-rymPhb-ibnC6b-OWXEXe-hXIJHe", css)
         self.assertIn("html:has(> body.oMuP2d):not(:has(ul.aqdrmf-rymPhb.pa1Qpd))", css)
         self.assertIn("body.aAU iframe#talk_flyout", css)
-        # Google Apps launcher (ogs.google.com/widget/app) uses unified 12px host + panel without card borders or empty Fshad.
+        # Google Apps & Account launchers (ogs.google.com) use unified 12px host + panel on 4px grid.
         for marker in (
-            'iframe[src*="ogs.google.com"][src*="/widget/app"]',
+            'iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])',
             "body.EIlDfe:has(.EHzcec) .qWuU9c",
+            "body.EIlDfe:has(.Lvwayc) .UFjXSc",
+            ".Lvwayc .sZ3gbf .N2ncR",
             ".EHzcec .LVal7b:not(:has(li))",
             "grid-template-columns: repeat(3, minmax(0, 1fr))",
         ):
@@ -235,8 +237,9 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn(":is(.iIXkZe, .LrrQLb)", css)
         self.assertIn("mark.b6AQX", css)
         self.assertIn(".LGKDTe.BQmez", css)
-        self.assertIn('iframe[src*="ogs.google.com"][src*="/widget/app"]', css)
+        self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', css)
         self.assertIn("body.EIlDfe:has(.EHzcec) .qWuU9c", css)
+        self.assertIn("body.EIlDfe:has(.Lvwayc) .UFjXSc", css)
         self.assertIn(".EHzcec .LVal7b:not(:has(li))", css)
         self.assertRegex(
             css,
@@ -258,7 +261,7 @@ class StaticUiRegressionTests(unittest.TestCase):
 
         cal = read_style("calendar-oled.user.css")
         self.assertIn("body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe", cal)
-        self.assertIn('iframe[src*="ogs.google.com"][src*="/widget/app"]', cal)
+        self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', cal)
         self.assertRegex(
             cal,
             r":is\(\.GTG3wb,\s*\.KF4T6b,\s*\[data-eventchip\]:not\(\.vEJ0bc\)\)[^\{]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none\s*!important;",

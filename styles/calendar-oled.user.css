@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Calendar Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.4
+@version      1.0.5
 @description  Pure black Google Calendar with T3 Code-style glass, calmer corners, and preserved event colors.
 ==/UserStyle== */
 
@@ -302,8 +302,8 @@
     box-shadow: var(--oled-rim), 0 16px 40px rgb(0 0 0 / 0.85) !important;
   }
 
-  /* Embedded Google Apps launcher host container: match dark color-scheme and clip cleanly to 12px. */
-  body.DO879e.CcsDpe div:has(> iframe[src*="ogs.google.com"][src*="/widget/app"]) {
+  /* Embedded Google Apps & Account launcher host containers: match dark color-scheme and clip cleanly to 12px. */
+  body.DO879e.CcsDpe div:has(> iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])) {
     border-radius: 12px !important;
     background: transparent !important;
     background-color: transparent !important;
@@ -311,7 +311,7 @@
     overflow: hidden !important;
   }
 
-  body.DO879e.CcsDpe iframe[src*="ogs.google.com"][src*="/widget/app"] {
+  body.DO879e.CcsDpe iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"]) {
     color-scheme: dark !important;
     background: transparent !important;
     background-color: transparent !important;

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.12
+@version      1.1.13
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
@@ -1546,8 +1546,8 @@
     border-radius: 12px !important;
   }
 
-  /* Embedded Google Apps launcher host container: match dark color-scheme and clip cleanly to 12px. */
-  body.aAU div:has(> iframe[src*="ogs.google.com"][src*="/widget/app"]) {
+  /* Embedded Google Apps & Account launcher host containers: match dark color-scheme and clip cleanly to 12px. */
+  body.aAU div:has(> iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])) {
     border-radius: 12px !important;
     background: transparent !important;
     background-color: transparent !important;
@@ -1555,7 +1555,7 @@
     overflow: hidden !important;
   }
 
-  body.aAU iframe[src*="ogs.google.com"][src*="/widget/app"] {
+  body.aAU iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"]) {
     color-scheme: dark !important;
     background: transparent !important;
     background-color: transparent !important;
@@ -2380,6 +2380,189 @@
     color: #eaeaea !important;
     border-radius: 8px !important;
     box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6) !important;
+  }
+
+  /* Google Account switcher iframe (ogs.google.com/widget/account): unified 12px Obsidian glass on 4px grid. */
+  body.EIlDfe:has(.Lvwayc) .UFjXSc {
+    padding: 0 !important;
+  }
+
+  .Lvwayc,
+  .J5OKee .Lvwayc,
+  .aRDKUe .Lvwayc {
+    color-scheme: dark !important;
+    --gm3-sys-color-surface: #0a0a0a !important;
+    --gm3-sys-color-surface-container: #0a0a0a !important;
+    --gm3-sys-color-surface-container-low: #121212 !important;
+    --gm3-sys-color-surface-container-high: #161616 !important;
+    --gm3-sys-color-on-surface: #eaeaea !important;
+    --gm3-sys-color-on-surface-variant: #9e9e9e !important;
+    --gm3-sys-color-surface-tint: #ffffff !important;
+    --action-items-action-item-background-color: #121212 !important;
+    --action-items-action-item-dark-background-color: #121212 !important;
+    --action-items-action-item-dark-color: #eaeaea !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    background: #0a0a0a !important;
+    background-color: #0a0a0a !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: var(--oled-rim-strong) !important;
+    color: #eaeaea !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent !important;
+  }
+
+  .Lvwayc::-webkit-scrollbar {
+    width: 8px !important;
+  }
+
+  .Lvwayc::-webkit-scrollbar-track,
+  .Lvwayc::-webkit-scrollbar-track:hover {
+    background: transparent !important;
+  }
+
+  .Lvwayc::-webkit-scrollbar-thumb {
+    background: padding-box rgb(255 255 255 / 0.16) !important;
+    border: 2px solid transparent !important;
+    border-radius: 8px !important;
+  }
+
+  .Lvwayc .bMnvr {
+    background: #0a0a0a !important;
+    background-color: #0a0a0a !important;
+    box-shadow: none !important;
+  }
+
+  .Lvwayc.YeVHZd .bMnvr {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+  }
+
+  .Lvwayc .Pzuhxc {
+    --common-x-button-top: 12px;
+    --common-x-button-right: 12px;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 4px !important;
+    border-radius: 8px !important;
+    color: #c8c8c8 !important;
+  }
+
+  .Lvwayc .Pzuhxc:hover {
+    background-color: rgb(255 255 255 / 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  .Lvwayc .sZ3gbf {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 0 16px !important;
+  }
+
+  .Lvwayc .sZ3gbf .N2ncR {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+    border-radius: 8px !important;
+  }
+
+  .Lvwayc .XCZuF {
+    margin-top: 0 !important;
+    border-radius: 10px !important;
+    background-color: #121212 !important;
+    box-shadow: var(--oled-rim) !important;
+    overflow: hidden !important;
+  }
+
+  .Lvwayc .isCFFd {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 10px !important;
+    padding: 0 !important;
+  }
+
+  .Lvwayc .XCZuF :is(.HEN9Lb, .fHnZse, .iz5qmd, .Agku8b, .PGoMbe, .agfK1d, .JP6mTe) {
+    border-radius: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .Agku8b {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 16px !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse .iz5qmd {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-top: 1px solid rgb(255 255 255 / 0.06) !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) > .iz5qmd > .Agku8b {
+    background: #121212 !important;
+    background-color: #121212 !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim) !important;
+    padding: 0 16px !important;
+  }
+
+  .Lvwayc :is(.Agku8b, .agfK1d).w5k6Yd:hover::before {
+    display: none !important;
+  }
+
+  .Lvwayc .XCZuF .Agku8b.w5k6Yd:hover {
+    background-color: rgb(255 255 255 / 0.055) !important;
+  }
+
+  .Lvwayc .XCZuF .agfK1d.w5k6Yd:hover {
+    background-color: transparent !important;
+  }
+
+  .Lvwayc .XCZuF .agfK1d.w5k6Yd:hover svg.WxrWcf {
+    background-color: #282828 !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) > .iz5qmd > .Agku8b.w5k6Yd:hover {
+    background-color: #1a1a1a !important;
+  }
+
+  .Lvwayc svg.WxrWcf,
+  .Lvwayc svg.N6gx9b {
+    background-color: #1c1c1c !important;
+    color: #e0e0e0 !important;
+    fill: #e0e0e0 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .Lvwayc .bJdECf .c01lDf {
+    fill: #161616 !important;
+  }
+
+  .Lvwayc .DgDbFe {
+    height: auto !important;
+    padding: 12px 0 16px !important;
+  }
+
+  .Lvwayc .DgDbFe .vZvJBb {
+    height: auto !important;
+  }
+
+  .Lvwayc .Z6NXed {
+    border-radius: 6px !important;
+    color: #9a9a9a !important;
+  }
+
+  .Lvwayc .Z6NXed:hover {
+    background-color: rgb(255 255 255 / 0.055) !important;
+    color: #e5e5e5 !important;
   }
 }
 
