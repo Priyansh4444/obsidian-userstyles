@@ -167,6 +167,14 @@ class StaticUiRegressionTests(unittest.TestCase):
             css,
             r"body\.aAU \.ahR:has\([^\n]+\)::after\s*\{[^}]*border-radius:\s*6px;",
         )
+        # Support menu (?) and Chat #talk_flyout follow 4px grid without item highlight bleed.
+        self.assertRegex(
+            css,
+            r'body\.aAU div\.t9\[role="menu"\]\s*\{[^}]*border-radius:\s*12px\s*!important;\s*padding:\s*4px\s*!important;',
+        )
+        self.assertNotIn(".aqdrmf-rymPhb-ibnC6b-OWXEXe-hXIJHe", css)
+        self.assertIn("html:has(> body.oMuP2d):not(:has(ul.aqdrmf-rymPhb.pa1Qpd))", css)
+        self.assertIn("body.aAU iframe#talk_flyout", css)
 
     def test_notebooklm_callout_and_scroll_fab(self) -> None:
         css = read_style("gemini-notebook-oled.user.css")
@@ -208,7 +216,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn('iframe[src*="ogs.google.com"]', css)
         self.assertRegex(
             css,
-            r'html:has\(> body\[data-dt="1"\]\) body\[data-dt="1"\] \.N4Jf1d\s*\{[^}]*border-radius:\s*10px\s*!important;[^}]*transition:\s*none\s*!important;',
+            r'html:has\(> body\[data-dt="1"\]\) body\[data-dt="1"\] \.N4Jf1d\s*\{[^}]*border-radius:\s*8px\s*!important;[^}]*transition:\s*none\s*!important;',
         )
         self.assertIn('body[data-dt="1"] .U0Yrcf', css)
         self.assertIn('body[data-dt="1"] textarea:is(.e3RQ5d, .ITIRGe):focus-visible', css)
@@ -228,7 +236,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe", cal)
         self.assertRegex(
             cal,
-            r":is\(\.GTG3wb,\s*\.KF4T6b,\s*\[data-eventchip\]\)[^\{]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none\s*!important;",
+            r":is\(\.GTG3wb,\s*\.KF4T6b,\s*\[data-eventchip\]:not\(\.vEJ0bc\)\)[^\{]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none\s*!important;",
         )
 
         gmail = read_style("gmail-oled.user.css")

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.14
+@version      1.1.15
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 ==/UserStyle== */
 
@@ -330,9 +330,9 @@
     mask-composite: intersect;
   }
 
-  /* Menus: glass like T3's model picker. */
+  /* Menus: glass on 4px grid (12px outer = 4px padding + 8px item corners). */
   html[dark] tp-yt-iron-dropdown :is(ytd-menu-popup-renderer, ytd-multi-page-menu-renderer, yt-sheet-view-model, yt-contextual-sheet-layout, tp-yt-paper-listbox.yt-dropdown-menu) {
-    border-radius: 14px !important;
+    border-radius: 12px !important;
     background-color: rgb(10 10 10 / 0.96) !important;
     background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
@@ -367,7 +367,7 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  /* Sort-by and paper-listbox dropdowns: opaque backing + inner padding + dark OLED highlights (never stacked #444 focus fills). */
+  /* Sort-by and paper-listbox dropdowns: opaque backing + 4px padding + dark OLED highlights. */
   html[dark] tp-yt-iron-dropdown {
     --paper-item-focused-before-background: transparent;
     --paper-item-focused-before-opacity: 0;
@@ -377,7 +377,7 @@
 
   html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu.yt-dropdown-menu {
     background-color: #090909 !important;
-    padding: 6px !important;
+    padding: 4px !important;
   }
 
   html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu > a {
@@ -404,7 +404,7 @@
   }
 
   html[dark] tp-yt-iron-dropdown :is(yt-list-view-model, yt-contextual-sheet-layout > yt-list-view-model) {
-    padding: 6px !important;
+    padding: 4px !important;
   }
 
   html[dark] tp-yt-iron-dropdown :is(tp-yt-paper-item, yt-list-item-view-model, ytd-menu-service-item-renderer, ytd-compact-link-renderer) {
@@ -457,14 +457,14 @@
 
   html[dark] ytd-playlist-panel-renderer:not([within-miniplayer]) #container.ytd-playlist-panel-renderer {
     border: 1px solid rgb(255 255 255 / 0.08) !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
     background-color: #080808 !important;
     overflow: hidden !important;
   }
 
   html[dark] ytd-playlist-panel-renderer .header.ytd-playlist-panel-renderer {
     background-color: #0a0a0a !important;
-    padding: 12px 14px 10px 16px !important;
+    padding: 12px 16px !important;
     border-bottom: 1px solid rgb(255 255 255 / 0.06) !important;
   }
 
@@ -483,12 +483,12 @@
 
   html[dark] ytd-playlist-panel-renderer .playlist-items.ytd-playlist-panel-renderer {
     background-color: #080808 !important;
-    padding: 6px !important;
+    padding: 4px !important;
   }
 
   html[dark] ytd-playlist-panel-video-renderer.ytd-playlist-panel-renderer {
     border-radius: 8px !important;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
   }
 
   html[dark] ytd-playlist-panel-video-renderer[selected] {
