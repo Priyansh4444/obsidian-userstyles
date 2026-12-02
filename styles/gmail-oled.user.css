@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.10
+@version      1.1.11
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
@@ -262,7 +262,7 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  /* Header search bar & autocomplete dropdown: matches YouTube search bar glass. */
+  /* Header search bar & unified autocomplete panel: single 12px glass shell on a 4px grid. */
   body.aAU header#gb form#aso_search_form_anchor#aso_search_form_anchor {
     border-radius: 12px !important;
     background: #121212 !important;
@@ -273,48 +273,80 @@
   }
 
   body.aAU header#gb form#aso_search_form_anchor#aso_search_form_anchor:is(:focus-within, .gb_5d) {
-    background: #0e0e0e !important;
-    background-color: #0e0e0e !important;
+    background: rgb(10 10 10 / 0.94) !important;
+    background-color: rgb(10 10 10 / 0.94) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 140px);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    backdrop-filter: blur(28px) saturate(1.4);
+    border-radius: 12px !important;
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.16),
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      0 12px 32px -10px rgb(0 0 0 / 0.9) !important;
-  }
-
-  body.aAU header#gb form#aso_search_form_anchor#aso_search_form_anchor.gb_5d:has(.gb_hf, .gssb_e) {
-    border-radius: 12px 12px 0 0 !important;
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 20px 48px -10px rgb(0 0 0 / 0.92) !important;
   }
 
   body.aAU header#gb form#aso_search_form_anchor.gb_4d input {
     color: #f0f0f0 !important;
   }
 
+  body.aAU header#gb form#aso_search_form_anchor button svg,
+  body.aAU header#gb form#aso_search_form_anchor button svg path:not([fill="none"]) {
+    color: #a8a8a8 !important;
+    fill: currentColor !important;
+  }
+
+  body.aAU header#gb form#aso_search_form_anchor button:hover svg,
+  body.aAU header#gb form#aso_search_form_anchor button:hover svg path:not([fill="none"]) {
+    color: #f0f0f0 !important;
+  }
+
+  body.aAU header#gb form#aso_search_form_anchor .gssb_c {
+    margin: 0 !important;
+  }
+
   body.aAU .gssb_c :is(.gssb_a, tr.aRp, tr.aRp > td) {
     background-color: transparent !important;
   }
 
-  body.aAU .gssb_c .gssb_e,
-  body.aAU .gssb_c .gssb_m {
-    background-color: rgb(8 8 8 / 0.94) !important;
+  body.aAU .gssb_c :is(.gssb_e, .gssb_m) {
+    background-color: rgb(10 10 10 / 0.96) !important;
     color: #e3e3e3 !important;
   }
 
-  body.aAU .gssb_c .gssb_e {
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    backdrop-filter: blur(28px) saturate(1.4);
+  body.aAU header#gb form#aso_search_form_anchor .gssb_c :is(.gssb_e, .gssb_m) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
     border: 0 !important;
-    border-radius: 0 0 12px 12px !important;
-    box-shadow: var(--oled-rim), 0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.aAU header#gb form#aso_search_form_anchor .gssb_c .gssb_e {
+    box-sizing: border-box !important;
+    padding: 4px !important;
+    border-top: 1px solid rgb(255 255 255 / 0.06) !important;
+  }
+
+  body.aAU .gssb_c .gssb_m {
+    margin: 0 !important;
+    width: 100% !important;
   }
 
   body.aAU .gssb_c .aSP {
+    box-sizing: border-box !important;
+    padding: 8px 12px !important;
+    gap: 8px !important;
     border-top: 1px solid rgb(255 255 255 / 0.08) !important;
     color: #c4c4c4 !important;
   }
 
+  body.aAU .gssb_c .aSP > .aq3 {
+    margin: 0 !important;
+  }
+
   body.aAU .gssb_c :is(.HW.H0, .aSP button, .aSP [role="button"]) {
-    background-color: #121212 !important;
+    background-color: #161616 !important;
     background-image: var(--oled-sheen);
     border: 0 !important;
     border-radius: 8px !important;
@@ -323,7 +355,7 @@
   }
 
   body.aAU .gssb_c :is(.HW.H0, .aSP button, .aSP [role="button"]):hover {
-    background-color: rgb(255 255 255 / 0.11) !important;
+    background-color: rgb(255 255 255 / 0.08) !important;
     color: #fff !important;
   }
 
@@ -331,19 +363,142 @@
     background-color: rgb(255 255 255 / 0.14) !important;
   }
 
-  body.aAU .gssb_c :is(.gsas_a, .gsan_a, .gstq_c) {
+  body.aAU .gssb_c td.gssb_a {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    border: 0 !important;
+    border-left: 0 !important;
+    border-radius: 8px !important;
+    padding: 4px 8px 4px 4px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    vertical-align: middle !important;
+    transition: background-color 120ms ease;
+  }
+
+  body.aAU .gssb_c .gssb_a :is(.gsaq_a, .gsar_a, .gsas_c) {
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  body.aAU .gssb_c .gssb_a :is(.gsaq_a, .gsar_a, .gsas_c) > table {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  body.aAU .gssb_c :is(.gstq_d, .gstq_e, .gsar_b) {
+    width: auto !important;
+  }
+
+  body.aAU .gssb_c .gstq_d {
+    margin: 0 0 0 4px !important;
+    padding: 0 !important;
+    line-height: 20px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  body.aAU .gssb_c .gsar_b {
+    margin: 0 0 0 4px !important;
+  }
+
+  body.aAU .gssb_c .asor_a {
+    margin: 4px 0 !important;
+    width: 100% !important;
+  }
+
+  body.aAU .gssb_c .asor_a :is(.asor_b, .asor_e) {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  body.aAU .gssb_c .gsas_c {
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    overflow: hidden !important;
+  }
+
+  body.aAU .gssb_c .gsas_c > table {
+    table-layout: fixed !important;
+  }
+
+  body.aAU .gssb_c .gsas_c > table > tbody > tr > td:first-child {
+    width: 43px !important;
+  }
+
+  body.aAU .gssb_c .gsas_c > table > tbody > tr > td:last-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    padding-left: 4px !important;
+  }
+
+  body.aAU .gssb_c .gsas-d {
+    float: none !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  body.aAU .gssb_c .gsas_e {
+    float: none !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  body.aAU .gssb_c :is(.asor, .gsoi) {
+    filter: invert(0.88) hue-rotate(180deg) !important;
+    opacity: 0.78 !important;
+  }
+
+  body.aAU .gssb_c .gsaq_b {
+    filter: invert(0.92) hue-rotate(180deg) !important;
+    opacity: 0.65 !important;
+  }
+
+  body.aAU .gssb_c .gsaq_b:hover {
+    opacity: 1 !important;
+  }
+
+  body.aAU .gssb_c :is(.gsas_a, .gsan_a, .gstq_c, .asor_e, .asor_c) {
     color: #9a9a9a !important;
   }
 
-  body.aAU .gssb_c .gssb_i {
-    background-color: rgb(255 255 255 / 0.08) !important;
+  body.aAU .gssb_c .gsan_a {
+    width: auto !important;
+    padding: 8px 8px 8px 47px !important;
+    line-height: 20px !important;
   }
 
-  body.aAU .gssb_c .gssb_i > .gssb_a {
-    border-left-color: #fff !important;
+  body.aAU .gssb_c .gsan_a a {
+    color: #e5e5e5 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 2px;
+  }
+
+  body.aAU .gssb_c .gsan_a a:hover {
+    color: #ffffff !important;
+  }
+
+  body.aAU .gssb_c .gssb_i {
+    background-color: transparent !important;
+  }
+
+  body.aAU .gssb_c .gssb_i > td.gssb_a {
+    background-color: rgb(255 255 255 / 0.055) !important;
+    border-left: 0 !important;
   }
 
   body.aAU .gssb_c .gssb_l {
+    margin: 4px 8px !important;
     background-color: rgb(255 255 255 / 0.08) !important;
   }
 

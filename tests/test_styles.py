@@ -253,6 +253,11 @@ class StaticUiRegressionTests(unittest.TestCase):
 
         gmail = read_style("gmail-oled.user.css")
         self.assertIn("form#aso_search_form_anchor#aso_search_form_anchor", gmail)
+        self.assertNotIn("border-radius: 12px 12px 0 0", gmail)
+        self.assertNotIn("border-left-color: #fff", gmail)
+        self.assertIn("body.aAU .gssb_c :is(.asor, .gsoi)", gmail)
+        self.assertIn("body.aAU .gssb_c .gssb_i > td.gssb_a", gmail)
+        self.assertIn("body.aAU .gssb_c .gsas_c > table", gmail)
         self.assertIn(":is(.QlRAxe, .YfAtle, .kMEVYd)", gmail)
         self.assertIn("body.aAU .aDG", gmail)
 
