@@ -1,8 +1,8 @@
 /* ==UserStyle==
 @name         ChatGPT Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.7
-@description  Pure black ChatGPT with T3 Code-style glass, Iosevka, and Vesper code colors.
+@version      1.1.8
+@description  Pure black ChatGPT with T3 Code-style glass, Google Sans UI, Iosevka code, and Vesper code colors.
 ==/UserStyle== */
 
 @-moz-document domain("chatgpt.com") {
@@ -75,9 +75,12 @@
     background-color: rgb(255 255 255 / 0.22);
   }
 
-  /* Type: Iosevka Fixed everywhere, slightly tight, as in your earlier style. */
+  /* Type: Google Sans for UI & prose, keeping Iosevka Fixed for code blocks & inline code. */
   :root {
-    font-family: "Iosevka Fixed", sans-serif !important;
+    --font-sans: "Google Sans", "Google Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Google Sans", "Google Sans Display", "Google Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Iosevka Fixed", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Google Sans", "Google Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   }
 
   html,
@@ -85,12 +88,13 @@
   button,
   input,
   select,
-  textarea {
-    letter-spacing: -0.5px;
-    font-family: "Iosevka Fixed";
+  textarea,
+  .font-sans {
+    font-family: "Google Sans", "Google Sans Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    letter-spacing: normal;
   }
 
-  :is(code, pre, .hljs, .cm-scroller, .cm-content, .cm-line) {
+  :is(code, pre, kbd, samp, tt, .font-mono, .hljs, .cm-editor, .cm-scroller, .cm-content, .cm-line) {
     font-family: "Iosevka Fixed", monospace !important;
     letter-spacing: -0.5px;
   }

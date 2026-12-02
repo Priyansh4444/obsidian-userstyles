@@ -84,8 +84,10 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Compact header & symmetric code body padding without .min-h-24 extra bottom blank space.
         self.assertRegex(css, r'\[data-code-block="true"\]\s+\.min-h-24\s*\{[^}]*min-height:\s*0\s*!important;')
         self.assertIn('[data-code-block="true"] .cm-content', css)
-        # CodeMirror code blocks must keep Iosevka Fixed without relying on a universal '*' rule.
+        # CodeMirror code blocks must keep Iosevka Fixed while UI & prose use Google Sans.
         self.assertRegex(css, r":is\([^)]*\.cm-content[^)]*\)\s*\{[^}]*Iosevka Fixed")
+        self.assertRegex(css, r":root\s*\{[^}]*font-family:\s*\"Google Sans\"")
+        self.assertRegex(css, r"html,\s*body,\s*button,\s*input,\s*select,\s*textarea,\s*\.font-sans\s*\{[^}]*Google Sans")
 
     def test_gemini_lightbox_canvas_plus_menu_calendar_and_daily_brief(self) -> None:
         css = read_style("gemini-oled.user.css")
@@ -187,6 +189,14 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertNotIn(".aqdrmf-rymPhb-ibnC6b-OWXEXe-hXIJHe", css)
         self.assertIn("html:has(> body.oMuP2d):not(:has(ul.aqdrmf-rymPhb.pa1Qpd))", css)
         self.assertIn("body.aAU iframe#talk_flyout", css)
+        # Google Apps launcher (ogs.google.com/widget/app) uses unified 12px host + panel without card borders or empty Fshad.
+        for marker in (
+            'iframe[src*="ogs.google.com"][src*="/widget/app"]',
+            "body.EIlDfe:has(.EHzcec) .qWuU9c",
+            ".EHzcec .LVal7b:not(:has(li))",
+            "grid-template-columns: repeat(3, minmax(0, 1fr))",
+        ):
+            self.assertIn(marker, css)
 
     def test_notebooklm_callout_and_scroll_fab(self) -> None:
         css = read_style("gemini-notebook-oled.user.css")
@@ -225,7 +235,9 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn(":is(.iIXkZe, .LrrQLb)", css)
         self.assertIn("mark.b6AQX", css)
         self.assertIn(".LGKDTe.BQmez", css)
-        self.assertIn('iframe[src*="ogs.google.com"]', css)
+        self.assertIn('iframe[src*="ogs.google.com"][src*="/widget/app"]', css)
+        self.assertIn("body.EIlDfe:has(.EHzcec) .qWuU9c", css)
+        self.assertIn(".EHzcec .LVal7b:not(:has(li))", css)
         self.assertRegex(
             css,
             r'html:has\(> body\[data-dt="1"\]\) body\[data-dt="1"\] \.N4Jf1d\s*\{[^}]*border-radius:\s*8px\s*!important;[^}]*transition:\s*none\s*!important;',
@@ -246,6 +258,7 @@ class StaticUiRegressionTests(unittest.TestCase):
 
         cal = read_style("calendar-oled.user.css")
         self.assertIn("body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe", cal)
+        self.assertIn('iframe[src*="ogs.google.com"][src*="/widget/app"]', cal)
         self.assertRegex(
             cal,
             r":is\(\.GTG3wb,\s*\.KF4T6b,\s*\[data-eventchip\]:not\(\.vEJ0bc\)\)[^\{]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none\s*!important;",

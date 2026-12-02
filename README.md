@@ -19,17 +19,17 @@ Built for **Gemini**, **NotebookLM / Gemini Notebook**, **ChatGPT**, **YouTube**
     </td>
     <td width="50%">
       <a href="styles/chatgpt-oled.user.css"><img src="assets/thumbnails/chatgpt-obsidian.jpg" alt="ChatGPT Obsidian"></a>
-      <br><strong>ChatGPT Obsidian</strong> · <code>v1.1.7</code> — Pure black workspace, Vesper code colors, Iosevka Fixed &amp; crisp framed code blocks (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/chatgpt-oled.user.css">Install</a>)
+      <br><strong>ChatGPT Obsidian</strong> · <code>v1.1.8</code> — Pure black workspace, Google Sans UI, Iosevka Fixed code &amp; Vesper code colors (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/chatgpt-oled.user.css">Install</a>)
     </td>
   </tr>
   <tr>
     <td width="50%">
       <a href="styles/gmail-oled.user.css"><img src="assets/thumbnails/gmail-obsidian.jpg" alt="Gmail Obsidian"></a>
-      <br><strong>Gmail Obsidian</strong> · <code>v1.1.11</code> — Obsidian inbox, compose glass, Workspace Apps launcher, and native-neutral embedded Google Chat (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/gmail-oled.user.css">Install</a>)
+      <br><strong>Gmail Obsidian</strong> · <code>v1.1.12</code> — Obsidian inbox, compose glass, Workspace Apps launcher, and native-neutral embedded Google Chat (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/gmail-oled.user.css">Install</a>)
     </td>
     <td width="50%">
       <a href="styles/google-oled.user.css"><img src="assets/thumbnails/google-obsidian.jpg" alt="Google Search Obsidian"></a>
-      <br><strong>Google Search Obsidian</strong> · <code>v1.0.5</code> — Homepage, Search SERP, AI Overview, AI Mode (<code>udm=50</code>), and Search Apps grid (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/google-oled.user.css">Install</a>)
+      <br><strong>Google Search Obsidian</strong> · <code>v1.0.6</code> — Homepage, Search SERP, AI Overview, AI Mode (<code>udm=50</code>), and Search Apps grid (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/google-oled.user.css">Install</a>)
     </td>
   </tr>
   <tr>
@@ -39,7 +39,7 @@ Built for **Gemini**, **NotebookLM / Gemini Notebook**, **ChatGPT**, **YouTube**
     </td>
     <td width="50%">
       <a href="styles/calendar-oled.user.css"><img src="assets/thumbnails/calendar-obsidian.jpg" alt="Calendar Obsidian"></a>
-      <br><strong>Calendar Obsidian</strong> · <code>v1.0.3</code> — Pure black grid, floating glass popovers &amp; intact event/calendar colors (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/calendar-oled.user.css">Install</a>)
+      <br><strong>Calendar Obsidian</strong> · <code>v1.0.4</code> — Pure black grid, floating glass popovers &amp; intact event/calendar colors (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/calendar-oled.user.css">Install</a>)
     </td>
   </tr>
   <tr>
@@ -71,11 +71,11 @@ Full walkthrough & troubleshooting live in [`docs/INSTALL.md`](docs/INSTALL.md).
 | Style | Version | Domains / Scope | Key Touches |
 | :--- | :--- | :--- | :--- |
 | [Gemini Obsidian](styles/gemini-oled.user.css) | `1.3.10` | `gemini.google.com` | Pure `#000` canvas, Daily Brief & Canvas preview, Calendar cards, opaque `+` upload menu, crisp video lightbox |
-| [ChatGPT Obsidian](styles/chatgpt-oled.user.css) | `1.1.7` | `chatgpt.com` | `#000` sidebar & thread canvas, bordered code blocks with compact symmetric padding, Vesper syntax & Iosevka Fixed |
-| [Gmail Obsidian](styles/gmail-oled.user.css) | `1.1.11` | `mail.google.com`, `ogs.google.com`, `chat.google.com` | Preserved email contrast, single `Inbox` chip, Unsubscribe modal, Chat `Active` flyout & neutral embedded Chat frames |
-| [Google Search Obsidian](styles/google-oled.user.css) | `1.0.5` | `www.google.*` search, `ogs.google.com` | Dark-theme-gated (`data-dt="1"`), SERP cards, `#000` AI Overview scrim, AI Mode composer & Search Apps popover |
+| [ChatGPT Obsidian](styles/chatgpt-oled.user.css) | `1.1.8` | `chatgpt.com` | `#000` sidebar & thread canvas, Google Sans UI, bordered code blocks with compact symmetric padding, Vesper syntax & Iosevka Fixed |
+| [Gmail Obsidian](styles/gmail-oled.user.css) | `1.1.12` | `mail.google.com`, `ogs.google.com`, `chat.google.com` | Preserved email contrast, single `Inbox` chip, Unsubscribe modal, Chat `Active` flyout & neutral embedded Chat frames |
+| [Google Search Obsidian](styles/google-oled.user.css) | `1.0.6` | `www.google.*` search, `ogs.google.com` | Dark-theme-gated (`data-dt="1"`), SERP cards, `#000` AI Overview scrim, AI Mode composer & Search Apps popover |
 | [YouTube Obsidian](styles/youtube-oled.user.css) | `1.1.16` | `youtube.com` | `#000` watch & browse pages, opaque Sort-by/action menus, clean Shorts frame with ambient glow disabled |
-| [Calendar Obsidian](styles/calendar-oled.user.css) | `1.0.3` | `calendar.google.com` | Pure `#000` calendar grid, Obsidian glass menus & popovers, preserved category colors |
+| [Calendar Obsidian](styles/calendar-oled.user.css) | `1.0.4` | `calendar.google.com` | Pure `#000` calendar grid, Obsidian glass menus & popovers, preserved category colors |
 | [Gemini Notebook Obsidian](styles/gemini-notebook-oled.user.css) | `1.1.4` | `notebook.google.com`, `notebooklm.google.com` | `#000` workspace & source cards with cohesive Obsidian borders & tooltips |
 | [Instagram Obsidian](styles/instagram-oled.user.css) | `1.1.9` | `instagram.com` | `#000` feed/Messages/Reels, neutral dark panels, focus-ring polish on dialog comment boxes |
 
