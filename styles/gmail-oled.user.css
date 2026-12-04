@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.13
+@version      1.1.15
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
@@ -60,6 +60,12 @@
   body.aAU :is(button, a, [role="button"], input, textarea):focus-visible {
     outline: 1.5px solid rgb(255 255 255 / 0.36) !important;
     outline-offset: 2px;
+  }
+
+  /* GM3 icon buttons draw their own 3px blue (#00639b) ring layer; the soft outline above already marks focus. */
+  body.aAU .pYTkkf-JX-UHGRz {
+    box-shadow: none !important;
+    outline: 0 !important;
   }
 
   /* Avoid double horizontal focus lines inside the search input or stacked rings on toolbar Select. */
@@ -185,6 +191,33 @@
     box-shadow: var(--oled-rim-strong) !important;
   }
 
+  /* Suggestion chips are block <li>s with no spacing; space the glass cards on the 4px grid instead of stacking rims. */
+  body.aAU .MxSLJe ul.aqdrmf-Kf:not(.GvMjsb) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  /* ☰ view (Recent / Suggestions / Gems / Settings): plain list rows inset from the panel edge, fill on hover only. */
+  body.aAU .MxSLJe .zH5Xdc ul.aqdrmf-Kf.GvMjsb {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  body.aAU .MxSLJe .zH5Xdc li.aqdrmf-Kf-J8.aqdrmf-Kf-J8 {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+  }
+
+  body.aAU .MxSLJe .zH5Xdc li.aqdrmf-Kf-J8.aqdrmf-Kf-J8:is(:hover, :focus-visible, .kX4zZb:focus) {
+    background-color: rgb(255 255 255 / 0.06) !important;
+    box-shadow: none !important;
+  }
+
   body.aAU .MxSLJe .szOZCe::before {
     background: linear-gradient(to bottom, transparent, #050505) !important;
   }
@@ -198,7 +231,7 @@
     color: #b4b4b4 !important;
   }
 
-  body.aAU .MxSLJe :is([role="menu"], .tB5Jxf-M-X) {
+  body.aAU .MxSLJe :is([role="menu"], .tB5Jxf-M-X):not(.zH5Xdc .aqdrmf-Kf) {
     background-color: #0e0e0e !important;
     border: 0 !important;
     box-shadow: var(--oled-rim-strong), 0 16px 40px -8px rgb(0 0 0 / 0.9) !important;
@@ -285,7 +318,7 @@
       0 20px 48px -10px rgb(0 0 0 / 0.92) !important;
   }
 
-  body.aAU header#gb form#aso_search_form_anchor.gb_4d input {
+  body.aAU header#gb form#aso_search_form_anchor input[name="q"] {
     color: #f0f0f0 !important;
   }
 
@@ -936,6 +969,8 @@
     color: #fff !important;
   }
 
+  /* Some dialogs (Unsubscribe) use two text buttons; the trailing one is the confirm action, so it gets the filled chip. */
+  body.aAU .uW2Fw-bHo .uW2Fw-bHg > :not(:only-child):last-child > button.mUIrbf-I.mUIrbf-I,
   body.aAU .uW2Fw-bHo .uW2Fw-bHg button.UywwFc-I {
     background-color: #1c1c1c !important;
     background-image: var(--oled-sheen) !important;
@@ -943,6 +978,7 @@
     box-shadow: var(--oled-rim-strong) !important;
   }
 
+  body.aAU .uW2Fw-bHo .uW2Fw-bHg > :not(:only-child):last-child > button.mUIrbf-I.mUIrbf-I:hover,
   body.aAU .uW2Fw-bHo .uW2Fw-bHg button.UywwFc-I:hover {
     background-color: #282828 !important;
     color: #fff !important;
@@ -964,6 +1000,25 @@
     border-color: transparent !important;
     border-radius: 10px !important;
     box-shadow: var(--oled-rim) !important;
+  }
+
+  /* Bottom-left toasts outside threads too (e.g. "Unable to load this space" was a white bar). */
+  body.aAU .b8.UC .vh {
+    background-color: #121212 !important;
+    background-image: var(--oled-sheen) !important;
+    color: #eaeaea !important;
+    border-color: transparent !important;
+    border-radius: 10px !important;
+    box-shadow: var(--oled-rim), 0 8px 24px rgb(0 0 0 / 0.5) !important;
+  }
+
+  body.aAU .b8.UC .vh :is(.bAq, .aT) {
+    color: #eaeaea !important;
+  }
+
+  body.aAU .b8.UC .vh .bBe[aria-label="Close"] {
+    /* gstatic grey X sprite on a dark toast. */
+    filter: invert(1) brightness(1.4) !important;
   }
 
   body.aAU .nH.a98.iY :is(.MiaGM, .hi, .a8X, .adF) :is(svg, path:not([fill="none"])) {
@@ -2148,7 +2203,7 @@
     width: 100% !important;
     height: 100% !important;
     margin: 0 !important;
-    padding: 8px !important;
+    padding: 12px !important;
     background: #0a0a0a !important;
     background-color: #0a0a0a !important;
     background-image: var(--oled-sheen) !important;
@@ -2185,7 +2240,7 @@
     box-sizing: border-box !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 8px 4px !important;
+    padding: 0 !important;
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -2196,12 +2251,12 @@
   }
 
   .EHzcec .o83JEf .LVal7b:first-child {
-    padding-top: 4px !important;
+    padding-top: 0 !important;
   }
 
   .EHzcec .o83JEf .LVal7b ~ .LVal7b:has(li) {
-    margin-top: 8px !important;
-    padding-top: 16px !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
     border-top: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
@@ -2210,11 +2265,18 @@
   }
 
   .EHzcec .jTv5ud {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 32px !important;
     margin: 0 0 12px !important;
     padding: 0 4px !important;
   }
 
   .EHzcec .kejiBe {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 24px !important;
     color: #f0f0f0 !important;
     font-weight: 500 !important;
   }
@@ -2335,8 +2397,8 @@
     display: flex !important;
     justify-content: center !important;
     height: auto !important;
-    margin-top: 8px !important;
-    padding: 12px 4px 4px !important;
+    margin-top: 12px !important;
+    padding: 12px 0 0 !important;
     border-top: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
@@ -2546,6 +2608,63 @@
     fill: #161616 !important;
   }
 
+  /* 4px grid: header 104px, account rows exactly 56px (divider drawn inside the row, no 2px gaps), so rows land on whole pixels. */
+  .Lvwayc :is(.XCZuF, .XCZuF > .isCFFd, .XCZuF .fHnZse) {
+    gap: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .HEN9Lb {
+    box-sizing: border-box !important;
+    min-height: 104px !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse .iz5qmd {
+    border-top: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse a.Agku8b {
+    box-sizing: border-box !important;
+    height: 56px !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
+  }
+
+  /* One leading column: the header avatar ring's outer edge, 32px account avatars and 24px action icons all start at x=32 in the card; every label starts at x=76. */
+  /* Only when the 66px Pro ring is drawn: shift by its 5px overhang so the ring, not the photo, sits on the column. */
+  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.JP6mTe {
+    padding-left: 21px !important;
+  }
+
+  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.agfK1d {
+    padding-left: 7px !important;
+  }
+
+  /* Light-theme widget variant (e.g. Workspace-managed accounts) hard-codes #1f1f1f labels and a #d3e3fd "Default" chip. */
+  .Lvwayc :is(.ZL6CDd, .Dz0Ydc, .fL9B0b) {
+    color: #eaeaea !important;
+  }
+
+  .Lvwayc .ZL6CDd ~ .ZL6CDd,
+  .Lvwayc a.scjzPc {
+    color: #9e9e9e !important;
+  }
+
+  .Lvwayc .wCni7d {
+    background-color: rgb(255 255 255 / 0.08) !important;
+    color: #cfcfcf !important;
+    border-radius: 4px !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) .PGoMbe {
+    gap: 12px !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) .PGoMbe > span.JP6mTe {
+    box-sizing: border-box !important;
+    width: 32px !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
   .Lvwayc .DgDbFe {
     height: auto !important;
     padding: 12px 0 16px !important;
@@ -2596,11 +2715,12 @@
     color: #eaeaea !important;
   }
 
+  /* Gmail sizes this iframe to Google's own list height (e.g. 273px), so vertical padding here must not grow it: 4px keeps two-line rows at their 52px min-height. */
   html:has(ul.aqdrmf-rymPhb.pa1Qpd) .aqdrmf-rymPhb-ibnC6b {
     background-color: transparent !important;
     border-radius: 8px !important;
     margin: 0 !important;
-    padding: 8px 12px !important;
+    padding: 4px 12px !important;
     color: #eaeaea !important;
   }
 
@@ -2626,7 +2746,8 @@
     color: #9e9e9e !important;
   }
 
-  html:has(ul.aqdrmf-rymPhb.pa1Qpd) :is(.aqdrmf-rymPhb-Abojl, .aqdrmf-rymPhb-KkROqb) :is(svg, path:not([fill="none"])) {
+  /* Paths with their own fill (red Do-not-disturb badge) keep it. */
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) :is(.aqdrmf-rymPhb-Abojl, .aqdrmf-rymPhb-KkROqb) :is(svg, path:not([fill])) {
     color: #d4d4d4 !important;
     fill: currentColor !important;
   }
@@ -2634,7 +2755,7 @@
   html:has(ul.aqdrmf-rymPhb.pa1Qpd) :is([role="separator"], .aqdrmf-rymPhb-clz4Ic) {
     border-color: rgb(255 255 255 / 0.08) !important;
     background-color: rgb(255 255 255 / 0.08) !important;
-    margin: 4px 8px !important;
+    margin: 3px 8px !important;
   }
 
   /* Embedded Chat roster drawer (iframe.ir) & Chat Home frame (iframe.aAtlvd) under parent invert(1) hue-rotate(180deg): neutralize Material blue tints to pure grayscale so inversion produces #000 Obsidian. */
