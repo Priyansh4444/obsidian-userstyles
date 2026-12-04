@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Calendar Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.5
+@version      1.0.7
 @description  Pure black Google Calendar with T3 Code-style glass, calmer corners, and preserved event colors.
 ==/UserStyle== */
 
@@ -365,5 +365,517 @@
   body.DO879e.CcsDpe :is(.hEtGGf, .YqtBEc, .v83gc) {
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+  }
+}
+
+/* Google Apps launcher iframe (ogs.google.com/widget/app) inside Obsidian Google apps: single 12px glass shell on 4px grid. */
+@-moz-document regexp("https://ogs\\.google\\.com/.*origin=(https%3A%2F%2F|https%3a%2f%2f)(mail|calendar|gemini|notebook|notebooklm)\\.google\\.com.*") {
+  html,
+  body.EIlDfe {
+    color-scheme: dark !important;
+    background: transparent !important;
+    --oled-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 140px);
+    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  body.EIlDfe:has(.EHzcec) .qWuU9c {
+    padding: 0 !important;
+  }
+
+  .EHzcec,
+  .nz9sqb.EHzcec {
+    color-scheme: dark !important;
+    --gm3-sys-color-surface: #0a0a0a !important;
+    --gm3-sys-color-surface-container-low: #0a0a0a !important;
+    --gm3-sys-color-surface-container-high: #121212 !important;
+    --gm3-sys-color-surface-container-highest: #1c1c1c !important;
+    --gm3-sys-color-on-surface: #eaeaea !important;
+    --gm3-sys-color-on-surface-variant: #a6a6a6 !important;
+    --gm3-sys-color-primary: #eaeaea !important;
+    --gm3-sys-color-outline: rgb(255 255 255 / 0.14) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    background: #0a0a0a !important;
+    background-color: #0a0a0a !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: var(--oled-rim-strong) !important;
+    color: #eaeaea !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent !important;
+  }
+
+  .EHzcec::-webkit-scrollbar {
+    width: 8px !important;
+  }
+
+  .EHzcec::-webkit-scrollbar-track,
+  .EHzcec::-webkit-scrollbar-track:hover {
+    background: transparent !important;
+  }
+
+  .EHzcec::-webkit-scrollbar-thumb {
+    background: padding-box rgb(255 255 255 / 0.16) !important;
+    border: 2px solid transparent !important;
+    border-radius: 8px !important;
+    min-height: 44px;
+  }
+
+  .EHzcec::-webkit-scrollbar-thumb:hover {
+    background: padding-box rgb(255 255 255 / 0.28) !important;
+  }
+
+  .EHzcec .LVal7b,
+  .nz9sqb.EHzcec .LVal7b {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: #c8c8c8 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .EHzcec .o83JEf .LVal7b:first-child {
+    padding-top: 0 !important;
+  }
+
+  .EHzcec .o83JEf .LVal7b ~ .LVal7b:has(li) {
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+    border-top: 1px solid rgb(255 255 255 / 0.08) !important;
+  }
+
+  .EHzcec .LVal7b:not(:has(li)) {
+    display: none !important;
+  }
+
+  .EHzcec .jTv5ud {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 32px !important;
+    margin: 0 0 12px !important;
+    padding: 0 4px !important;
+  }
+
+  .EHzcec .kejiBe {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 24px !important;
+    color: #f0f0f0 !important;
+    font-weight: 500 !important;
+  }
+
+  .EHzcec .XOaCHd {
+    margin: 0 !important;
+    background-color: #161616 !important;
+    background-image: none !important;
+    color: #eaeaea !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  .EHzcec .XOaCHd:not(.wVd0ob):not(.QIef6e) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 32px !important;
+    min-width: 0 !important;
+    height: 32px !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background-color: rgb(255 255 255 / 0.05) !important;
+  }
+
+  .EHzcec .XOaCHd:is(.wVd0ob, .QIef6e) {
+    height: 32px !important;
+    min-height: 0 !important;
+    padding: 0 12px !important;
+  }
+
+  .EHzcec .XOaCHd.QIef6e {
+    background-color: #242424 !important;
+    color: #ffffff !important;
+    box-shadow: var(--oled-rim-strong) !important;
+  }
+
+  .EHzcec .XOaCHd:hover {
+    background-color: rgb(255 255 255 / 0.11) !important;
+  }
+
+  .EHzcec .XOaCHd :is(g, path):not(clipPath g, clipPath path) {
+    fill: #e5e5e5 !important;
+  }
+
+  .EHzcec ul.ngVsM {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .EHzcec ul.ngVsM > li {
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .EHzcec .tX9u1b,
+  .nz9sqb .tX9u1b {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    border-radius: 8px !important;
+    transition: background-color 0.12s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .EHzcec .Rq5Gcb,
+  .nz9sqb .Rq5Gcb {
+    width: auto !important;
+    max-width: 100% !important;
+    color: #eaeaea !important;
+    background-color: transparent !important;
+  }
+
+  .EHzcec .tX9u1b:hover,
+  .nz9sqb .tX9u1b:hover {
+    background-color: rgb(255 255 255 / 0.055) !important;
+    box-shadow: none !important;
+    border-radius: 8px !important;
+  }
+
+  .EHzcec .tX9u1b:focus-visible,
+  .nz9sqb.QgddUc .tX9u1b:focus-visible,
+  .QgddUc .tX9u1b:focus-visible {
+    background-color: rgb(255 255 255 / 0.09) !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24) !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+  }
+
+  .EHzcec .tX9u1b:active,
+  .nz9sqb .tX9u1b:active,
+  .nz9sqb .tX9u1b:active:focus {
+    background-color: rgb(255 255 255 / 0.12) !important;
+    box-shadow: none !important;
+  }
+
+  .EHzcec .tX9u1b:is(:hover, :focus, :active) .Rq5Gcb,
+  .nz9sqb .tX9u1b:is(:hover, :focus, :active) .Rq5Gcb {
+    background-color: transparent !important;
+    color: #ffffff !important;
+  }
+
+  .EHzcec .FAKU3b {
+    background-color: #1a1a1a !important;
+    color: #eaeaea !important;
+    box-shadow: var(--oled-rim-strong), 0 4px 12px rgb(0 0 0 / 0.7) !important;
+  }
+
+  .EHzcec .FAKU3b path {
+    fill: #eaeaea !important;
+  }
+
+  .EHzcec .WwFbJd {
+    box-sizing: border-box !important;
+    display: flex !important;
+    justify-content: center !important;
+    height: auto !important;
+    margin-top: 12px !important;
+    padding: 12px 0 0 !important;
+    border-top: 1px solid rgb(255 255 255 / 0.08) !important;
+  }
+
+  .EHzcec .NQV3m,
+  .nz9sqb .NQV3m {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 10px 16px !important;
+    background-color: #141414 !important;
+    background-image: none !important;
+    color: #eaeaea !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim) !important;
+    font-size: 13px !important;
+    text-align: center !important;
+  }
+
+  .EHzcec .NQV3m:hover,
+  .nz9sqb .NQV3m:hover {
+    background-color: #1f1f1f !important;
+    color: #ffffff !important;
+  }
+
+  .EHzcec .NQV3m:focus-visible {
+    outline: 1.5px solid rgb(255 255 255 / 0.36) !important;
+    outline-offset: 2px;
+  }
+
+  .EHzcec .NPEKs,
+  .nz9sqb .NPEKs {
+    background: #1f1f1f !important;
+    color: #f0f0f0 !important;
+    box-shadow: var(--oled-rim) !important;
+  }
+
+  .ne2Ple-suEOdc-OWXEXe-pijamc .ne2Ple-z59Tgd {
+    background-color: rgb(16 16 16 / 0.94) !important;
+    color: #eaeaea !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim), 0 6px 18px rgb(0 0 0 / 0.6) !important;
+  }
+
+  /* Google Account switcher iframe (ogs.google.com/widget/account): unified 12px Obsidian glass on 4px grid. */
+  body.EIlDfe:has(.Lvwayc) .UFjXSc {
+    padding: 0 !important;
+  }
+
+  .Lvwayc,
+  .J5OKee .Lvwayc,
+  .aRDKUe .Lvwayc {
+    color-scheme: dark !important;
+    --gm3-sys-color-surface: #0a0a0a !important;
+    --gm3-sys-color-surface-container: #0a0a0a !important;
+    --gm3-sys-color-surface-container-low: #121212 !important;
+    --gm3-sys-color-surface-container-high: #161616 !important;
+    --gm3-sys-color-on-surface: #eaeaea !important;
+    --gm3-sys-color-on-surface-variant: #9e9e9e !important;
+    --gm3-sys-color-surface-tint: #ffffff !important;
+    --action-items-action-item-background-color: #121212 !important;
+    --action-items-action-item-dark-background-color: #121212 !important;
+    --action-items-action-item-dark-color: #eaeaea !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    background: #0a0a0a !important;
+    background-color: #0a0a0a !important;
+    background-image: var(--oled-sheen) !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    box-shadow: var(--oled-rim-strong) !important;
+    color: #eaeaea !important;
+    scrollbar-width: thin !important;
+    scrollbar-color: rgb(255 255 255 / 0.16) transparent !important;
+  }
+
+  .Lvwayc::-webkit-scrollbar {
+    width: 8px !important;
+  }
+
+  .Lvwayc::-webkit-scrollbar-track,
+  .Lvwayc::-webkit-scrollbar-track:hover {
+    background: transparent !important;
+  }
+
+  .Lvwayc::-webkit-scrollbar-thumb {
+    background: padding-box rgb(255 255 255 / 0.16) !important;
+    border: 2px solid transparent !important;
+    border-radius: 8px !important;
+  }
+
+  .Lvwayc .bMnvr {
+    background: #0a0a0a !important;
+    background-color: #0a0a0a !important;
+    box-shadow: none !important;
+  }
+
+  .Lvwayc.YeVHZd .bMnvr {
+    border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+  }
+
+  .Lvwayc .Pzuhxc {
+    --common-x-button-top: 12px;
+    --common-x-button-right: 12px;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 4px !important;
+    border-radius: 8px !important;
+    color: #c8c8c8 !important;
+  }
+
+  .Lvwayc .Pzuhxc:hover {
+    background-color: rgb(255 255 255 / 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  .Lvwayc .sZ3gbf {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 0 16px !important;
+  }
+
+  .Lvwayc .sZ3gbf .N2ncR {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+    border-radius: 8px !important;
+  }
+
+  .Lvwayc .XCZuF {
+    margin-top: 0 !important;
+    border-radius: 10px !important;
+    background-color: #121212 !important;
+    box-shadow: var(--oled-rim) !important;
+    overflow: hidden !important;
+  }
+
+  .Lvwayc .isCFFd {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 10px !important;
+    padding: 0 !important;
+  }
+
+  .Lvwayc .XCZuF :is(.HEN9Lb, .fHnZse, .iz5qmd, .Agku8b, .PGoMbe, .agfK1d, .JP6mTe) {
+    border-radius: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .Agku8b {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 16px !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse .iz5qmd {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-top: 1px solid rgb(255 255 255 / 0.06) !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) > .iz5qmd > .Agku8b {
+    background: #121212 !important;
+    background-color: #121212 !important;
+    border-radius: 8px !important;
+    box-shadow: var(--oled-rim) !important;
+    padding: 0 16px !important;
+  }
+
+  .Lvwayc :is(.Agku8b, .agfK1d).w5k6Yd:hover::before {
+    display: none !important;
+  }
+
+  .Lvwayc .XCZuF .Agku8b.w5k6Yd:hover {
+    background-color: rgb(255 255 255 / 0.055) !important;
+  }
+
+  .Lvwayc .XCZuF .agfK1d.w5k6Yd:hover {
+    background-color: transparent !important;
+  }
+
+  .Lvwayc .XCZuF .agfK1d.w5k6Yd:hover svg.WxrWcf {
+    background-color: #282828 !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) > .iz5qmd > .Agku8b.w5k6Yd:hover {
+    background-color: #1a1a1a !important;
+  }
+
+  .Lvwayc svg.WxrWcf,
+  .Lvwayc svg.N6gx9b {
+    background-color: #1c1c1c !important;
+    color: #e0e0e0 !important;
+    fill: #e0e0e0 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .Lvwayc .bJdECf .c01lDf {
+    fill: #161616 !important;
+  }
+
+  /* 4px grid: header 104px, account rows exactly 56px (divider drawn inside the row, no 2px gaps), so rows land on whole pixels. */
+  .Lvwayc :is(.XCZuF, .XCZuF > .isCFFd, .XCZuF .fHnZse) {
+    gap: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .HEN9Lb {
+    box-sizing: border-box !important;
+    min-height: 104px !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse .iz5qmd {
+    border-top: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse a.Agku8b {
+    box-sizing: border-box !important;
+    height: 56px !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
+  }
+
+  /* One leading column: the header avatar ring's outer edge, 32px account avatars and 24px action icons all start at x=32 in the card; every label starts at x=76. */
+  /* Only when the 66px Pro ring is drawn: shift by its 5px overhang so the ring, not the photo, sits on the column. */
+  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.JP6mTe {
+    padding-left: 21px !important;
+  }
+
+  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.agfK1d {
+    padding-left: 7px !important;
+  }
+
+  /* Light-theme widget variant (e.g. Workspace-managed accounts) hard-codes #1f1f1f labels and a #d3e3fd "Default" chip. */
+  .Lvwayc :is(.ZL6CDd, .Dz0Ydc, .fL9B0b) {
+    color: #eaeaea !important;
+  }
+
+  .Lvwayc .ZL6CDd ~ .ZL6CDd,
+  .Lvwayc a.scjzPc {
+    color: #9e9e9e !important;
+  }
+
+  .Lvwayc .wCni7d {
+    background-color: rgb(255 255 255 / 0.08) !important;
+    color: #cfcfcf !important;
+    border-radius: 4px !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) .PGoMbe {
+    gap: 12px !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) .PGoMbe > span.JP6mTe {
+    box-sizing: border-box !important;
+    width: 32px !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .Lvwayc .DgDbFe {
+    height: auto !important;
+    padding: 12px 0 16px !important;
+  }
+
+  .Lvwayc .DgDbFe .vZvJBb {
+    height: auto !important;
+  }
+
+  .Lvwayc .Z6NXed {
+    border-radius: 6px !important;
+    color: #9a9a9a !important;
+  }
+
+  .Lvwayc .Z6NXed:hover {
+    background-color: rgb(255 255 255 / 0.055) !important;
+    color: #e5e5e5 !important;
   }
 }
