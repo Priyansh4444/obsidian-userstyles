@@ -259,6 +259,11 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*rgb\(10 10 10 / 0\.88\)\s*!important;")
         self.assertIn("button.uMMzHc:not(.vpw7Fc, .u7hiGb)", css)
         self.assertIn('button.uMMzHc[aria-label*="Add files"]', css)
+        # + glyph wrapper (.wilSz, 36px) and .A918Hf (34.5px) pinned to 32px so +, mic and Send share one centre line.
+        self.assertRegex(css, r"\.A918Hf > div\s*\{[^}]*height:\s*32px\s*!important;")
+        self.assertRegex(css, r"button\.uMMzHc\.vpw7Fc\[aria-label=\"Microphone\"\]\s*\{[^}]*width:\s*32px\s*!important;[^}]*height:\s*32px")
+        self.assertIn(".tcA7pd > div:not(.Z3UdVc):has(button.u7hiGb)", css)
+        self.assertRegex(css, r"\.CEpIFc\[animating-caret\]::after\s*\{[^}]*animation:\s*blinkCaret")
         self.assertIn(".SoTdyb:has(> table.nOQsj)", css)
         self.assertRegex(css, r":is\(\.bKxaof,\s*\.eGAasd,\s*\.cEme7d,\s*\.t1Pcf,\s*\.wVj4w\):not\(\[role=\"menuitem\"\]\)\s*\{[^}]*background:\s*transparent\s*!important;")
         # The history menu's Share row reuses .eGAasd; it must not be squeezed into a 32px icon box.

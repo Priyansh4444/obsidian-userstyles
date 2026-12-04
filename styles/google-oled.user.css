@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Google Search Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.11
+@version      1.0.12
 @description  Pure black Google Search, Homepage, and AI Mode with T3 Code-style glass surfaces and calm corners.
 ==/UserStyle== */
 
@@ -427,6 +427,70 @@
     min-width: 0 !important;
     min-height: 0 !important;
     padding: 0 !important;
+  }
+
+  /* Google's glyph wrapper (.wilSz) is 36px tall inside the 32px button and its line box makes .A918Hf 34.5px:
+     the + sat 2px low and off the microphone's centre line. Pin every layer to 32px so both share y-centre 78. */
+  body[data-dt="1"] .A918Hf,
+  body[data-dt="1"] .A918Hf > div {
+    display: flex !important;
+    align-items: center !important;
+    height: 32px !important;
+  }
+
+  body[data-dt="1"] :is(button.uMMzHc[aria-label*="Add files"], button.uMMzHc.vpw7Fc) .wilSz {
+    height: 100% !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Mirror the + on the right: 32px ghost mic whose box sits 12px from the edge like the +'s box on the left. */
+  body[data-dt="1"] .xm5Wye .lUxx6 {
+    align-items: center !important;
+  }
+
+  body[data-dt="1"] .xm5Wye .lUxx6 > div {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc.vpw7Fc[aria-label="Microphone"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 0 0 8px !important;
+  }
+
+  /* Send pill: same 32px row height as + and mic, 8px from the mic instead of touching it. */
+  body[data-dt="1"] button.uMMzHc.u7hiGb {
+    height: 32px !important;
+    min-height: 0 !important;
+    margin-left: 8px !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc.u7hiGb .wilSz {
+    height: 100% !important;
+  }
+
+  body[data-dt="1"] .xm5Wye .tcA7pd {
+    align-items: center !important;
+  }
+
+  body[data-dt="1"] .xm5Wye .tcA7pd > div:not(.Z3UdVc):has(button.u7hiGb),
+  body[data-dt="1"] .xm5Wye .tcA7pd div:has(> .YHsVn > button.u7hiGb) {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  /* Neutral caret: keep Google's blink, drop the blue/red/yellow/green colour cycle. */
+  body[data-dt="1"] .CEpIFc::after {
+    box-shadow: inset 2px 0 0 0 #eaeaea !important;
+  }
+
+  body[data-dt="1"] .CEpIFc[animating-caret]::after {
+    animation: blinkCaret var(--blink-speed, 1.2s) step-end infinite !important;
   }
 
   /* .A918Hf::after is a 34.5px slate (#4e5059) plate behind the 32px plus; it showed as a lip under the button. */
