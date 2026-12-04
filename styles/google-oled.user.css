@@ -1,14 +1,16 @@
 /* ==UserStyle==
 @name         Google Search Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.7
+@version      1.0.11
 @description  Pure black Google Search, Homepage, and AI Mode with T3 Code-style glass surfaces and calm corners.
 ==/UserStyle== */
 
 @-moz-document regexp("https?://www\\.google\\.(com|co\\.[a-z]{2}|com\\.[a-z]{2}|[a-z]{2})/(webhp|search|imghp|videohp|\\?.*|$).*") {
-  /* Pure black base and neutral dark tokens whenever Google Dark Theme (data-dt="1") is active. */
+  /* Pure black base and neutral dark tokens whenever Google Dark Theme (data-dt="1") is active,
+     plus overriding scoped AI Mode / Material 3 containers that otherwise re-inject #22242a/#336ef3 tokens. */
   html:has(> body[data-dt="1"]),
-  body[data-dt="1"] {
+  body[data-dt="1"],
+  body[data-dt="1"] :is(.AgWCw, .bXx1Ed, .uZp6vc, .vP9LF, .RBR3tb, .DBd2Wb, .iCVJBe, .DuPZle, .SjTYjb, .IQTBxd, .ARIhr, .enifhc, .n6KWY, .DpgmK, .Enb9pe, .FAoEle, .LwDUdc, .MTIaKb, .RlTCPd, .RoOVmf, .V3Ezn, .Vnob4b, .YKUhfb, .aVsZpf, .bbxTBb, .caNvfd, .dIfvQd, .iQMtqe, .kJSB8, .mYuoaf, .tUr4Kc, .uNnvb, .wPNfjb) {
     color-scheme: dark;
     --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
     --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
@@ -16,21 +18,26 @@
     --EpFNW: #000000 !important;
     --ZXiaGf: #000000 !important;
     --xhUGwc: #000000 !important;
+    --CwQ7J: #0c0c0c !important;
     --YaIeMb: #080808 !important;
     --XKMDxc: #121212 !important;
-    --DEeStf: #0a0a0a !important;
+    --DEeStf: #0c0c0c !important;
     --cIehld: #0a0a0a !important;
     --PBxOKe: #0a0a0a !important;
-    --Ijc2tf: #0e0e0e !important;
-    --TSWZIb: #0e0e0e !important;
+    --Ijc2tf: #121212 !important;
+    --MV2sG: #181818 !important;
+    --TSWZIb: #161616 !important;
     --ZEpPmd: #101010 !important;
     --NoaQW: #101010 !important;
-    --aYn2S: #121212 !important;
-    --BRLwE: #141414 !important;
+    --aYn2S: #141414 !important;
+    --BRLwE: #1a1a1a !important;
     --vZe0jb: #141414 !important;
     --QWaaaf: #161616 !important;
     --nwXobb: #161616 !important;
-    --Lm570b: #181818 !important;
+    --Lm570b: #1e1e1e !important;
+    --yTtsEf: #0c0c0c !important;
+    --KIZPne: #222222 !important;
+    --jwFC2e: #181818 !important;
     --JclFj: rgb(255 255 255 / 0.10) !important;
     --ONhrGd: rgb(255 255 255 / 0.10) !important;
     --Yi4Nb: rgb(255 255 255 / 0.10) !important;
@@ -43,6 +50,38 @@
     --qdHZF: rgb(0 0 0 / 0.72) !important;
     --lhs-selected-background-color: rgb(255 255 255 / 0.055) !important;
     --lhs-hover-background-color: rgb(255 255 255 / 0.035) !important;
+    --gm3-sys-color-background: #0a0a0a !important;
+    --gm3-sys-color-surface: #0a0a0a !important;
+    --gm3-sys-color-surface-bright: #1c1c1c !important;
+    --gm3-sys-color-surface-container-lowest: #000000 !important;
+    --gm3-sys-color-surface-container-low: #0c0c0c !important;
+    --gm3-sys-color-surface-container: #101010 !important;
+    --gm3-sys-color-surface-container-high: #141414 !important;
+    --gm3-sys-color-surface-container-highest: #1c1c1c !important;
+    --gm3-sys-color-on-surface: #eaeaea !important;
+    --gm3-sys-color-on-surface-variant: #a6a6a6 !important;
+    --gm3-sys-color-primary: #eaeaea !important;
+    --gm3-sys-color-on-primary: #0a0a0a !important;
+    --gm3-sys-color-primary-container: #222222 !important;
+    --gm3-sys-color-on-primary-container: #eaeaea !important;
+    --gm3-sys-color-secondary-container: #1a1a1a !important;
+    --gm3-sys-color-on-secondary-container: #eaeaea !important;
+    --gm3-sys-color-outline: rgb(255 255 255 / 0.24) !important;
+    --gm3-sys-color-outline-variant: rgb(255 255 255 / 0.10) !important;
+  }
+
+  /* Neutralize accent blue controls inside AI Mode / feedback toasts / dialogs without touching SERP result links. */
+  body[data-dt="1"] :is(.AgWCw, .bXx1Ed, .uZp6vc, .DBd2Wb, .DuPZle, .SjTYjb, .IQTBxd, .ARIhr, .enifhc, .n6KWY, [role="dialog"], [role="alertdialog"], [data-sonner-toaster]) {
+    --Nsm0ce: #eaeaea !important;
+    --Pa8Wlb: rgb(255 255 255 / 0.36) !important;
+    --ngPXTb: #d8d8d8 !important;
+    --TyVYld: #d8d8d8 !important;
+    --lv6yU: #ffffff !important;
+    --gm3-button-filled-container-color: #eaeaea !important;
+    --gm3-button-filled-label-text-color: #0a0a0a !important;
+    --gm3-button-filled-hover-label-text-color: #000000 !important;
+    --gm3-button-text-label-text-color: #b8b8b8 !important;
+    --gm3-button-text-hover-label-text-color: #ffffff !important;
   }
 
   html:has(> body[data-dt="1"]),
@@ -99,34 +138,50 @@
   }
 
   body[data-dt="1"] .emcav .RNNXgb {
+    background-color: #0e0e0e !important;
+    border: 1px solid rgb(255 255 255 / 0.11) !important;
+    border-bottom: 0 !important;
     border-radius: 12px 12px 0 0 !important;
+    box-sizing: border-box;
+    box-shadow: none !important;
   }
 
   body[data-dt="1"] .RNNXgb :is(.SDkEP, .dRYYxd, .ywK6Rd, .plR5qb) {
     background-color: transparent !important;
   }
 
-  body[data-dt="1"] .RNNXgb .bvUkz,
   body[data-dt="1"] .RNNXgb .plR5qb {
-    background-color: #141414 !important;
-    box-shadow: var(--oled-rim) !important;
-    border-radius: 10px !important;
+    background-color: #0b0b0b !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07) !important;
+    border-radius: 8px !important;
   }
 
-  body[data-dt="1"] .RNNXgb .plR5qb:hover,
-  body[data-dt="1"] .RNNXgb .plR5qb:hover .bvUkz {
-    background-color: #1e1e1e !important;
+  body[data-dt="1"] .RNNXgb .plR5qb .bvUkz {
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
-  /* Autocomplete suggestions panel. */
-  body[data-dt="1"] :is(.UUbT9 .aajZCb, .OBMEnb) {
-    background-color: rgb(10 10 10 / 0.96) !important;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 120px) !important;
+  body[data-dt="1"] .RNNXgb .plR5qb:is(:hover, :focus-within) {
+    background-color: #161616 !important;
+  }
+
+  /* The input and suggestions share a rim. The inner list and report footer stay flat. */
+  body[data-dt="1"] :is(.UUbT9 .aajZCb, .OBMEnb:not(.aajZCb .OBMEnb)) {
+    background-color: rgb(14 14 14 / 0.97) !important;
+    background-image: none !important;
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
     backdrop-filter: blur(28px) saturate(1.4);
-    border: 0 !important;
+    border: 1px solid rgb(255 255 255 / 0.11) !important;
+    border-top: 0 !important;
     border-radius: 0 0 12px 12px !important;
-    box-shadow: var(--oled-rim-strong), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
+  }
+
+  body[data-dt="1"] .aajZCb .OBMEnb {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 
   body[data-dt="1"] .sbhl {
@@ -181,11 +236,73 @@
     background-color: transparent !important;
   }
 
-  body[data-dt="1"] :is(.vDOt8c, .Ql6Csf, .niO4u.KnB5rb, .bKxaof, .eGAasd, .cEme7d, .t1Pcf, .wVj4w) {
+  body[data-dt="1"] :is(.vDOt8c, .Ql6Csf, .niO4u.KnB5rb) {
     background-color: #121212 !important;
     background-image: var(--oled-sheen) !important;
     box-shadow: var(--oled-rim) !important;
     border-radius: 8px !important;
+  }
+
+  body[data-dt="1"] .vDOt8c:not(.oy7Apc) {
+    border-radius: 9999px !important;
+  }
+
+  /* AI Mode response action icons: clean 32x32 ghost buttons on a 4px grid instead of 5 cramped rimmed boxes. */
+  body[data-dt="1"] .zkL70c {
+    gap: 4px !important;
+    align-items: center !important;
+  }
+
+  body[data-dt="1"] .zkL70c .UrecDd.Y8Vzlb {
+    gap: 4px !important;
+  }
+
+  /* Menu rows reuse .eGAasd (Share in the history menu); they keep their label and row layout. */
+  body[data-dt="1"] :is(.bKxaof, .eGAasd, .cEme7d, .t1Pcf, .wVj4w):not([role="menuitem"]) {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    color: #9e9e9e !important;
+  }
+
+  body[data-dt="1"] :is(.bKxaof, .eGAasd, .cEme7d, .t1Pcf, .wVj4w):not([role="menuitem"]):hover {
+    background-color: rgb(255 255 255 / 0.08) !important;
+    color: #ffffff !important;
+  }
+
+  body[data-dt="1"] .YOTKvb .vqxIde {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+  }
+
+  /* AI Mode footer stacked citation pill (+N sites): neutral Obsidian glass instead of #2c2e35/#363840 slate. */
+  body[data-dt="1"] .KmyaV {
+    height: 32px !important;
+    padding: 0 8px !important;
+    border-radius: 8px !important;
+    background-color: #121212 !important;
+    background-image: var(--oled-sheen) !important;
+    box-shadow: var(--oled-rim) !important;
+    color: #dcdcdc !important;
+  }
+
+  body[data-dt="1"] .KmyaV:hover {
+    background-color: #1b1b1b !important;
+    box-shadow: var(--oled-rim-strong) !important;
+    color: #ffffff !important;
+  }
+
+  body[data-dt="1"] .KmyaV .Z9Uohb {
+    border-color: #121212 !important;
   }
 
   html:has(> body[data-dt="1"]) body[data-dt="1"] .N4Jf1d {
@@ -212,18 +329,50 @@
     border-radius: 16px !important;
   }
 
-  body[data-dt="1"] .WsAdTd.epzRm {
-    background-color: #101010 !important;
+  /* AI Mode comparison tables: single 12px Obsidian card with subtle header band & clean dividers. */
+  body[data-dt="1"] :is(.WsAdTd.epzRm, .SoTdyb:has(> table.nOQsj)) {
+    background-color: #080808 !important;
+    background-image: var(--oled-sheen) !important;
     box-shadow: var(--oled-rim) !important;
-    border-radius: 14px !important;
+    border-radius: 12px !important;
+    padding: 0 !important;
+    margin: 12px 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  body[data-dt="1"] table.nOQsj {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: transparent !important;
   }
 
   body[data-dt="1"] :is(.BSFG4e, .Vk1lqb) {
-    border-color: rgb(255 255 255 / 0.08) !important;
+    border-color: rgb(255 255 255 / 0.06) !important;
   }
 
-  body[data-dt="1"] :is(th.BSFG4e, td.Vk1lqb:first-child) {
-    background-color: #0a0a0a !important;
+  body[data-dt="1"] th.BSFG4e {
+    background-color: #101010 !important;
+    color: #f2f2f2 !important;
+    font-weight: 500 !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid rgb(255 255 255 / 0.09) !important;
+  }
+
+  body[data-dt="1"] td.Vk1lqb {
+    background-color: transparent !important;
+    color: #dedede !important;
+    padding: 12px 16px !important;
+    border-bottom: 1px solid rgb(255 255 255 / 0.06) !important;
+  }
+
+  body[data-dt="1"] td.Vk1lqb:first-child {
+    min-width: 88px;
+    color: #f5f5f5 !important;
+  }
+
+  body[data-dt="1"] tr:last-child td.Vk1lqb {
+    border-bottom: 0 !important;
   }
 
   body[data-dt="1"] button.uMMzHc.u7hiGb .DJ8aee {
@@ -238,33 +387,107 @@
     background-color: transparent !important;
   }
 
+  /* AI Mode floating composer: glossy OLED panel with compact 32x32 ghost controls on 4px grid. */
+  body[data-dt="1"] .d4HWzd {
+    border-radius: 12px !important;
+  }
+
   body[data-dt="1"] .G8GJkb {
-    background-color: #121212 !important;
-    background-image: none !important;
+    background-color: rgb(10 10 10 / 0.88) !important;
+    background-image: linear-gradient(175deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 45%, transparent 72%) !important;
     border: 0 !important;
     border-radius: 12px !important;
-    box-shadow: var(--oled-rim) !important;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.10),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 14px 36px -10px rgb(0 0 0 / 0.90) !important;
   }
 
   body[data-dt="1"] .G8GJkb:focus-within {
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14), 0 12px 32px -10px rgb(0 0 0 / 0.88) !important;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 14px 36px -10px rgb(0 0 0 / 0.92) !important;
   }
 
   body[data-dt="1"] button.uMMzHc:not(.vpw7Fc, .u7hiGb) {
-    background-color: #181818 !important;
-    box-shadow: var(--oled-rim) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
     border-radius: 8px !important;
-    color: #e5e5e5 !important;
+    color: #dcdcdc !important;
   }
 
-  body[data-dt="1"] button.uMMzHc:not(.vpw7Fc, .u7hiGb):hover {
-    background-color: #222222 !important;
-    box-shadow: var(--oled-rim-strong) !important;
+  body[data-dt="1"] button.uMMzHc[aria-label*="Add files"] {
+    background-color: #111 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07) !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
   }
 
+  /* .A918Hf::after is a 34.5px slate (#4e5059) plate behind the 32px plus; it showed as a lip under the button. */
+  body[data-dt="1"] .A918Hf::before,
+  body[data-dt="1"] .A918Hf::after,
+  body[data-dt="1"] .A918Hf,
+  body[data-dt="1"] .A918Hf .YHsVn,
+  body[data-dt="1"] button.uMMzHc[aria-label*="Add files"]::before,
+  body[data-dt="1"] button.uMMzHc[aria-label*="Add files"]::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-radius: 8px !important;
+  }
+
+  body[data-dt="1"] .btku5b:focus-visible {
+    outline: none !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc:not(.u7hiGb):hover,
   body[data-dt="1"] button.uMMzHc.vpw7Fc:hover {
-    background-color: rgb(255 255 255 / 0.06) !important;
+    background-color: rgb(255 255 255 / 0.08) !important;
+    box-shadow: none !important;
     border-radius: 8px !important;
+    color: #ffffff !important;
+  }
+
+  body[data-dt="1"] button.uMMzHc[aria-label*="Add files"]:is(:hover, :focus-visible, :active, [aria-expanded="true"]) {
+    background-color: #1a1a1a !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12) !important;
+  }
+
+  /* Feedback prompts & Material 3 GM3 action buttons inside Search / AI Mode. */
+  body[data-dt="1"] .LaPu0 {
+    background-color: #eaeaea !important;
+    color: #0a0a0a !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+
+  body[data-dt="1"] .LaPu0 .DqO7jb,
+  body[data-dt="1"] .LaPu0 .T2nayd {
+    color: #0a0a0a !important;
+  }
+
+  body[data-dt="1"] .LaPu0:hover {
+    background-color: #ffffff !important;
+  }
+
+  body[data-dt="1"] .hYUmy {
+    border-radius: 8px !important;
+    border-color: rgb(255 255 255 / 0.16) !important;
+    color: #eaeaea !important;
+  }
+
+  body[data-dt="1"] .hYUmy .E8g2i {
+    color: #eaeaea !important;
+  }
+
+  body[data-dt="1"] button.XgQgHf.gyK26c {
+    background-color: #eaeaea !important;
+    color: #0a0a0a !important;
   }
 
   body[data-dt="1"] :is(.PpHF4, .qacuz) {
@@ -351,6 +574,52 @@
     outline-offset: 2px;
   }
 
+  /* AI Mode history menus and confirmation dialogs own a single rim. */
+  body[data-dt="1"] :is(.XGxljc[role="menu"], .FAd6bc[role="dialog"]) {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.11), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
+  }
+
+  body[data-dt="1"] .XGxljc[role="menu"]:focus-visible {
+    outline: none !important;
+  }
+
+  body[data-dt="1"] .XGxljc [role="menuitem"]:focus-visible,
+  body[data-dt="1"] .FAd6bc .zEStpb:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.42) !important;
+    outline-offset: -2px;
+  }
+
+  body[data-dt="1"] .FAd6bc[role="dialog"] {
+    padding: 20px !important;
+  }
+
+  body[data-dt="1"] .FAd6bc .b7E6Zd {
+    width: 40px;
+    height: 40px;
+  }
+
+  body[data-dt="1"] .FAd6bc .aGNwSd {
+    margin-block: 10px 12px;
+  }
+
+  body[data-dt="1"] .FAd6bc .bup7Bd {
+    margin-block-end: 16px;
+  }
+
+  body[data-dt="1"] .FAd6bc .zEStpb {
+    border-radius: 8px;
+  }
+
+  body[data-dt="1"] .FAd6bc .zEStpb .VdQ69b {
+    border-radius: inherit !important;
+    padding-block: 10px;
+  }
+
+  body[data-dt="1"] .FAd6bc .zEStpb .VdQ69b.vhA0Pe {
+    background-color: #161616 !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09);
+  }
+
   body[data-dt="1"] .RNNXgb :is(input, textarea):focus-visible,
   body[data-dt="1"] textarea:is(.e3RQ5d, .ITIRGe):focus-visible {
     outline: none !important;
@@ -405,7 +674,7 @@
     width: 100% !important;
     height: 100% !important;
     margin: 0 !important;
-    padding: 8px !important;
+    padding: 12px !important;
     background: #0a0a0a !important;
     background-color: #0a0a0a !important;
     background-image: var(--oled-sheen) !important;
@@ -442,7 +711,7 @@
     box-sizing: border-box !important;
     width: 100% !important;
     margin: 0 !important;
-    padding: 8px 4px !important;
+    padding: 0 !important;
     background: transparent !important;
     background-color: transparent !important;
     background-image: none !important;
@@ -453,12 +722,12 @@
   }
 
   .EHzcec .o83JEf .LVal7b:first-child {
-    padding-top: 4px !important;
+    padding-top: 0 !important;
   }
 
   .EHzcec .o83JEf .LVal7b ~ .LVal7b:has(li) {
-    margin-top: 8px !important;
-    padding-top: 16px !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
     border-top: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
@@ -467,11 +736,18 @@
   }
 
   .EHzcec .jTv5ud {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 32px !important;
     margin: 0 0 12px !important;
     padding: 0 4px !important;
   }
 
   .EHzcec .kejiBe {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 24px !important;
     color: #f0f0f0 !important;
     font-weight: 500 !important;
   }
@@ -592,8 +868,8 @@
     display: flex !important;
     justify-content: center !important;
     height: auto !important;
-    margin-top: 8px !important;
-    padding: 12px 4px 4px !important;
+    margin-top: 12px !important;
+    padding: 12px 0 0 !important;
     border-top: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
@@ -801,6 +1077,63 @@
 
   .Lvwayc .bJdECf .c01lDf {
     fill: #161616 !important;
+  }
+
+  /* 4px grid: header 104px, account rows exactly 56px (divider drawn inside the row, no 2px gaps), so rows land on whole pixels. */
+  .Lvwayc :is(.XCZuF, .XCZuF > .isCFFd, .XCZuF .fHnZse) {
+    gap: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .HEN9Lb {
+    box-sizing: border-box !important;
+    min-height: 104px !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse .iz5qmd {
+    border-top: 0 !important;
+  }
+
+  .Lvwayc .XCZuF .fHnZse a.Agku8b {
+    box-sizing: border-box !important;
+    height: 56px !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
+  }
+
+  /* One leading column: the header avatar ring's outer edge, 32px account avatars and 24px action icons all start at x=32 in the card; every label starts at x=76. */
+  /* Only when the 66px Pro ring is drawn: shift by its 5px overhang so the ring, not the photo, sits on the column. */
+  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.JP6mTe {
+    padding-left: 21px !important;
+  }
+
+  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.agfK1d {
+    padding-left: 7px !important;
+  }
+
+  /* Light-theme widget variant (e.g. Workspace-managed accounts) hard-codes #1f1f1f labels and a #d3e3fd "Default" chip. */
+  .Lvwayc :is(.ZL6CDd, .Dz0Ydc, .fL9B0b) {
+    color: #eaeaea !important;
+  }
+
+  .Lvwayc .ZL6CDd ~ .ZL6CDd,
+  .Lvwayc a.scjzPc {
+    color: #9e9e9e !important;
+  }
+
+  .Lvwayc .wCni7d {
+    background-color: rgb(255 255 255 / 0.08) !important;
+    color: #cfcfcf !important;
+    border-radius: 4px !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) .PGoMbe {
+    gap: 12px !important;
+  }
+
+  .Lvwayc .bwIQH:not(.XCZuF):not(.isCFFd):not(.fHnZse) .PGoMbe > span.JP6mTe {
+    box-sizing: border-box !important;
+    width: 32px !important;
+    display: flex !important;
+    justify-content: center !important;
   }
 
   .Lvwayc .DgDbFe {
