@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.19
+@version      1.1.20
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 ==/UserStyle== */
 
@@ -181,6 +181,20 @@
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
     backdrop-filter: blur(28px) saturate(1.4);
     box-shadow: var(--oled-rim), 0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
+  }
+
+  /* Narrow windows: YouTube wraps the query and grows the field, which the fixed-height glass field clipped ("reac…").
+     Keep the query on one line that scrolls sideways like an input. */
+  html[dark] textarea.ytSearchboxComponentInput {
+    white-space: pre !important;
+    overflow-wrap: normal !important;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+  }
+
+  /* Narrow windows swap "Ask YouTube" for an icon-only search button drawn dark-on-white; flattened, it vanished. */
+  html[dark] .ytSearchboxComponentActions :is(.ytSpecButtonShapeNextHost, .yt-spec-button-shape-next) {
+    color: #eaeaea !important;
   }
 
   /* Suggestion rows share the field's columns: icon at x16 and text at x44, the same as the search icon and query. */

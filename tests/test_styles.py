@@ -159,6 +159,9 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Suggestion rows share the field's icon (x16) and text (x44) columns.
         self.assertRegex(css, r"\.ytSuggestionComponentSuggestion\s*\{[^}]*padding-left:\s*12px")
         self.assertRegex(css, r"\.ytSuggestionComponentIcon\s*\{[^}]*margin-right:\s*4px")
+        # Narrow windows: query stays one line (no clipped wrap) and the icon-only search button stays light.
+        self.assertRegex(css, r"textarea\.ytSearchboxComponentInput\s*\{[^}]*white-space:\s*pre\s*!important")
+        self.assertRegex(css, r"\.ytSearchboxComponentActions :is\(\.ytSpecButtonShapeNextHost, \.yt-spec-button-shape-next\)\s*\{[^}]*color:\s*#eaeaea")
         self.assertRegex(
             css,
             r"\.ytSearchboxComponentActions\s*\{[^}]*padding:\s*4px\s*!important;",
