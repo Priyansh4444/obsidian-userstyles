@@ -199,6 +199,9 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("path:not([fill])", chat)
         # Gemini side panel menu: headers/dividers share the rows' 24px content column.
         self.assertRegex(css, r"\.zH5Xdc hr\.S8AfMc\s*\{[^}]*margin-inline:\s*24px")
+        # Suggestion chips (listbox only, never the composer's popup menus): 8px gaps, 12px padding and icon gap.
+        self.assertNotIn("ul.aqdrmf-Kf:not(.GvMjsb)", css)
+        self.assertRegex(css, r'ul\.aqdrmf-Kf\[role="listbox"\]:not\(\.GvMjsb\) > li\.aqdrmf-Kf-J8\s*\{[^}]*padding-inline:\s*12px')
 
         # Workspace UCI/domain badge should stay sharp & un-inverted on dark chip.
         self.assertRegex(css, r"header#gb(?::not\(\.gb_K\))?\s+\.gb_rb\s*\{[^}]*filter:\s*none\s*!important;")

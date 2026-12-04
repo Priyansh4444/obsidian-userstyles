@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.16
+@version      1.1.17
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
@@ -192,10 +192,24 @@
   }
 
   /* Suggestion chips are block <li>s with no spacing; space the glass cards on the 4px grid instead of stacking rims. */
-  body.aAU .MxSLJe ul.aqdrmf-Kf:not(.GvMjsb) {
+  body.aAU .MxSLJe ul.aqdrmf-Kf[role="listbox"]:not(.GvMjsb) {
     display: flex !important;
     flex-direction: column !important;
     gap: 8px !important;
+  }
+
+  /* Chip insides: 12px padding and 12px icon gap (icon x12, text x44) instead of Google's cramped 4px / 10px. */
+  body.aAU .MxSLJe ul.aqdrmf-Kf[role="listbox"]:not(.GvMjsb) > li.aqdrmf-Kf-J8 {
+    padding-inline: 12px !important;
+    column-gap: 0 !important;
+  }
+
+  body.aAU .MxSLJe ul.aqdrmf-Kf[role="listbox"]:not(.GvMjsb) > li.aqdrmf-Kf-J8 > .aqdrmf-Kf-KkROqb {
+    margin-inline: 0 12px !important;
+  }
+
+  body.aAU .MxSLJe ul.aqdrmf-Kf[role="listbox"]:not(.GvMjsb) > li.aqdrmf-Kf-J8 > .aqdrmf-Kf-Gtdoyb {
+    margin-inline-start: 0 !important;
   }
 
   /* ☰ view (Recent / Suggestions / Gems / Settings): plain list rows inset from the panel edge, fill on hover only. */
