@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.15
+@version      1.1.16
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 ==/UserStyle== */
 
@@ -216,6 +216,16 @@
   body.aAU .MxSLJe .zH5Xdc li.aqdrmf-Kf-J8.aqdrmf-Kf-J8:is(:hover, :focus-visible, .kX4zZb:focus) {
     background-color: rgb(255 255 255 / 0.06) !important;
     box-shadow: none !important;
+  }
+
+  /* One content column: headers, "View all" and dividers sit at the rows' 24px content inset (pill 8px + padding 16px). */
+  body.aAU .MxSLJe .zH5Xdc .uO3e2 {
+    margin-inline: 24px !important;
+  }
+
+  body.aAU .MxSLJe .zH5Xdc hr.S8AfMc {
+    margin-inline: 24px !important;
+    border-top-color: rgb(255 255 255 / 0.08) !important;
   }
 
   body.aAU .MxSLJe .szOZCe::before {
@@ -2755,7 +2765,52 @@
   html:has(ul.aqdrmf-rymPhb.pa1Qpd) :is([role="separator"], .aqdrmf-rymPhb-clz4Ic) {
     border-color: rgb(255 255 255 / 0.08) !important;
     background-color: rgb(255 255 255 / 0.08) !important;
-    margin: 3px 8px !important;
+    margin: 4px 12px 3px !important;
+  }
+
+  /* 4px grid inside the fixed 256x273 frame: list exactly frame-wide; 12px dots and 18px pencil share one 20px icon
+     slot at x16 so every label starts at x48; two-line rows 52px, one-line rows 48px (4+52+52+48+8+48+8+48+4 = 272). */
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) ul.aqdrmf-rymPhb.pa1Qpd {
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) li.aqdrmf-rymPhb-ibnC6b {
+    column-gap: 0 !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) li.aqdrmf-rymPhb-ibnC6b .aqdrmf-rymPhb-KkROqb:empty {
+    display: none !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) .aqdrmf-rymPhb-KkROqb > .aqdrmf-rymPhb-Abojl {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 0 !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) .aqdrmf-rymPhb-ibnC6b .aqdrmf-rymPhb-KkROqb {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    margin-inline: 0 12px !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) .aqdrmf-rymPhb-ibnC6b .aqdrmf-rymPhb-KkROqb + .aqdrmf-rymPhb-Gtdoyb {
+    margin-inline-start: 0 !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) li.aqdrmf-rymPhb-ibnC6b:not(:has(.aqdrmf-rymPhb-L8ivfd-fmcmS)) {
+    box-sizing: border-box !important;
+    height: 48px !important;
+    min-height: 48px !important;
+  }
+
+  html:has(ul.aqdrmf-rymPhb.pa1Qpd) li.aqdrmf-rymPhb-ibnC6b:not(:has(.aqdrmf-rymPhb-L8ivfd-fmcmS)) .aqdrmf-rymPhb-Gtdoyb {
+    min-height: 0 !important;
   }
 
   /* Embedded Chat roster drawer (iframe.ir) & Chat Home frame (iframe.aAtlvd) under parent invert(1) hue-rotate(180deg): neutralize Material blue tints to pure grayscale so inversion produces #000 Obsidian. */

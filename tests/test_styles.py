@@ -189,6 +189,14 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex("https://chat.google.com/u/0/frame?shell=6", chat_re)
         self.assertRegex("https://chat.google.com/u/1/frame?shell=6&pt=15", chat_re)
 
+        # Status flyout on the 4px grid: one 20px icon slot (labels x48), 48px one-line rows, dividers at the content inset.
+        chat = secs[2].body
+        self.assertRegex(chat, r"\.aqdrmf-rymPhb-KkROqb\s*\{[^}]*width:\s*20px\s*!important;[^}]*margin-inline:\s*0 12px")
+        self.assertRegex(chat, r"li\.aqdrmf-rymPhb-ibnC6b:not\(:has\(\.aqdrmf-rymPhb-L8ivfd-fmcmS\)\)\s*\{[^}]*height:\s*48px")
+        self.assertIn("path:not([fill])", chat)
+        # Gemini side panel menu: headers/dividers share the rows' 24px content column.
+        self.assertRegex(css, r"\.zH5Xdc hr\.S8AfMc\s*\{[^}]*margin-inline:\s*24px")
+
         # Workspace UCI/domain badge should stay sharp & un-inverted on dark chip.
         self.assertRegex(css, r"header#gb(?::not\(\.gb_K\))?\s+\.gb_rb\s*\{[^}]*filter:\s*none\s*!important;")
         # Rail hover pseudo-element artifact suppressed.
