@@ -72,6 +72,12 @@ class StyleSuiteValidationTests(unittest.TestCase):
 class StaticUiRegressionTests(unittest.TestCase):
     """Lock down specific visual regressions diagnosed & verified during development."""
 
+    def test_shared_google_workspace_popovers_are_order_independent(self) -> None:
+        gmail = parse_moz_document_sections(read_style("gmail-oled.user.css"))[1]
+        calendar = parse_moz_document_sections(read_style("calendar-oled.user.css"))[1]
+        self.assertEqual(gmail.targets, calendar.targets)
+        self.assertEqual(gmail.body, calendar.body)
+
     def test_chatgpt_code_block_border_and_padding(self) -> None:
         css = read_style("chatgpt-oled.user.css")
         self.assertIn('[data-code-block="true"]', css)
@@ -101,14 +107,28 @@ class StaticUiRegressionTests(unittest.TestCase):
             r":is\(gem-menu,\s*\.mat-mdc-menu-panel,\s*\.mat-mdc-select-panel,\s*mat-bottom-sheet-container\)\s*\{[^}]*background-color:\s*#0b0b0b\s*!important;",
         )
         self.assertIn(".container:has(> gem-menu)", css)
+        # Collapsed rail must not clip 32px active icons; Images blue ambient glow hidden; prompt toggle pill compact 32x24.
+        self.assertIn("bard-sidenav:not(.collapsed) gem-nav-list-item", css)
+        self.assertRegex(css, r"discovery-images-page\.show-lm-background::before\s*\{[^}]*background-image:\s*none")
+        self.assertRegex(css, r"discovery-images-page image-card \.image-card > img\s*\{[^}]*transform:\s*none\s*!important;[^}]*transition-property:\s*none")
+        self.assertRegex(
+            css,
+            r"\.luminous-toggle-container\s+\.luminous-toggle-pill\s*\{[^}]*width:\s*32px\s*!important;[^}]*height:\s*24px\s*!important;",
+        )
+        self.assertRegex(
+            css,
+            r"input-companion-chip\s+button\s*\{[^}]*height:\s*32px\s*!important;",
+        )
         # Google Calendar inline header must clear pill border/background while preserving outer container sheen.
         self.assertRegex(
             css,
             r"action-card\.calendar-card\s+\.header\.link\s*\{[^}]*background:\s*transparent\s*!important;[^}]*box-shadow:\s*none\s*!important;",
         )
-        # Daily Brief island canvas and footer must stay seamless #000.
+        # Daily Brief / Library island canvas, header slab, and padding must stay seamless #000 with breathing room.
+        self.assertIn("declared-route-island-page header", css)
         self.assertIn("declared-route-island-page div:has(h1)", css)
         self.assertIn("declared-route-island-page footer", css)
+        self.assertRegex(css, r"padding-block:\s*44px 104px\s*!important;")
 
     def test_youtube_sortby_dropdown_and_shorts_obsidian(self) -> None:
         css = read_style("youtube-oled.user.css")
@@ -131,6 +151,10 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex(
             css,
             r"\.ytSearchboxComponentHostIsFocused\.ytSearchboxComponentHostUnified\s*\{[^}]*margin-top:\s*4px\s*!important;",
+        )
+        self.assertNotRegex(
+            css,
+            r"\.ytSearchboxComponentHostIsFocused\.ytSearchboxComponentHostUnified\s*\{[^}]*\b(?:max-)?height\s*:",
         )
         self.assertRegex(
             css,
@@ -231,9 +255,16 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn('html:has(> body[data-dt="1"])', css)
         # Both homepage and autocomplete dropdown Google Search / I'm Feeling Lucky buttons must be dark glass.
         self.assertRegex(css, r"\.eemHY,\s*\.T14B5e\)\s+input:is\(\.gNO89b")
-        # AI Mode composer opaque surface & bottom scrim + + button + SERP fade + dark tooltip + ogs iframe.
-        self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*#121212\s*!important;")
+        # AI Mode composer glassy OLED surface & compact + ghost icon + comparison table card + citation stacks + ogs alignment.
+        self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*rgb\(10 10 10 / 0\.88\)\s*!important;")
         self.assertIn("button.uMMzHc:not(.vpw7Fc, .u7hiGb)", css)
+        self.assertIn('button.uMMzHc[aria-label*="Add files"]', css)
+        self.assertIn(".SoTdyb:has(> table.nOQsj)", css)
+        self.assertRegex(css, r":is\(\.bKxaof,\s*\.eGAasd,\s*\.cEme7d,\s*\.t1Pcf,\s*\.wVj4w\):not\(\[role=\"menuitem\"\]\)\s*\{[^}]*background:\s*transparent\s*!important;")
+        # The history menu's Share row reuses .eGAasd; it must not be squeezed into a 32px icon box.
+        self.assertNotRegex(css, r":is\(\.bKxaof,\s*\.eGAasd,\s*\.cEme7d,\s*\.t1Pcf,\s*\.wVj4w\)\s*\{")
+        self.assertIn("body[data-dt=\"1\"] .KmyaV", css)
+        self.assertIn(":is(.AgWCw, .bXx1Ed", css)
         self.assertIn(":is(.iIXkZe, .LrrQLb)", css)
         self.assertIn("mark.b6AQX", css)
         self.assertIn(".LGKDTe.BQmez", css)
@@ -241,6 +272,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("body.EIlDfe:has(.EHzcec) .qWuU9c", css)
         self.assertIn("body.EIlDfe:has(.Lvwayc) .UFjXSc", css)
         self.assertIn(".EHzcec .LVal7b:not(:has(li))", css)
+        self.assertRegex(css, r"\.EHzcec\s+\.kejiBe\s*\{[^}]*margin:\s*0\s*!important;")
         self.assertRegex(
             css,
             r'html:has\(> body\[data-dt="1"\]\) body\[data-dt="1"\] \.N4Jf1d\s*\{[^}]*border-radius:\s*8px\s*!important;[^}]*transition:\s*none\s*!important;',
@@ -269,6 +301,10 @@ class StaticUiRegressionTests(unittest.TestCase):
 
         gmail = read_style("gmail-oled.user.css")
         self.assertIn("form#aso_search_form_anchor#aso_search_form_anchor", gmail)
+        self.assertRegex(
+            gmail,
+            r'form#aso_search_form_anchor input\[name="q"\]\s*\{[^}]*color:\s*#f0f0f0\s*!important;',
+        )
         self.assertNotIn("border-radius: 12px 12px 0 0", gmail)
         self.assertNotIn("border-left-color: #fff", gmail)
         self.assertIn("body.aAU .gssb_c :is(.asor, .gsoi)", gmail)
@@ -287,7 +323,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         gem = read_style("gemini-oled.user.css")
         self.assertRegex(
             gem,
-            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#121212\s*!important;",
+            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*rgb\(10 10 10 / 0\.88\)\s*!important;",
         )
 
         gpt = read_style("chatgpt-oled.user.css")
