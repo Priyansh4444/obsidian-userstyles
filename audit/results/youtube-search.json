@@ -1,0 +1,382 @@
+{
+ "spec": "youtube-search",
+ "surface": "YouTube search field + suggestions",
+ "style": "youtube",
+ "version": "1.1.20",
+ "ran": "2026-12-04",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 3,
+     "n": 14
+    },
+    "name": "suggestions shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "field icon x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "suggestion icons x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "suggestion text x44",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "query text x44",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxH": 28,
+     "values": [
+      25.99
+     ]
+    },
+    "name": "query single line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      48
+     ],
+     "want": 48
+    },
+    "name": "field height 48",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      0
+     ],
+     "want": 0
+    },
+    "name": "panel flush left",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      0.04
+     ],
+     "want": 0
+    },
+    "name": "panel flush right",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 4,
+     "n": 14,
+     "off": []
+    },
+    "name": "rows inset 4px from panel sides",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 120,
+     "values": [
+      220
+     ]
+    },
+    "name": "action icons legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 1,
+     "off": []
+    },
+    "name": "action icon centred in button",
+    "pass": true
+   }
+  ],
+  "760x600": [
+   {
+    "detail": {
+     "min": 3,
+     "n": 14
+    },
+    "name": "suggestions shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "field icon x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "suggestion icons x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "suggestion text x44",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "query text x44",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxH": 28,
+     "values": [
+      25.99
+     ]
+    },
+    "name": "query single line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      48
+     ],
+     "want": 48
+    },
+    "name": "field height 48",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      0
+     ],
+     "want": 0
+    },
+    "name": "panel flush left",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      -0.45
+     ],
+     "want": 0
+    },
+    "name": "panel flush right",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 4,
+     "n": 14,
+     "off": []
+    },
+    "name": "rows inset 4px from panel sides",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 120,
+     "values": [
+      220
+     ]
+    },
+    "name": "action icons legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 1,
+     "off": []
+    },
+    "name": "action icon centred in button",
+    "pass": true
+   }
+  ],
+  "660x600": [
+   {
+    "detail": {
+     "min": 3,
+     "n": 14
+    },
+    "name": "suggestions shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "field icon x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "suggestion icons x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "suggestion text x44",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "query text x44",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxH": 28,
+     "values": [
+      25.99
+     ]
+    },
+    "name": "query single line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      48
+     ],
+     "want": 48
+    },
+    "name": "field height 48",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      0
+     ],
+     "want": 0
+    },
+    "name": "panel flush left",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      0.06
+     ],
+     "want": 0
+    },
+    "name": "panel flush right",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 4,
+     "n": 14,
+     "off": []
+    },
+    "name": "rows inset 4px from panel sides",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 120,
+     "values": [
+      220
+     ]
+    },
+    "name": "action icons legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 1,
+     "off": []
+    },
+    "name": "action icon centred in button",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

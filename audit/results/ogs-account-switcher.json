@@ -1,0 +1,83 @@
+{
+ "spec": "ogs-account-switcher",
+ "surface": "Google Account switcher popover (Gmail)",
+ "style": "gmail",
+ "version": "1.1.17",
+ "ran": "2026-12-04",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 2,
+     "n": 3
+    },
+    "name": "account rows shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "min": 2,
+     "n": 3
+    },
+    "name": "cards shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      75.98
+     ],
+     "want": null
+    },
+    "name": "account rows and cards share one text column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      55.99
+     ],
+     "want": 56
+    },
+    "name": "account rows 56px",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      0
+     ],
+     "want": 0
+    },
+    "name": "account rows stacked edge to edge",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "y",
+     "step": 4,
+     "values": [
+      151.99,
+      207.98,
+      263.98
+     ]
+    },
+    "name": "account rows on 4px grid",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      103.99
+     ],
+     "want": 104
+    },
+    "name": "header block 104px",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

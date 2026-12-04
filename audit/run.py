@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Run UI alignment audits against the live sites in your own browser (via the `browse` CLI).
+
+    python3 audit/run.py                      # every spec
+    python3 audit/run.py youtube-search       # one or more specs by name
+    python3 audit/run.py --status             # only rebuild audit/STATUS.md
+
+For each spec and each viewport it opens a fresh tab, injects this repo's CSS for that site (Stylus copies
+are disabled on the page so the repo version is what gets measured), runs the spec's setup, then runs the
+spec's checks with audit/probe.js. Results hold numbers only (no page text) and are written to
+audit/results/<spec>.json; audit/STATUS.md is regenerated. Exit status is 1 if any check fails.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AUDIT = ROOT / "audit"
+SPECS = AUDIT / "specs"
+RESULTS = AUDIT / "results"
+sys.path.insert(0, str(ROOT / "scripts"))
+from style_parser import parse_moz_document_sections  # noqa: E402
+
+HEADER_RE = re.compile(r"/\*\s*audit-spec\s*(.*?)\*/", re.S)
+
+
+def parse_spec(path: Path) -> dict:
+    src = path.read_text()
+    m = HEADER_RE.search(src)
+    if not m:
+        raise SystemExit(f"{path.name}: missing /* audit-spec ... */ header")
+    meta = {}
+    for line in m.group(1).strip().splitlines():
+        key, _, value = line.strip().partition(":")
+        meta[key.strip()] = value.strip()
+    for key in ("style", "url", "viewports", "surface"):
+        if key not in meta:
+            raise SystemExit(f"{path.name}: header needs '{key}:'")
+    body = src[m.end():]
+    if "async function setup" not in body or "function checks(P)" not in body:
+        raise SystemExit(f"{path.name}: needs `async function setup()` and `function checks(P)`")
+    meta["name"] = path.stem
+    meta["body"] = body
+    meta["viewports"] = meta["viewports"].split()
+    return meta
+
+
+def style_path(style: str) -> Path:
+    return ROOT / "styles" / f"{style}-oled.user.css"
+
+
+def style_version(style: str) -> str:
+    m = re.search(r"@version\s+(\S+)", style_path(style).read_text())
+    return m.group(1) if m else "?"
+
+
+def matches(targets: dict, url: str) -> bool:
+    for kind, values in targets.items():
+        for v in values:
+            if kind == "domains" and re.match(r"https?://([^/]*\.)?" + re.escape(v) + r"(/|$)", url):
+                return True
+            if kind == "urlPrefixes" and url.startswith(v):
+                return True
+            if kind == "urls" and url == v:
+                return True
+            if kind == "regexps" and re.fullmatch(v, url):
+                return True
+    return False
+
+
+def css_for(style: str, url: str) -> str:
+    secs = parse_moz_document_sections(style_path(style).read_text())
+    return "\n".join(s.body for s in secs if matches(s.targets, url))
+
+
+def build_script(spec: dict) -> str:
+    probe = (AUDIT / "probe.js").read_text()
+    page_css = css_for(spec["style"], spec["url"])
+    frame = spec.get("frame")
+    frame_css = css_for(spec["style"], spec["frame_url"]) if frame else ""
+    if frame and not frame_css:
+        raise SystemExit(f"{spec['name']}: frame_url matches no section of {spec['style']}")
+    inject = """(css) => {
+      document.querySelectorAll('style.stylus').forEach(e => { if (e.sheet) e.sheet.disabled = true; e.media = 'not all'; });
+      let s = document.getElementById('obsidian-audit');
+      if (!s) { s = document.createElement('style'); s.id = 'obsidian-audit'; (document.head || document.documentElement).append(s); }
+      s.textContent = css;
+    }"""
+    setup_src, _, checks_rest = spec["body"].partition("function checks(P)")
+    measure = "() => { %s\nfunction checks(P)%s\n checks(P); return P.results(); }" % (probe, checks_rest)
+    target = (
+        "page.frameLocator(%s).locator('body')" % json.dumps(frame) if frame else "page.locator('html')"
+    )
+    return """
+const wait = (ms) => page.waitForTimeout(ms);
+const PAGE_CSS = %s, FRAME_CSS = %s;
+const injectPage = () => page.evaluate(%s, PAGE_CSS);
+const injectFrame = async () => { for (let i = 0; i < 10; i++) { try { await page.frameLocator(%s).locator('body').evaluate((_el, css) => (%s)(css), FRAME_CSS); return; } catch (e) { await wait(1000); } } throw new Error('frame never became reachable'); };
+%s
+await wait(5000); await injectPage();
+await setup();
+if (FRAME_CSS) await injectFrame();
+await wait(600);
+return await %s.evaluate(%s);
+""" % (
+        json.dumps(page_css), json.dumps(frame_css), inject, json.dumps(frame or ""), inject,
+        setup_src, target, measure,
+    )
+
+
+def browse(*args: str, timeout: int = 120) -> str:
+    r = subprocess.run(["timeout", str(timeout), "browse", *args], capture_output=True, text=True)
+    return r.stdout + r.stderr
+
+
+def run_spec(spec: dict) -> dict:
+    script = AUDIT / ".run.js"
+    script.write_text(build_script(spec))
+    out = {
+        "spec": spec["name"], "surface": spec["surface"], "style": spec["style"],
+        "version": style_version(spec["style"]), "ran": dt.date.today().isoformat(), "viewports": {},
+    }
+    for vp in spec["viewports"]:
+        w, h = vp.split("x")
+        for _ in range(4):
+            opened = browse("tabs", "--json", json.dumps({"action": "new", "url": spec["url"], "keepVisible": True}))
+            m = re.search(r'"tab":\s*(\d+)', opened)
+            if m:
+                break
+        if not m:
+            out["viewports"][vp] = [{"name": "open tab", "pass": False, "detail": {"error": opened[-200:]}}]
+            continue
+        tab = m.group(1)
+        try:
+            browse("emulate", "--tab", tab, "--json", json.dumps({"viewport": {"width": int(w), "height": int(h), "deviceScaleFactor": 2, "mobile": False}}))
+            raw = browse("execute", "--tab", tab, "--file", str(script), "--json", '{"timeoutMs": 170000}', timeout=180)
+            j = raw[raw.find("["):raw.rfind("]") + 1] if "[" in raw else ""
+            try:
+                checks = json.loads(j)
+            except json.JSONDecodeError:
+                checks = [{"name": "run", "pass": False, "detail": {"error": raw.strip().splitlines()[-1][:200] if raw.strip() else "no output"}}]
+            out["viewports"][vp] = checks
+        finally:
+            browse("tabs", "--json", json.dumps({"action": "close", "tab": tab}))
+    script.unlink(missing_ok=True)
+    out["pass"] = all(c["pass"] for cs in out["viewports"].values() for c in cs) and bool(out["viewports"])
+    return out
+
+
+def write_status() -> None:
+    rows, audited = [], set()
+    for f in sorted(RESULTS.glob("*.json")):
+        r = json.loads(f.read_text())
+        audited.add(r["style"])
+        cur = style_version(r["style"])
+        n = sum(len(c) for c in r["viewports"].values())
+        ok = sum(1 for cs in r["viewports"].values() for c in cs if c["pass"])
+        state = "✅ pass" if r["pass"] and r["version"] == cur else ("⚠️ re-run (style changed)" if r["pass"] else "❌ fail")
+        rows.append(f"| {r['surface']} | `{r['spec']}` | {r['style']} | {r['version']} | {cur} | {' '.join(r['viewports'])} | {ok}/{n} | {state} | {r['ran']} |")
+    styles = sorted(p.name.replace("-oled.user.css", "") for p in (ROOT / "styles").glob("*-oled.user.css"))
+    missing = [s for s in styles if s not in audited]
+    text = [
+        "# UI audit status",
+        "",
+        "Generated by `python3 audit/run.py`. Each row is a surface measured in a real browser at several widths; checks",
+        "are geometry invariants (shared columns, shared centre lines, 4px grid, centring, single-line text, legibility).",
+        "CI fails if a recorded audit fails or is older than the style's current `@version`.",
+        "",
+        "| Surface | Spec | Style | Audited at | Current | Viewports | Checks | Status | Ran |",
+        "| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |",
+        *rows,
+        "",
+        "## Not yet covered",
+        "",
+        *([f"- {s}" for s in missing] or ["- (every style has at least one spec)"]),
+        "",
+    ]
+    (AUDIT / "STATUS.md").write_text("\n".join(text))
+
+
+def main(argv: list[str]) -> int:
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    if "--status" in argv:
+        write_status()
+        return 0
+    names = [a for a in argv if not a.startswith("-")]
+    specs = [parse_spec(p) for p in sorted(SPECS.glob("*.js")) if not names or p.stem in names]
+    failed = 0
+    for spec in specs:
+        res = run_spec(spec)
+        (RESULTS / f"{spec['name']}.json").write_text(json.dumps(res, indent=1) + "\n")
+        print(f"{'PASS' if res['pass'] else 'FAIL'}  {spec['name']}  ({spec['style']} {res['version']})")
+        for vp, checks in res["viewports"].items():
+            for c in checks:
+                if not c["pass"]:
+                    print(f"   {vp}  ✗ {c['name']}  {json.dumps(c.get('detail'))}")
+        failed += not res["pass"]
+    write_status()
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

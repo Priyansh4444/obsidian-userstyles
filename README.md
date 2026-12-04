@@ -110,6 +110,16 @@ python3 -m unittest discover -s tests -v
 
 See [`.github/workflows/validate.yml`](.github/workflows/validate.yml) for CI setup.
 
+### UI alignment audit
+
+Every styled surface is measured in a real browser at several widths: shared icon and text columns, shared centre
+lines, the 4px grid, centring, single-line text and legibility. See [`audit/README.md`](audit/README.md), the live
+coverage table in [`audit/STATUS.md`](audit/STATUS.md), and per-version changes in [`CHANGELOG.md`](CHANGELOG.md).
+
+```bash
+python3 audit/run.py                 # needs the browse CLI connected to a logged-in Chrome
+```
+
 ---
 
 ## License

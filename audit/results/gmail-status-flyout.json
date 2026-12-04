@@ -1,0 +1,89 @@
+{
+ "spec": "gmail-status-flyout",
+ "surface": "Gmail Chat status menu (Workspace account)",
+ "style": "gmail",
+ "version": "1.1.17",
+ "ran": "2026-12-04",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 4,
+     "n": 5
+    },
+    "name": "menu rows shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "icon slots x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 4,
+     "off": []
+    },
+    "name": "icons centred in their slot",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 4,
+     "off": []
+    },
+    "name": "icon slots vertically centred in rows",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      47.99
+     ],
+     "want": 48
+    },
+    "name": "labels after an icon at x48",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "step": 4,
+     "values": [
+      52,
+      48
+     ]
+    },
+    "name": "row heights on 4px grid",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "dividers x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "bottom": 271.97,
+     "frame": 273
+    },
+    "name": "menu fits its frame",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

@@ -1,0 +1,115 @@
+{
+ "spec": "gmail-gemini-menu",
+ "surface": "Gmail Gemini side panel \u2630 menu",
+ "style": "gmail",
+ "version": "1.1.17",
+ "ran": "2026-12-04",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 4,
+     "n": 7
+    },
+    "name": "menu rows shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      24
+     ],
+     "want": 24
+    },
+    "name": "section headers x24",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      24
+     ],
+     "want": 24
+    },
+    "name": "dividers x24",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      24
+     ],
+     "want": 24
+    },
+    "name": "dividers end 24px from right",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      23.99
+     ],
+     "want": 24
+    },
+    "name": "row icon slots x24",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      51.97
+     ]
+    },
+    "name": "row labels share a column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      7.99
+     ],
+     "want": 8
+    },
+    "name": "hover pills 8px from panel edges (left)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      7.99
+     ],
+     "want": 8
+    },
+    "name": "hover pills 8px from panel edges (right)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      40
+     ],
+     "want": 40
+    },
+    "name": "rows 40px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 7,
+     "off": []
+    },
+    "name": "row icons vertically centred",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}
