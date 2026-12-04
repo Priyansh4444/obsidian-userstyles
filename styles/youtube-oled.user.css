@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.18
+@version      1.1.19
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 ==/UserStyle== */
 
@@ -181,6 +181,15 @@
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
     backdrop-filter: blur(28px) saturate(1.4);
     box-shadow: var(--oled-rim), 0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
+  }
+
+  /* Suggestion rows share the field's columns: icon at x16 and text at x44, the same as the search icon and query. */
+  html[dark] .ytSearchboxComponentSuggestionsContainer .ytSuggestionComponentSuggestion {
+    padding-left: 12px !important;
+  }
+
+  html[dark] .ytSearchboxComponentSuggestionsContainer .ytSuggestionComponentSuggestion .ytSuggestionComponentIcon {
+    margin-right: 4px !important;
   }
 
   html[dark] .ytSearchboxComponentInputBox:focus-within {

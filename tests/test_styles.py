@@ -156,6 +156,9 @@ class StaticUiRegressionTests(unittest.TestCase):
             css,
             r"\.ytSearchboxComponentHostIsFocused\.ytSearchboxComponentHostUnified\s*\{[^}]*\b(?:max-)?height\s*:",
         )
+        # Suggestion rows share the field's icon (x16) and text (x44) columns.
+        self.assertRegex(css, r"\.ytSuggestionComponentSuggestion\s*\{[^}]*padding-left:\s*12px")
+        self.assertRegex(css, r"\.ytSuggestionComponentIcon\s*\{[^}]*margin-right:\s*4px")
         self.assertRegex(
             css,
             r"\.ytSearchboxComponentActions\s*\{[^}]*padding:\s*4px\s*!important;",
