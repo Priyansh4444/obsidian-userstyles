@@ -139,10 +139,10 @@ def run_spec(spec: dict) -> dict:
         try:
             browse("emulate", "--tab", tab, "--json", json.dumps({"viewport": {"width": int(w), "height": int(h), "deviceScaleFactor": 2, "mobile": False}}))
             raw = browse("execute", "--tab", tab, "--file", str(script), "--json", '{"timeoutMs": 170000}', timeout=180)
-            j = raw[raw.find("["):raw.rfind("]") + 1] if "[" in raw else ""
+            # The result array is the first JSON value; browse may append notes such as "Page: moved … [truncated]".
             try:
-                checks = json.loads(j)
-            except json.JSONDecodeError:
+                checks, _ = json.JSONDecoder().raw_decode(raw[raw.index("[{"):])
+            except (ValueError, json.JSONDecodeError):
                 checks = [{"name": "run", "pass": False, "detail": {"error": raw.strip().splitlines()[-1][:200] if raw.strip() else "no output"}}]
             out["viewports"][vp] = checks
         finally:

@@ -21,6 +21,13 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.13
+- AI Mode loading glow ("Analyzing query" pill, thinking composer) is a neutral white sheen; Google's blue, red,
+  pink/yellow and green conic sweeps are gone.
+- Audit: `google-aimode-page` at 1440 and 990px (sidebar collapsed): header #000 with no tinted surface, neutral
+  loading glow, rail icons on one column, rail button and tabs on one centre line, 48px tabs. New probe check
+  `neutral` (no colour cast).
+
 ### 1.0.12
 - AI Mode composer: the + glyph is centred in its 32px button (sat 2px low); +, mic and Send are all 32px on one
   centre line, 12px from the composer edges, with an 8px mic-to-Send gap.

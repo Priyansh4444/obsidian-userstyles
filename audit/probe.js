@@ -122,6 +122,17 @@ const P = (() => {
       });
       check(name, vals.length > 0 && vals.every((v) => v >= minDelta), { minDelta, values: [...new Set(vals)] });
     },
+    /** Every visible colour in computed `prop` (e.g. backgroundColor, backgroundImage) is a neutral grey:
+     *  r, g, b within `maxSpread` of each other. Fully transparent stops are ignored. `hidden` includes
+     *  elements that are in the DOM but not shown (transient states such as loading glows). */
+    neutral(name, sels, prop = "backgroundColor", maxSpread = 10, hidden = false) {
+      const els = hidden ? [].concat(sels).flatMap((s) => [...document.querySelectorAll(s)]) : all(sels);
+      const spreads = els.flatMap((e) => (getComputedStyle(e)[prop].match(/rgba?\([^)]*\)/g) || [])
+        .map((c) => c.match(/[\d.]+/g).map(Number))
+        .filter((m) => m.length < 4 || m[3] > 0)
+        .map((m) => Math.max(m[0], m[1], m[2]) - Math.min(m[0], m[1], m[2])));
+      check(name, els.length > 0 && spreads.every((s) => s <= maxSpread), { n: els.length, maxSpread, worst: spreads.length ? Math.max(...spreads) : 0 });
+    },
     /** At least `min` visible matches exist (guards against a spec silently measuring nothing). */
     present(name, sels, min = 1) {
       const n = all(sels).length;

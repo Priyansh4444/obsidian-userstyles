@@ -1,0 +1,124 @@
+{
+ "spec": "google-aimode-page",
+ "surface": "Google AI Mode page (header, collapsed rail, loading glow)",
+ "style": "google",
+ "version": "1.0.13",
+ "ran": "2026-12-04",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {},
+    "name": "header is #000",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 62,
+     "worst": 0
+    },
+    "name": "no tinted surface in the header",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 16,
+     "worst": 0
+    },
+    "name": "loading glow is neutral (no blue/red/yellow/green sweep)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cx",
+     "values": [
+      32
+     ]
+    },
+    "name": "rail icons share one column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cy",
+     "values": [
+      50,
+      49.99
+     ]
+    },
+    "name": "rail button and tabs share one centre line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      48
+     ],
+     "want": 48
+    },
+    "name": "tabs 48px tall",
+    "pass": true
+   }
+  ],
+  "990x700": [
+   {
+    "detail": {},
+    "name": "header is #000",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 62,
+     "worst": 0
+    },
+    "name": "no tinted surface in the header",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 16,
+     "worst": 0
+    },
+    "name": "loading glow is neutral (no blue/red/yellow/green sweep)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cx",
+     "values": [
+      32
+     ]
+    },
+    "name": "rail icons share one column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cy",
+     "values": [
+      50,
+      49.99
+     ]
+    },
+    "name": "rail button and tabs share one centre line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      48
+     ],
+     "want": 48
+    },
+    "name": "tabs 48px tall",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

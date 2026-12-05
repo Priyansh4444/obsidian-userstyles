@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Google Search Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.12
+@version      1.0.13
 @description  Pure black Google Search, Homepage, and AI Mode with T3 Code-style glass surfaces and calm corners.
 ==/UserStyle== */
 
@@ -491,6 +491,13 @@
 
   body[data-dt="1"] .CEpIFc[animating-caret]::after {
     animation: blinkCaret var(--blink-speed, 1.2s) step-end infinite !important;
+  }
+
+  /* Loading glow ("Analyzing query" pill, thinking composer): Google crossfades four coloured conic sweeps
+     (blue, red, pink/yellow, green). Keep the motion, make every sweep the same white sheen. */
+  body[data-dt="1"] :is(.woYZkf, .Cdaq3d) .wrqyud:nth-child(n),
+  body[data-dt="1"] .HECelc:nth-child(n) {
+    background: conic-gradient(from 100deg, transparent 0deg, rgb(255 255 255 / 0.5) 20%, rgb(255 255 255 / 0.22) 30%, transparent 50%) !important;
   }
 
   /* .A918Hf::after is a 34.5px slate (#4e5059) plate behind the 32px plus; it showed as a lip under the button. */
