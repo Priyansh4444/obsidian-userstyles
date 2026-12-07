@@ -1,11 +1,27 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.17
+@version      1.1.18
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
+@preprocessor default
+@var          select obsidian-glass "Glass" {"Clear liquid glass*": "1", "Frosted obsidian": "0", "Ultra clear (experimental)": "1.35"}
 ==/UserStyle== */
 
 @-moz-document domain("mail.google.com") {
+  /* Glass style (Stylus ⚙ option "Glass"): 1 = clear liquid glass, 0 = frosted obsidian, 1.35 = ultra clear.
+     Every value below is derived from that one number, so the CSS needs no preprocessor. Like Apple's glass,
+     the light lives in thin top-left / bottom-right rim lines; there are no glow blobs or inner haze. */
+  :root {
+    --obs-g: var(--obsidian-glass, 1);
+    --obs-lens: min(1, var(--obs-g));
+    --obs-float-tint: rgb(0 0 0 / max(0.14, calc(0.92 - 0.62 * var(--obs-g))));
+    --obs-list-tint: rgb(0 0 0 / max(0.36, calc(0.92 - 0.42 * var(--obs-g))));
+    --obs-float-filter: blur(clamp(4px, calc(28px - 19px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.4 * var(--obs-g))) brightness(calc(1 + 0.04 * var(--obs-g)));
+    --obs-list-filter: blur(clamp(6px, calc(28px - 16px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.3 * var(--obs-g))) brightness(calc(1 + 0.02 * var(--obs-g)));
+    --obs-lens-rim: inset 0 0 0 0 transparent;
+    --obs-hotspot: none;
+  }
+
   /* Force pure-black obsidian surfaces across both Gmail Light/Default and Dark themes. */
   html:has(> body.aAU),
   body.aAU {
@@ -14,9 +30,9 @@
 
   body.aAU {
     color: #e5e5e5 !important;
-    --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
-    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
-    --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.11), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --oled-sheen: linear-gradient(170deg, rgb(255 255 255 / 0.025), transparent 50%);
+    --oled-rim: inset 1px 1px 0 rgb(255 255 255 / 0.11), inset -1px -1px 0 rgb(255 255 255 / 0.04), inset 0 0 0 0.5px rgb(255 255 255 / 0.07);
+    --oled-rim-strong: inset 1px 1px 0 rgb(255 255 255 / 0.15), inset -1px -1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 0.5px rgb(255 255 255 / 0.08), inset 0 1px 1px rgb(255 255 255 / 0.04), inset 0 -1px 1px rgb(0 0 0 / 0.35);
     --gm3-sys-color-background: #000;
     --gm3-sys-color-surface: #000;
     --gm3-sys-color-surface-container-lowest: #000;
@@ -688,9 +704,9 @@
     fill: currentColor !important;
   }
 
-  body.aAU .NfUmEe .MxbzUd.Wruybe .Zd9vEf {
-    -webkit-mask-image: linear-gradient(#fff 56px, transparent 96px) !important;
-    mask-image: linear-gradient(#fff 56px, transparent 96px) !important;
+  body.aAU :is(.NfUmEe .MxbzUd.Wruybe, .JLWipf.MxbzUd.Wruybe, .MxbzUd.Wruybe) .Zd9vEf {
+    -webkit-mask-image: linear-gradient(#fff 84px, rgb(255 255 255 / 0.72) 104px, transparent 132px) !important;
+    mask-image: linear-gradient(#fff 84px, rgb(255 255 255 / 0.72) 104px, transparent 132px) !important;
   }
 
   body.aAU .aLTpIb :is(span, div) {
@@ -707,7 +723,15 @@
     margin-block: 6px !important;
   }
 
-  body.aAU :is(.FOBRw-I, .aLTpIb, .nH .ya .x2, .nH .ya .x8) {
+  body.aAU :is(.FOBRw-I, .St7Oof, .mG9PAb, .aLTpIb, .nH .ya .x2, .nH .ya .x8) {
+    --gm3-button-filled-tonal-container-color: #141414;
+    --gm3-button-filled-tonal-label-text-color: #f0f0f0;
+    --gm3-button-filled-tonal-hover-label-text-color: #fff;
+    --gm3-button-filled-tonal-focus-label-text-color: #fff;
+    --gm3-button-filled-tonal-pressed-label-text-color: #fff;
+    --gm3-button-filled-tonal-with-icon-hover-icon-color: #fff;
+    --gm3-button-filled-tonal-with-icon-focus-icon-color: #fff;
+    --gm3-button-filled-tonal-with-icon-pressed-icon-color: #fff;
     background-color: #141414 !important;
     background-image: var(--oled-sheen) !important;
     color: #f0f0f0 !important;
@@ -716,7 +740,7 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.aAU :is(.FOBRw-I, .aLTpIb, .nH .ya .x2, .nH .ya .x8):hover {
+  body.aAU :is(.FOBRw-I, .St7Oof, .mG9PAb, .aLTpIb, .nH .ya .x2, .nH .ya .x8):is(:hover, :focus-visible, :active, [aria-expanded="true"]) {
     background-color: #1f1f1f !important;
     color: #fff !important;
   }
@@ -880,17 +904,22 @@
 
   /* Context / dropdown menus (.J-M) & dialogs (.Kj-JD): frosted obsidian glass. */
   body.aAU .J-M {
-    background-color: rgb(8 8 8 / 0.92) !important;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    backdrop-filter: blur(28px) saturate(1.4);
+    background-color: var(--obs-float-tint) !important;
+    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px) !important;
+    -webkit-backdrop-filter: var(--obs-float-filter);
+    backdrop-filter: var(--obs-float-filter);
     border: 0 !important;
     border-radius: 14px !important;
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.11),
-      inset 0 1px 0 rgb(255 255 255 / 0.17),
+      inset 1px 1px 0 rgb(255 255 255 / 0.15),
+      inset -1px -1px 0 rgb(255 255 255 / 0.06),
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+      inset 0 1px 1px rgb(255 255 255 / 0.04),
+      inset 0 -1px 1px rgb(0 0 0 / 0.35),
+      var(--obs-lens-rim),
       0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
     color: #e5e5e5 !important;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
   body.aAU .J-M :is(.J-N, .J-JK, .J-LC) {
@@ -917,13 +946,14 @@
   }
 
   body.aAU div.Kj-JD {
-    background-color: rgb(10 10 10 / 0.94) !important;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    backdrop-filter: blur(28px) saturate(1.4);
+    background-color: var(--obs-float-tint) !important;
+    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px);
+    -webkit-backdrop-filter: var(--obs-float-filter);
+    backdrop-filter: var(--obs-float-filter);
     border-radius: 16px !important;
-    box-shadow: var(--oled-rim-strong), 0 24px 60px rgb(0 0 0 / 0.92) !important;
+    box-shadow: var(--oled-rim-strong), var(--obs-lens-rim), 0 24px 60px rgb(0 0 0 / 0.92) !important;
     color: #e5e5e5 !important;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
   body.aAU div.Kj-JD :is(.Kj-JD-K7, .Kj-JD-Jz, .Kj-JD-Jl) {
@@ -1180,14 +1210,16 @@
 
   /* Emoji reaction picker (.aM7): frosted obsidian glass. */
   body.aAU .aM7 {
-    background: rgb(10 10 10 / 0.96) !important;
-    background-color: rgb(10 10 10 / 0.96) !important;
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    backdrop-filter: blur(28px) saturate(1.4);
+    background: var(--obs-float-tint) !important;
+    background-color: var(--obs-float-tint) !important;
+    -webkit-backdrop-filter: var(--obs-float-filter);
+    backdrop-filter: var(--obs-float-filter);
     border: 0 !important;
     border-radius: 14px !important;
-    box-shadow: var(--oled-rim-strong), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
+    box-shadow: var(--oled-rim-strong), var(--obs-lens-rim), 0 20px 50px -10px rgb(0 0 0 / 0.92) !important;
     color: #e5e5e5 !important;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+    background-image: var(--obs-hotspot);
   }
 
   body.aAU .aM7 .qdOxv-K0-avf {
@@ -2199,13 +2231,27 @@
 
 /* Google Apps launcher iframe (ogs.google.com/widget/app) inside Obsidian Google apps: single 12px glass shell on 4px grid. */
 @-moz-document regexp("https://ogs\\.google\\.com/.*origin=(https%3A%2F%2F|https%3a%2f%2f)(mail|calendar|gemini|notebook|notebooklm)\\.google\\.com.*") {
+  /* Glass style (Stylus ⚙ option "Glass"): 1 = clear liquid glass, 0 = frosted obsidian, 1.35 = ultra clear.
+     Every value below is derived from that one number, so the CSS needs no preprocessor. Like Apple's glass,
+     the light lives in thin top-left / bottom-right rim lines; there are no glow blobs or inner haze. */
+  :root {
+    --obs-g: var(--obsidian-glass, 1);
+    --obs-lens: min(1, var(--obs-g));
+    --obs-float-tint: rgb(0 0 0 / max(0.14, calc(0.92 - 0.62 * var(--obs-g))));
+    --obs-list-tint: rgb(0 0 0 / max(0.36, calc(0.92 - 0.42 * var(--obs-g))));
+    --obs-float-filter: blur(clamp(4px, calc(28px - 19px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.4 * var(--obs-g))) brightness(calc(1 + 0.04 * var(--obs-g)));
+    --obs-list-filter: blur(clamp(6px, calc(28px - 16px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.3 * var(--obs-g))) brightness(calc(1 + 0.02 * var(--obs-g)));
+    --obs-lens-rim: inset 0 0 0 0 transparent;
+    --obs-hotspot: none;
+  }
+
   html,
   body.EIlDfe {
     color-scheme: dark !important;
     background: transparent !important;
-    --oled-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.03), transparent 140px);
-    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
-    --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --oled-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.02), transparent 140px);
+    --oled-rim: inset 1px 1px 0 rgb(255 255 255 / 0.11), inset -1px -1px 0 rgb(255 255 255 / 0.04), inset 0 0 0 0.5px rgb(255 255 255 / 0.07);
+    --oled-rim-strong: inset 1px 1px 0 rgb(255 255 255 / 0.15), inset -1px -1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 0.5px rgb(255 255 255 / 0.08), inset 0 1px 1px rgb(255 255 255 / 0.04), inset 0 -1px 1px rgb(0 0 0 / 0.35);
   }
 
   body.EIlDfe:has(.EHzcec) .qWuU9c {
@@ -2711,6 +2757,20 @@
 
 /* Google Chat status flyout iframe (#talk_flyout) inside Gmail: pure Obsidian glass on 4px grid without white border or per-item cards. */
 @-moz-document regexp("https://chat\\.google\\.com/u/\\d+/frame.*") {
+  /* Glass style (Stylus ⚙ option "Glass"): 1 = clear liquid glass, 0 = frosted obsidian, 1.35 = ultra clear.
+     Every value below is derived from that one number, so the CSS needs no preprocessor. Like Apple's glass,
+     the light lives in thin top-left / bottom-right rim lines; there are no glow blobs or inner haze. */
+  :root {
+    --obs-g: var(--obsidian-glass, 1);
+    --obs-lens: min(1, var(--obs-g));
+    --obs-float-tint: rgb(0 0 0 / max(0.14, calc(0.92 - 0.62 * var(--obs-g))));
+    --obs-list-tint: rgb(0 0 0 / max(0.36, calc(0.92 - 0.42 * var(--obs-g))));
+    --obs-float-filter: blur(clamp(4px, calc(28px - 19px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.4 * var(--obs-g))) brightness(calc(1 + 0.04 * var(--obs-g)));
+    --obs-list-filter: blur(clamp(6px, calc(28px - 16px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.3 * var(--obs-g))) brightness(calc(1 + 0.02 * var(--obs-g)));
+    --obs-lens-rim: inset 0 0 0 0 transparent;
+    --obs-hotspot: none;
+  }
+
   html:has(ul.aqdrmf-rymPhb.pa1Qpd),
   html:has(ul.aqdrmf-rymPhb.pa1Qpd) body,
   html:has(ul.aqdrmf-rymPhb.pa1Qpd) c-wiz.i3ENf {

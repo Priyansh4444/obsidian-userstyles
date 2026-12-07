@@ -1,0 +1,95 @@
+{
+ "spec": "youtube-bell-menu",
+ "surface": "YouTube notification bell menu (Subscriptions)",
+ "style": "youtube",
+ "version": "1.1.21",
+ "ran": "2026-12-07",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 3,
+     "n": 4
+    },
+    "name": "menu open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      3.99
+     ],
+     "want": 4
+    },
+    "name": "rows inset 4px from the panel (8px highlights nest in 12px corners)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      3.99
+     ],
+     "want": 4
+    },
+    "name": "rows end 4px from the panel",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      0
+     ],
+     "want": 0
+    },
+    "name": "rows are contiguous",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      36
+     ],
+     "want": 36
+    },
+    "name": "rows 36px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      15.99
+     ],
+     "want": 16
+    },
+    "name": "icons share x16",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      51.97
+     ],
+     "want": 52
+    },
+    "name": "labels share x52",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "step": 4,
+     "values": [
+      151.97
+     ]
+    },
+    "name": "panel height on the 4px grid",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

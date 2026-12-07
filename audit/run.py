@@ -4,6 +4,7 @@
     python3 audit/run.py                      # every spec
     python3 audit/run.py youtube-search       # one or more specs by name
     python3 audit/run.py --status             # only rebuild audit/STATUS.md
+    python3 audit/run.py --tab 123 spec       # reuse an open tab (navigated to the spec URL) instead of new tabs
 
 For each spec and each viewport it opens a fresh tab, injects this repo's CSS for that site (Stylus copies
 are disabled on the page so the repo version is what gets measured), runs the spec's setup, then runs the
@@ -78,7 +79,7 @@ def css_for(style: str, url: str) -> str:
     return "\n".join(s.body for s in secs if matches(s.targets, url))
 
 
-def build_script(spec: dict) -> str:
+def build_script(spec: dict, navigate: bool = False) -> str:
     probe = (AUDIT / "probe.js").read_text()
     page_css = css_for(spec["style"], spec["url"])
     frame = spec.get("frame")
@@ -102,6 +103,7 @@ const PAGE_CSS = %s, FRAME_CSS = %s;
 const injectPage = () => page.evaluate(%s, PAGE_CSS);
 const injectFrame = async () => { for (let i = 0; i < 10; i++) { try { await page.frameLocator(%s).locator('body').evaluate((_el, css) => (%s)(css), FRAME_CSS); return; } catch (e) { await wait(1000); } } throw new Error('frame never became reachable'); };
 %s
+%s
 await wait(5000); await injectPage();
 await setup();
 if (FRAME_CSS) await injectFrame();
@@ -109,7 +111,7 @@ await wait(600);
 return await %s.evaluate(%s);
 """ % (
         json.dumps(page_css), json.dumps(frame_css), inject, json.dumps(frame or ""), inject,
-        setup_src, target, measure,
+        setup_src, "await page.goto(%s);" % json.dumps(spec["url"]) if navigate else "", target, measure,
     )
 
 
@@ -118,24 +120,25 @@ def browse(*args: str, timeout: int = 120) -> str:
     return r.stdout + r.stderr
 
 
-def run_spec(spec: dict) -> dict:
+def run_spec(spec: dict, reuse_tab: str | None = None) -> dict:
     script = AUDIT / ".run.js"
-    script.write_text(build_script(spec))
+    script.write_text(build_script(spec, navigate=bool(reuse_tab)))
     out = {
         "spec": spec["name"], "surface": spec["surface"], "style": spec["style"],
         "version": style_version(spec["style"]), "ran": dt.date.today().isoformat(), "viewports": {},
     }
     for vp in spec["viewports"]:
         w, h = vp.split("x")
-        for _ in range(4):
+        m = None
+        for _ in range(0 if reuse_tab else 4):
             opened = browse("tabs", "--json", json.dumps({"action": "new", "url": spec["url"], "keepVisible": True}))
             m = re.search(r'"tab":\s*(\d+)', opened)
             if m:
                 break
-        if not m:
+        if not m and not reuse_tab:
             out["viewports"][vp] = [{"name": "open tab", "pass": False, "detail": {"error": opened[-200:]}}]
             continue
-        tab = m.group(1)
+        tab = reuse_tab or m.group(1)
         try:
             browse("emulate", "--tab", tab, "--json", json.dumps({"viewport": {"width": int(w), "height": int(h), "deviceScaleFactor": 2, "mobile": False}}))
             raw = browse("execute", "--tab", tab, "--file", str(script), "--json", '{"timeoutMs": 170000}', timeout=180)
@@ -146,7 +149,8 @@ def run_spec(spec: dict) -> dict:
                 checks = [{"name": "run", "pass": False, "detail": {"error": raw.strip().splitlines()[-1][:200] if raw.strip() else "no output"}}]
             out["viewports"][vp] = checks
         finally:
-            browse("tabs", "--json", json.dumps({"action": "close", "tab": tab}))
+            if not reuse_tab:
+                browse("tabs", "--json", json.dumps({"action": "close", "tab": tab}))
     script.unlink(missing_ok=True)
     out["pass"] = all(c["pass"] for cs in out["viewports"].values() for c in cs) and bool(out["viewports"])
     return out
@@ -188,11 +192,12 @@ def main(argv: list[str]) -> int:
     if "--status" in argv:
         write_status()
         return 0
-    names = [a for a in argv if not a.startswith("-")]
+    reuse_tab = argv[argv.index("--tab") + 1] if "--tab" in argv else None
+    names = [a for a in argv if not a.startswith("-") and a != reuse_tab]
     specs = [parse_spec(p) for p in sorted(SPECS.glob("*.js")) if not names or p.stem in names]
     failed = 0
     for spec in specs:
-        res = run_spec(spec)
+        res = run_spec(spec, reuse_tab)
         (RESULTS / f"{spec['name']}.json").write_text(json.dumps(res, indent=1) + "\n")
         print(f"{'PASS' if res['pass'] else 'FAIL'}  {spec['name']}  ({spec['style']} {res['version']})")
         for vp, checks in res["viewports"].items():

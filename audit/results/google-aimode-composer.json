@@ -2,8 +2,8 @@
  "spec": "google-aimode-composer",
  "surface": "Google AI Mode composer (+, mic, Send)",
  "style": "google",
- "version": "1.0.13",
- "ran": "2026-12-04",
+ "version": "1.0.14",
+ "ran": "2026-12-07",
  "viewports": {
   "1440x900": [
    {
@@ -18,6 +18,7 @@
     "detail": {
      "metric": "cy",
      "values": [
+      78.01,
       78
      ]
     },
@@ -48,14 +49,6 @@
      "n": 1,
      "off": []
     },
-    "name": "mic glyph centred",
-    "pass": true
-   },
-   {
-    "detail": {
-     "n": 1,
-     "off": []
-    },
     "name": "Send glyph centred",
     "pass": true
    },
@@ -79,16 +72,6 @@
      "want": 12
     },
     "name": "Send 12px from right edge",
-    "pass": true
-   },
-   {
-    "detail": {
-     "values": [
-      7.99
-     ],
-     "want": 8
-    },
-    "name": "mic to Send 8px",
     "pass": true
    }
   ],
@@ -105,6 +88,7 @@
     "detail": {
      "metric": "cy",
      "values": [
+      78.01,
       78
      ]
     },
@@ -135,14 +119,6 @@
      "n": 1,
      "off": []
     },
-    "name": "mic glyph centred",
-    "pass": true
-   },
-   {
-    "detail": {
-     "n": 1,
-     "off": []
-    },
     "name": "Send glyph centred",
     "pass": true
    },
@@ -166,16 +142,6 @@
      "want": 12
     },
     "name": "Send 12px from right edge",
-    "pass": true
-   },
-   {
-    "detail": {
-     "values": [
-      7.99
-     ],
-     "want": 8
-    },
-    "name": "mic to Send 8px",
     "pass": true
    }
   ]

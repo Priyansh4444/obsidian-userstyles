@@ -1,0 +1,124 @@
+{
+ "spec": "youtube-confirm-dialog",
+ "surface": "YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed)",
+ "style": "youtube",
+ "version": "1.1.21",
+ "ran": "2026-12-07",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 1,
+     "n": 1
+    },
+    "name": "dialog open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      0
+     ],
+     "want": 0
+    },
+    "name": "message 24px from the left",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "y",
+     "values": [
+      23.99
+     ],
+     "want": 24
+    },
+    "name": "message 24px from the top",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      23.99
+     ],
+     "want": 24
+    },
+    "name": "confirm ends 24px from the right",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "b",
+     "values": [
+      23.99
+     ],
+     "want": 24
+    },
+    "name": "buttons 24px from the bottom",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cy",
+     "values": [
+      87.99
+     ]
+    },
+    "name": "buttons share one centre line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      23.99
+     ],
+     "want": 24
+    },
+    "name": "message to buttons 24px",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "step": 4,
+     "values": [
+      131.98
+     ]
+    },
+    "name": "dialog height on the 4px grid",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 1,
+     "worst": 0
+    },
+    "name": "confirm has no colour cast (no blue link)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 150,
+     "values": [
+      226
+     ]
+    },
+    "name": "confirm label legible on its pill",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 150,
+     "values": [
+      214
+     ]
+    },
+    "name": "message legible",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

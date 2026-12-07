@@ -2,8 +2,8 @@
  "spec": "gmail-gemini-chips",
  "surface": "Gmail Gemini side panel suggestion chips",
  "style": "gmail",
- "version": "1.1.17",
- "ran": "2026-12-04",
+ "version": "1.1.18",
+ "ran": "2026-12-07",
  "viewports": {
   "1440x900": [
    {
@@ -50,7 +50,7 @@
    {
     "detail": {
      "values": [
-      7.99
+      8
      ],
      "want": 8
     },
@@ -61,7 +61,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      28
+      27.99
      ]
     },
     "name": "chip icons share a column",
@@ -71,7 +71,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      59.99
+      59.98
      ]
     },
     "name": "chip labels share a column",

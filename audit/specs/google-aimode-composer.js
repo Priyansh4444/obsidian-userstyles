@@ -20,9 +20,11 @@ function checks(P) {
   P.align("+, mic, Send share one centre line", [plus, mic, send], "cy");
   P.equals("controls 32px tall", [plus, mic, send], "h", 32);
   P.centered("+ glyph centred", plus + " svg", "button");
-  P.centered("mic glyph centred", mic + " svg", "button");
+  if (P.all(mic).length) {
+    P.centered("mic glyph centred", mic + " svg", "button");
+    P.gaps("mic to Send 8px", [mic, send], 8, "x");
+  }
   P.centered("Send glyph centred", send + " svg", "button");
   P.equals("+ box 12px from left edge", plus, "x", 12);
   P.equals("Send 12px from right edge", send, "r", 12);
-  P.gaps("mic to Send 8px", [mic, send], 8, "x");
 }

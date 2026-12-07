@@ -2,8 +2,8 @@
  "spec": "google-aimode-page",
  "surface": "Google AI Mode page (header, collapsed rail, loading glow)",
  "style": "google",
- "version": "1.0.13",
- "ran": "2026-12-04",
+ "version": "1.0.14",
+ "ran": "2026-12-07",
  "viewports": {
   "1440x900": [
    {
@@ -33,7 +33,7 @@
     "detail": {
      "metric": "cx",
      "values": [
-      32
+      31.99
      ]
     },
     "name": "rail icons share one column",
@@ -43,8 +43,7 @@
     "detail": {
      "metric": "cy",
      "values": [
-      50,
-      49.99
+      50
      ]
     },
     "name": "rail button and tabs share one centre line",
@@ -90,7 +89,7 @@
     "detail": {
      "metric": "cx",
      "values": [
-      32
+      31.99
      ]
     },
     "name": "rail icons share one column",
@@ -100,8 +99,7 @@
     "detail": {
      "metric": "cy",
      "values": [
-      50,
-      49.99
+      50
      ]
     },
     "name": "rail button and tabs share one centre line",

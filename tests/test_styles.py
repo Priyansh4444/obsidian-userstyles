@@ -68,6 +68,22 @@ class StyleSuiteValidationTests(unittest.TestCase):
             self.assertEqual(by_name[meta["name"]]["usercssData"]["version"], meta["version"])
             self.assertTrue(by_name[meta["name"]]["sections"])
 
+    def test_glass_option_drives_every_floating_surface(self) -> None:
+        """The Stylus "Glass" option (clear / frosted / ultra clear) is one number; every section derives from it."""
+        for path in sorted(STYLES_DIR.glob("*.user.css")):
+            css = path.read_text(encoding="utf-8")
+            if "var(--obs-float-tint)" not in css and "var(--obs-list-tint)" not in css:
+                continue
+            with self.subTest(style=path.name):
+                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"Clear liquid glass\*": "1", "Frosted obsidian": "0", "Ultra clear \(experimental\)": "1\.35"\}')
+                sections = parse_moz_document_sections(css)
+                for sec in sections:
+                    if "--obs-" in sec.body.replace("--obs-g:", ""):
+                        self.assertIn("--obs-g: var(--obsidian-glass, 1);", sec.body)
+                # No floating surface keeps a hard-coded frosted tint or blur once it uses the option.
+                self.assertNotIn("rgb(6 6 6 / 0.5)", css)
+                self.assertNotIn("blur(6px) saturate(1.9)", css)
+
 
 class StaticUiRegressionTests(unittest.TestCase):
     """Lock down specific visual regressions diagnosed & verified during development."""
@@ -104,7 +120,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Upload (+) menu must stay opaque without nested-container corner crescent artifacts.
         self.assertRegex(
             css,
-            r":is\(gem-menu,\s*\.mat-mdc-menu-panel,\s*\.mat-mdc-select-panel,\s*mat-bottom-sheet-container\)\s*\{[^}]*background-color:\s*#0b0b0b\s*!important;",
+            r":is\(gem-menu,\s*\.mat-mdc-menu-panel,\s*\.mat-mdc-select-panel,\s*mat-bottom-sheet-container\)\s*\{[^}]*background-color:\s*var\(--obs-float-tint\)\s*!important;[^}]*backdrop-filter:\s*var\(--obs-float-filter\)",
         )
         self.assertIn(".container:has(> gem-menu)", css)
         # Collapsed rail must not clip 32px active icons; Images blue ambient glow hidden; prompt toggle pill compact 32x24.
@@ -128,10 +144,17 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("declared-route-island-page header", css)
         self.assertIn("declared-route-island-page div:has(h1)", css)
         self.assertIn("declared-route-island-page footer", css)
+        self.assertIn("> div > div > div > div:has(> div > div > div > h1)", css)
         self.assertRegex(css, r"padding-block:\s*44px 104px\s*!important;")
 
     def test_youtube_sortby_dropdown_and_shorts_obsidian(self) -> None:
         css = read_style("youtube-oled.user.css")
+        # Bell / ⋮ popup menus: 4px panel inset, rows give it back so icons stay at x16.
+        self.assertRegex(css, r"ytd-menu-popup-renderer tp-yt-paper-listbox\.ytd-menu-popup-renderer\s*\{\s*padding:\s*4px\s*!important;")
+        self.assertRegex(css, r"tp-yt-paper-item\s*\{\s*padding-inline:\s*12px\s*!important;")
+        # Confirm dialogs: 24px insets and a light confirm pill (the button is #confirm-button, an id).
+        self.assertRegex(css, r"\.buttons\.yt-confirm-dialog-renderer\s*\{\s*padding:\s*0 24px 24px\s*!important;")
+        self.assertRegex(css, r"yt-button-renderer#confirm-button button\s*\{[^}]*background-color:\s*#f1f1f1\s*!important;")
         self.assertRegex(
             css,
             r"tp-yt-paper-listbox\.yt-dropdown-menu\.yt-dropdown-menu\s*\{[^}]*background-color:\s*#090909\s*!important;",
@@ -140,6 +163,8 @@ class StaticUiRegressionTests(unittest.TestCase):
             css,
             r":is\(#shorts-cinematic-container,\s*ytd-reel-video-renderer #cinematic-container,\s*ytd-shorts #cinematics\)\s*\{[^}]*display:\s*none\s*!important;",
         )
+        # Empty suggestions container must stay hidden so no 8px empty lip peeks below the search field.
+        self.assertIn(".ytSearchboxComponentSuggestionsContainer:not(:has(.ytSuggestionComponentSuggestion))", css)
         # Focused unified search bar, thumbnail corner clipping, 3-dot sheet padding, and queue panel obsidian tokens.
         self.assertIn(".ytSearchboxComponentInputWrapperIsFocused", css)
         self.assertRegex(
@@ -302,6 +327,7 @@ class StaticUiRegressionTests(unittest.TestCase):
             r'html:has\(> body\[data-dt="1"\]\) body\[data-dt="1"\] \.N4Jf1d\s*\{[^}]*border-radius:\s*8px\s*!important;[^}]*transition:\s*none\s*!important;',
         )
         self.assertIn('body[data-dt="1"] .U0Yrcf', css)
+        self.assertIn(".Lrx7Fc", css)
         self.assertIn('body[data-dt="1"] textarea:is(.e3RQ5d, .ITIRGe):focus-visible', css)
         self.assertRegex(
             css,
@@ -317,6 +343,8 @@ class StaticUiRegressionTests(unittest.TestCase):
 
         cal = read_style("calendar-oled.user.css")
         self.assertIn("body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe", cal)
+        self.assertIn(".J09ahd.TanRXd:has(.Fgl6fe-fmcmS-yrriRe)", cal)
+        self.assertIn(".Fgl6fe-fmcmS-BdhkG-ksKsZd", cal)
         self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', cal)
         self.assertRegex(
             cal,
@@ -336,6 +364,8 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("body.aAU .gssb_c .gsas_c > table", gmail)
         self.assertIn(":is(.QlRAxe, .YfAtle, .kMEVYd)", gmail)
         self.assertIn("body.aAU .aDG", gmail)
+        self.assertIn(".JLWipf.MxbzUd.Wruybe", gmail)
+        self.assertIn(".St7Oof", gmail)
 
         nb = read_style("gemini-notebook-oled.user.css")
         self.assertIn("body.dark-theme .chat-panel-bottom-fade", nb)

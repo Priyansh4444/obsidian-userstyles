@@ -1,11 +1,27 @@
 /* ==UserStyle==
 @name         Gemini Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.3.12
+@version      1.3.13
 @description  Pure black Gemini with T3 Code-style glass, calmer corners, and sheen.
+@preprocessor default
+@var          select obsidian-glass "Glass" {"Clear liquid glass*": "1", "Frosted obsidian": "0", "Ultra clear (experimental)": "1.35"}
 ==/UserStyle== */
 
 @-moz-document domain("gemini.google.com") {
+  /* Glass style (Stylus ⚙ option "Glass"): 1 = clear liquid glass, 0 = frosted obsidian, 1.35 = ultra clear.
+     Every value below is derived from that one number, so the CSS needs no preprocessor. Like Apple's glass,
+     the light lives in thin top-left / bottom-right rim lines; there are no glow blobs or inner haze. */
+  :root {
+    --obs-g: var(--obsidian-glass, 1);
+    --obs-lens: min(1, var(--obs-g));
+    --obs-float-tint: rgb(0 0 0 / max(0.14, calc(0.92 - 0.62 * var(--obs-g))));
+    --obs-list-tint: rgb(0 0 0 / max(0.36, calc(0.92 - 0.42 * var(--obs-g))));
+    --obs-float-filter: blur(clamp(4px, calc(28px - 19px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.4 * var(--obs-g))) brightness(calc(1 + 0.04 * var(--obs-g)));
+    --obs-list-filter: blur(clamp(6px, calc(28px - 16px * var(--obs-g)), 28px)) saturate(calc(1.4 + 0.3 * var(--obs-g))) brightness(calc(1 + 0.02 * var(--obs-g)));
+    --obs-lens-rim: inset 0 0 0 0 transparent;
+    --obs-hotspot: none;
+  }
+
   /* Pure black and neutral dark surfaces across chats, Search, Library, and overlays. */
   body.dark-theme,
   body.dark-theme .theme-host {
@@ -95,9 +111,9 @@
 
   /* Shared T3 Code glass tokens. */
   body.dark-theme {
-    --oled-sheen: linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
-    --oled-rim: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
-    --oled-rim-strong: inset 0 0 0 1px rgb(255 255 255 / 0.09), inset 0 1px 0 rgb(255 255 255 / 0.07);
+    --oled-sheen: linear-gradient(170deg, rgb(255 255 255 / 0.025), transparent 50%);
+    --oled-rim: inset 1px 1px 0 rgb(255 255 255 / 0.11), inset -1px -1px 0 rgb(255 255 255 / 0.04), inset 0 0 0 0.5px rgb(255 255 255 / 0.07);
+    --oled-rim-strong: inset 1px 1px 0 rgb(255 255 255 / 0.15), inset -1px -1px 0 rgb(255 255 255 / 0.06), inset 0 0 0 0.5px rgb(255 255 255 / 0.08), inset 0 1px 1px rgb(255 255 255 / 0.04), inset 0 -1px 1px rgb(0 0 0 / 0.35);
     --mat-focus-indicator-border-color: rgb(255 255 255 / 0.32);
     --mat-focus-indicator-border-width: 1.5px;
   }
@@ -508,14 +524,16 @@
   body.dark-theme .cdk-overlay-pane :is(gem-menu, .mat-mdc-menu-panel, .mat-mdc-select-panel, mat-bottom-sheet-container) {
     border: 0 !important;
     border-radius: 14px !important;
-    background-color: #0b0b0b !important;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    backdrop-filter: blur(28px) saturate(1.4);
+    background-color: var(--obs-float-tint) !important;
+    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px);
+    -webkit-backdrop-filter: var(--obs-float-filter);
+    backdrop-filter: var(--obs-float-filter);
     /* Single crisp inset rim (no vertical y-offset) so rounded corners never paint double arcs. */
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.11),
+      var(--obs-lens-rim),
       0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
   /* When Gemini nests gem-menu inside a mat menu panel, only the outer wrapper draws glass. */
@@ -547,14 +565,16 @@
 
   body.dark-theme .cdk-overlay-pane:not(.image-expansion-dialog-panel) :is(.mat-mdc-dialog-surface, .mdc-dialog__surface) {
     border-radius: 16px !important;
-    background-color: rgb(10 10 10 / 0.985) !important;
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.045), transparent 120px);
-    -webkit-backdrop-filter: blur(28px) saturate(1.4);
-    backdrop-filter: blur(28px) saturate(1.4);
+    background-color: var(--obs-float-tint) !important;
+    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px);
+    -webkit-backdrop-filter: var(--obs-float-filter);
+    backdrop-filter: var(--obs-float-filter);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.12),
       inset 0 1px 0 rgb(255 255 255 / 0.15),
+      var(--obs-lens-rim),
       0 24px 64px rgb(0 0 0 / 0.94) !important;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
   /* Never set backdrop-filter on image/video lightbox surface, or position:fixed expansion-dialog collapses to 0 height. */
@@ -780,7 +800,12 @@
     background-color: transparent !important;
   }
 
-  body.dark-theme declared-route-island-page:not(:has(header)) .route-island-host > div > div > div:has(> div > div > h1) {
+  body.dark-theme declared-route-island-page button:has(> img) {
+    background-color: #0a0a0a !important;
+  }
+
+  body.dark-theme declared-route-island-page:not(:has(header)) .route-island-host > div > div > div:has(> div > div > h1),
+  body.dark-theme declared-route-island-page:not(:has(header)) .route-island-host > div > div > div > div:has(> div > div > div > h1) {
     padding-block: 44px 104px !important;
   }
 }

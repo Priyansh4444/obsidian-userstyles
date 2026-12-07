@@ -6,13 +6,15 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 
 | Surface | Spec | Style | Audited at | Current | Viewports | Checks | Status | Ran |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.17 | 1.1.17 | 1440x900 | 9/9 | ✅ pass | 2026-12-04 |
-| Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.17 | 1.1.17 | 1440x900 | 10/10 | ✅ pass | 2026-12-04 |
-| Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.17 | 1.1.17 | 1440x900 | 8/8 | ✅ pass | 2026-12-04 |
-| Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.13 | 1.0.13 | 1440x900 1024x768 | 18/18 | ✅ pass | 2026-12-04 |
-| Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.13 | 1.0.13 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-04 |
-| Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.17 | 1.1.17 | 1440x900 | 7/7 | ✅ pass | 2026-12-04 |
-| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.20 | 1.1.20 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-04 |
+| Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 9/9 | ✅ pass | 2026-12-07 |
+| Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 10/10 | ✅ pass | 2026-12-07 |
+| Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 8/8 | ✅ pass | 2026-12-07 |
+| Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.14 | 1.0.14 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-07 |
+| Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.14 | 1.0.14 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-07 |
+| Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 7/7 | ✅ pass | 2026-12-07 |
+| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.21 | 1.1.21 | 1440x900 | 8/8 | ✅ pass | 2026-12-07 |
+| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.21 | 1.1.21 | 1440x900 | 11/11 | ✅ pass | 2026-12-07 |
+| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.21 | 1.1.21 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-07 |
 
 ## Not yet covered
 
