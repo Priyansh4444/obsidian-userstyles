@@ -6,6 +6,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.23
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
+- Video ⋮ menu: the *Download* row lines up with the others (it sat 4px to the right).
+- Audit: `youtube-video-menu`.
+
 ### 1.1.22
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
   behind menus and dialogs. The existing picks are unchanged.
@@ -42,6 +50,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.16
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
+
 ### 1.0.15
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
   behind menus and dialogs. The existing picks are unchanged.
@@ -73,6 +87,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.20
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
 
 ### 1.1.19
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
@@ -113,6 +133,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.10
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
+
 ### 1.0.9
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
   behind menus and dialogs. The existing picks are unchanged.
@@ -134,6 +160,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Obsidian
 
+### 1.3.15
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
+
 ### 1.3.14
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
   behind menus and dialogs. The existing picks are unchanged.
@@ -153,6 +185,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.11
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
+
 ### 1.1.10
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
   behind menus and dialogs. The existing picks are unchanged.
@@ -166,6 +204,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Subtle directional liquid-glass rims across menus and dialogs.
 
 ## Gemini Notebook Obsidian
+
+### 1.1.7
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
 
 ### 1.1.6
 - *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
@@ -182,6 +226,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.11
+- *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
+- *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
+  with a darker tint so white text stays readable over bright pages.
+- The lens map is made of tiny PNG tiles instead of an SVG that Chromium redrew on every pass of every frame.
 
 ### 1.1.10
 - *Glass* option: now available here too, including **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is

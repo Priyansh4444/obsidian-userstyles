@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
+import struct
 import sys
 import unittest
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,11 +78,11 @@ class StyleSuiteValidationTests(unittest.TestCase):
             if "var(--obs-float-tint)" not in css and "var(--obs-list-tint)" not in css:
                 continue
             with self.subTest(style=path.name):
-                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"Clear liquid glass\*": "1", "Liquid glass, refracting \(Chromium\)": "2", "Ultra clear \(experimental\)": "1\.35", "Frosted obsidian": "0"\}')
+                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"Frosted obsidian\*": "0", "T3 Code liquid glass, refracting \(Chromium\)": "2", "Clear glass": "1", "Ultra clear \(experimental\)": "1\.35"\}')
                 sections = parse_moz_document_sections(css)
                 for sec in sections:
                     if "--obs-" in sec.body.replace("--obs-g:", ""):
-                        self.assertIn("--obs-g: var(--obsidian-glass, 1);", sec.body)
+                        self.assertIn("--obs-g: var(--obsidian-glass, 0);", sec.body)
                 # No floating surface keeps a hard-coded frosted tint or blur once it uses the option.
                 self.assertNotIn("rgb(6 6 6 / 0.5)", css)
                 self.assertNotIn("blur(6px) saturate(1.9)", css)
@@ -414,6 +417,16 @@ class StaticPerformanceTests(unittest.TestCase):
 
         for path in sorted((ROOT / "styles").glob("*.user.css")):
             self.assertEqual(apply_lens.apply(path.read_text()), path.read_text(), f"{path.name}: run scripts/apply_lens.py")
+
+    def test_lens_map_stays_cheap(self) -> None:
+        """Chromium re-sends and redraws a filter's images on every frame: no SVG maps, no large PNGs."""
+        import glass_lens
+
+        css = urllib.parse.unquote(glass_lens.css(**glass_lens.ULTRA_MENU))
+        self.assertNotIn("href='data:image/svg+xml", css)
+        for data in re.findall(r"base64,([A-Za-z0-9+/=]+)", css):
+            w, h = struct.unpack(">II", base64.b64decode(data)[16:24])
+            self.assertLessEqual(w * h, 1024)
 
     def test_tooltips_and_stationary_composers_skip_backdrop_blur(self) -> None:
         for path in sorted(STYLES_DIR.glob("*.user.css")):

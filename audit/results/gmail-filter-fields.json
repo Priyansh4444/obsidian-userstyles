@@ -2,8 +2,8 @@
  "spec": "gmail-filter-fields",
  "surface": "Gmail advanced-search form fields",
  "style": "gmail",
- "version": "1.1.19",
- "ran": "2026-12-11",
+ "version": "1.1.20",
+ "ran": "2026-12-12",
  "viewports": {
   "1440x900": [
    {

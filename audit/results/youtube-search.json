@@ -2,8 +2,8 @@
  "spec": "youtube-search",
  "surface": "YouTube search field + suggestions",
  "style": "youtube",
- "version": "1.1.22",
- "ran": "2026-12-11",
+ "version": "1.1.23",
+ "ran": "2026-12-12",
  "viewports": {
   "1440x900": [
    {

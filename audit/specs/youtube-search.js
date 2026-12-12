@@ -10,6 +10,9 @@ async function setup() {
   await wait(300);
   await q.fill("reacts to ludwig streamer");
   await wait(2200);
+  // YouTube loads its icons separately, sometimes well after the text.
+  await page.locator(".ytSuggestionComponentSuggestion .ytSuggestionComponentIcon svg").first().waitFor({ state: "visible", timeout: 30000 });
+  await page.locator(".ytSearchboxComponentActions button svg").first().waitFor({ state: "visible", timeout: 30000 });
   await page.mouse.move(2, 590);
 }
 

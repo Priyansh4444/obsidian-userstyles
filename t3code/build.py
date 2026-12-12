@@ -8,12 +8,12 @@ HERE = pathlib.Path(__file__).parent
 THEMES = {
     "liquid-glass": dict(
         name="Liquid Glass", composer_opacity=45, menu_tint=.42,
-        composer=dict(B=32, shift=18, disp=.11, pre=.85, post=.6),
-        menu=dict(B=28, shift=15, disp=.13, pre=2.2, post=.6)),
+        composer=lens.COMPOSER,
+        menu=lens.MENU),
     "liquid-glass-ultra": dict(
         name="Liquid Glass Ultra", composer_opacity=32, menu_tint=.3,
-        composer=dict(B=36, shift=21, disp=.15, pre=.8, post=.6),
-        menu=dict(B=32, shift=18, disp=.16, pre=1.5, post=.6)),
+        composer=lens.ULTRA_COMPOSER,
+        menu=lens.ULTRA_MENU),
 }
 
 def build(id):
