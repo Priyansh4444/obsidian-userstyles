@@ -6,6 +6,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.24
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 10.3 to 6.4 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
+
 ### 1.1.23
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
 - *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
@@ -50,6 +55,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.17
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 8.6 to 3.6 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
+
 ### 1.0.16
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
 - *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
@@ -87,6 +97,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.21
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 21.0 to 6.4 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
 
 ### 1.1.20
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
@@ -133,6 +148,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.11
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 0.8 to 0.2 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
+
 ### 1.0.10
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
 - *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
@@ -160,6 +180,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Obsidian
 
+### 1.3.16
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 3.9 to 1.4 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
+
 ### 1.3.15
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
 - *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
@@ -185,6 +210,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.12
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 4.7 to 2.2 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
+
 ### 1.1.11
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
 - *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
@@ -204,6 +234,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Subtle directional liquid-glass rims across menus and dialogs.
 
 ## Gemini Notebook Obsidian
+
+### 1.1.8
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 4.0 to 0.6 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
 
 ### 1.1.7
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
@@ -226,6 +261,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.12
+- Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
+  restyle of a 4,200-element test page went from 8.5 to 3.6 ms.
+- *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
 
 ### 1.1.11
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.

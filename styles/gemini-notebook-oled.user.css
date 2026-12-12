@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gemini Notebook Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.7
+@version      1.1.8
 @description  Pure black Gemini Notebook and NotebookLM with T3 Code-style glass and calmer corners.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"Frosted obsidian*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -28,7 +28,7 @@
       body {
         --obs-float-tint: rgb(0 0 0 / 0.55);
         --obs-list-tint: rgb(0 0 0 / 0.6);
-        --obs-float-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='l' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABjUlEQVR42g3LQQZAMQxAwXfcUELoooRQShahlNLr/j/74T3u4zz2ox75WI/5iIc/xqM/7KGP9pAH73Iv57IvdcnLusxLXPwyLv1iF720i9w/HO7hHPahDnlYh3mIgx/GoR/soId2kPOHzd2czd7UJjdrMzex8c3Y9I1tdNM2sv9Q3OIUu6gii1XMIgovRtELK7RohdQfkpucZCeVZLKSmUTiyUh6YokmLZH8w+IuzmIvapGLtZiLWPhiLPrCFrpoC1l/mNzJmexJTXKyJnMSE5+MSZ/YRCdtIvMPwQ1OsIMKMljBDCLwYAQ9sECDFkj8wbnOcbZTTjrLmU447gynO+ao0xzxPwzu4Az2oAY5WIM5iIEPxqAPbKCDNpDxh87tnM7uVCc7qzM70fHO6PSOdbTTOtL/YFzjGNsoI41lTCMMN4bRDTPUaIbYH5SrHGUrpaSylKmE4spQumKKKk0R/UPjNk5jN6qRjdWYjWh4YzR6wxraaA1pfxCucIQtlJDCEqYQggtD6IIJKjRBhA+3/P8B5WxJaQAAAABJRU5ErkJggg==' preserveAspectRatio='none' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAIAAACMdijuAAAAWklEQVR42u3NoQ2DABAAwIMSQtKkogkGg6nBoeqQSCS2Fo3H4xmABbpAF2CvKjQL/C1wDn582dlYWZiZ+DAy0NPxpqXhRU1FyZMHdwpyMm6kJE4RRBBBBNfBH1VXX60YnFgqAAAAAElFTkSuQmCC' height='12' preserveAspectRatio='xMinYMin meet'/%3E%3CfeTile/%3E%3CfeBlend in2='m' mode='screen' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAMCAIAAABnQZPtAAAAX0lEQVR42u3NoQ2DUABAQebqAizQBRgAj69HY7FIJBKHwtVgajBNKpqQENLCkaAYAfFfnr/I0cbKnx8LMxNfPrwZeTHwpKejpaGmoqQg50FGSsKdmNvpKEhBClKQLiHtqERr8YTfvScAAAAASUVORK5CYII=' height='12' preserveAspectRatio='xMaxYMin meet'/%3E%3CfeTile/%3E%3CfeOffset dx='3'/%3E%3CfeBlend in2='m' mode='multiply' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAgCAIAAACpeQ79AAAAZ0lEQVR42q3CLQ5GAACA4dfPzGYTbIqifEWTNFEUVVXWdd0BXOC7gAu4lyN4g2cP3LznEvmLnCKHyC6yiawii8gsMomMIoNIL9KJtCKNyE+kFqlESpFCJBfJRFKRRCQWiURCkUD8zAMYhV+tHaTBggAAAABJRU5ErkJggg==' width='12' preserveAspectRatio='xMinYMin meet'/%3E%3CfeTile/%3E%3CfeBlend in2='m' mode='screen' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAjCAIAAAAv7XxTAAAAfUlEQVR42r3KrY1CAQDA4M7FAizAAgyAx+PRZ7EnkUgcCofBYM6QIEguIYSfMkKfovlkcUAMm94mfJnwacKHCe8mvJnw34RXE15MeDbhnwlPJjya8GDCvQl3JtyacGPCtQl/Tbgy4Y8JlyZcmHBuwpkJpyacmHBswpHpy9MHNMNr8dM/YmkAAAAASUVORK5CYII=' width='12' preserveAspectRatio='xMinYMax meet'/%3E%3CfeTile/%3E%3CfeOffset dy='3'/%3E%3CfeBlend in2='m' mode='multiply' result='m'/%3E%3CfeGaussianBlur stdDeviation='2' result='m'/%3E%3CfeGaussianBlur in='SourceGraphic' stdDeviation='1.5' result='s'/%3E%3CfeDisplacementMap in='s' in2='m' scale='30.2' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0' result='r'/%3E%3CfeDisplacementMap in='s' in2='m' scale='36.0' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0' result='g'/%3E%3CfeDisplacementMap in='s' in2='m' scale='41.8' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0' result='b'/%3E%3CfeBlend in='r' in2='g' mode='screen'/%3E%3CfeBlend in2='b' mode='screen'/%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3CfeColorMatrix values='1.314 -0.258 -0.026 0 0 -0.077 1.133 -0.026 0 0 -0.077 -0.258 1.365 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#l");
+        --obs-float-filter: blur(1.5px) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='l' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR42hXMwaYEIAAAwP3ciIgOERHRISKW/dz3psNc5/P7ff6+XA6bxWTQaVQKmUQk8Pl9BVwOm8Vk0GlUCplEJHxfcAVcDpvFZNBpVAqZRCTcFxwBl8NmMRl0GpVCJhEJ5wVbwOWwWUwGnUalkElEwn7BEnA5bBaTQadRKWQSkbBeMAVcDpvFZNBpVAqZRCTMFwwBl8NmMRl0GpVCJhEJ4wVdwOWwWUwGnUalkElEQn9BE3A5bBaTQadRKWQSkdBeUAVcDpvFZNBpVAqZRCTUFxQBl8NmMRl0GpVCJhEJ5QVZwOWwWUwGnUalkElEQn5BEnA5bBaTQadRKWQSkZBeEAVcDpvFZNBpVAqZRCTEFwQBl8NmMRl0GpVCJhEJ/APOM/4QnY8/VQAAAABJRU5ErkJggg==' preserveAspectRatio='none' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAABCAYAAAC/iqxnAAAAVElEQVR42hXDqw2DUAAAwMcnhIQEQYKpwdTgUDgkEonFovEVdfUdoAuwAAt0LjguuXC+w9/D3Z9fP77cXF2cnRwd7O1sfdr4sLaytDA3MzUxNjLcL0pjN9plMW1SAAAAAElFTkSuQmCC' width='32' preserveAspectRatio='none' result='l'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAgCAYAAADT5RIaAAAAWklEQVR42h3Eqw2DUAAAwMcnpEkTBAkGU4OpQ9VVViKxWDQegatnABZggS7AXNDjxIX5CHv499OmVYu+mjRqUK9OrT5666VGT9V6qFKpQrnuuilTqkSxIoWrE98xN9r9488pAAAAAElFTkSuQmCC' height='32' preserveAspectRatio='none' result='t'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAMCAYAAADoIwS6AAAAYklEQVR42u3OLRJAUBiG0c/PGDNmBDOKoijaTZooiqoq64KmW4AN2IAN3H15gmIPbzj9mO1mnwAhIsRIkCJDjgIlKtRo0MKhQ48BIybMWLBiw4ETF2488D/KKKOMMsooY/4FdqBNcHIzw+AAAAAASUVORK5CYII=' height='12' preserveAspectRatio='xMaxYMin meet'/%3E%3CfeTile/%3E%3CfeOffset dx='3' result='r'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAjCAYAAACgj+sEAAAAhUlEQVR42s3Lqw2DABRA0ccnhIQE0QRTg6nBVdUhkchaLBpfUVffAVigC7BA9yJ3hItCHHniHRFGHAmJQUgNQmYQcoNQGITSIFQGoTYIF4PQGISrQWgNws0gdAbhbhAeBqE3CINBGA3C0yBMBmE2CItBeBmEj0H4GoTVIPwMwmYQ/sYJww693U1wwhVlIQAAAABJRU5ErkJggg==' width='12' preserveAspectRatio='xMinYMax meet'/%3E%3CfeTile/%3E%3CfeOffset dy='3' result='b'/%3E%3CfeMerge result='m'%3E%3CfeMergeNode in='m'/%3E%3CfeMergeNode in='l'/%3E%3CfeMergeNode in='r'/%3E%3CfeMergeNode in='t'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3CfeDisplacementMap in='SourceGraphic' in2='m' scale='30.2' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 .5 0 0 0 0 0 0 0 0 0 0 0 1 0' result='r'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='m' scale='41.8' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 .5 0 0 0 0 0 1 0 0 0 0 0 1 0' result='b'/%3E%3CfeComposite in='r' in2='b' operator='arithmetic' k2='1' k3='1'/%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3CfeColorMatrix values='1.314 -0.258 -0.026 0 0 -0.077 1.133 -0.026 0 0 -0.077 -0.258 1.365 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#l");
         --obs-list-filter: var(--obs-float-filter);
       }
     }
@@ -112,7 +112,19 @@
     --mat-focus-indicator-border-color: rgb(255 255 255 / 0.45);
   }
 
-  body.dark-theme :is(p, span, li, a, h1, h2, h3, h4, td, th, code, pre, blockquote)::selection {
+  body.dark-theme p::selection,
+  body.dark-theme span::selection,
+  body.dark-theme li::selection,
+  body.dark-theme a::selection,
+  body.dark-theme h1::selection,
+  body.dark-theme h2::selection,
+  body.dark-theme h3::selection,
+  body.dark-theme h4::selection,
+  body.dark-theme td::selection,
+  body.dark-theme th::selection,
+  body.dark-theme code::selection,
+  body.dark-theme pre::selection,
+  body.dark-theme blockquote::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -127,7 +139,9 @@
     border-radius: 16px !important;
   }
 
-  body.dark-theme mat-card.project-button-card :is(a.primary-action-button, .mat-ripple, .mat-mdc-card-content) {
+  body.dark-theme mat-card.project-button-card a.primary-action-button,
+  body.dark-theme mat-card.project-button-card .mat-ripple:not(_),
+  body.dark-theme mat-card.project-button-card .mat-mdc-card-content:not(_) {
     border-radius: inherit !important;
   }
 
@@ -147,36 +161,31 @@
   }
 
   /* Buttons: 10px corners. Icon buttons stay round. */
-  body.dark-theme :is(
-    button.mat-mdc-button,
-    button.mdc-button--unelevated,
-    button.mat-mdc-outlined-button,
-    button.mat-mdc-unelevated-button,
-    button.mat-tonal-button,
-    button.mat-mdc-tonal-button,
-    .follow-up-chip,
-    nb-button:is(.create-notebook-button, .extendable-button, .add-source-button, .add-note-button, .corpus-select, .see-all-button, .pin-button, .project-section-dropdown-button, .nb-button-type-accent, .nb-button-type-on-surface)
-  ),
-  body.dark-theme :is(
-    button.mat-mdc-button,
-    button.mdc-button--unelevated,
-    button.mat-mdc-outlined-button,
-    button.mat-mdc-unelevated-button,
-    button.mat-tonal-button,
-    button.mat-mdc-tonal-button,
-    .follow-up-chip
-  ) :is(.mat-mdc-button-persistent-ripple, .mat-focus-indicator) {
+  body.dark-theme button.mat-mdc-button,
+  body.dark-theme button.mdc-button--unelevated,
+  body.dark-theme button.mat-mdc-outlined-button,
+  body.dark-theme button.mat-mdc-unelevated-button,
+  body.dark-theme button.mat-tonal-button,
+  body.dark-theme button.mat-mdc-tonal-button,
+  body.dark-theme .follow-up-chip:not(_),
+  body.dark-theme nb-button:is(.create-notebook-button, .extendable-button, .add-source-button, .add-note-button, .corpus-select, .see-all-button, .pin-button, .project-section-dropdown-button, .nb-button-type-accent, .nb-button-type-on-surface),
+  body.dark-theme :is(button.mat-mdc-button, button.mdc-button--unelevated, button.mat-mdc-outlined-button, button.mat-mdc-unelevated-button, button.mat-tonal-button, button.mat-mdc-tonal-button, .follow-up-chip) .mat-mdc-button-persistent-ripple,
+  body.dark-theme :is(button.mat-mdc-button, button.mdc-button--unelevated, button.mat-mdc-outlined-button, button.mat-mdc-unelevated-button, button.mat-tonal-button, button.mat-mdc-tonal-button, .follow-up-chip) .mat-focus-indicator {
     border-radius: 10px !important;
   }
 
   /* Tonal & follow-up chips: subtle dark glass instead of 9999px matte fills. */
-  body.dark-theme :is(button.mat-tonal-button, button.mat-mdc-tonal-button, button.follow-up-chip) {
+  body.dark-theme button.mat-tonal-button,
+  body.dark-theme button.mat-mdc-tonal-button,
+  body.dark-theme button.follow-up-chip {
     background-color: rgb(255 255 255 / 0.05) !important;
     background-image: var(--oled-sheen);
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.dark-theme :is(button.mat-tonal-button, button.mat-mdc-tonal-button, button.follow-up-chip):not(:disabled):hover {
+  body.dark-theme button.mat-tonal-button:not(:disabled):hover,
+  body.dark-theme button.mat-mdc-tonal-button:not(:disabled):hover,
+  body.dark-theme button.follow-up-chip:not(:disabled):hover {
     background-color: rgb(255 255 255 / 0.09) !important;
   }
 
@@ -194,7 +203,7 @@
   }
 
   /* Workspace panels, composer, user bubbles, research cards, and Studio tiles. */
-  body.dark-theme :is(section.source-panel, section.studio-panel) {
+  body.dark-theme section.source-panel, body.dark-theme section.studio-panel {
     border-radius: 16px !important;
     background-color: #080808 !important;
     background-image: var(--oled-sheen);
@@ -202,7 +211,7 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.dark-theme :is(.panel-header, .creator-logo) {
+  body.dark-theme .panel-header, body.dark-theme .creator-logo {
     border-color: rgb(255 255 255 / 0.07) !important;
   }
 
@@ -239,14 +248,18 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.dark-theme :is(source-discovery-query-box .container, .source-discovery-completed-container) {
+  body.dark-theme .source-discovery-completed-container:not(_),
+  body.dark-theme :is(source-discovery-query-box .container) {
     border-radius: 14px !important;
     background-color: #0a0a0a !important;
     background-image: var(--oled-sheen);
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.dark-theme :is(.source-info, .artifact-callout, .artifact-item-button, .create-artifact-button-container) {
+  body.dark-theme .source-info,
+  body.dark-theme .artifact-callout,
+  body.dark-theme .artifact-item-button,
+  body.dark-theme .create-artifact-button-container {
     border-radius: 12px !important;
   }
 
@@ -256,13 +269,14 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.dark-theme :is(.create-artifact-button-container, .artifact-item-button) {
+  body.dark-theme .create-artifact-button-container, body.dark-theme .artifact-item-button {
     background-color: rgb(255 255 255 / 0.03) !important;
     background-image: var(--oled-sheen);
     box-shadow: var(--oled-rim) !important;
   }
 
-  body.dark-theme :is(.create-artifact-button-container, .artifact-item-button):hover {
+  body.dark-theme .create-artifact-button-container:hover,
+  body.dark-theme .artifact-item-button:hover {
     background-color: rgb(255 255 255 / 0.06) !important;
   }
 
@@ -295,7 +309,8 @@
   }
 
   /* Dialogs ("Add sources", etc.): blurred obsidian glass instead of 28px matte shell. */
-  body.dark-theme .cdk-overlay-pane :is(.mat-mdc-dialog-surface, .mdc-dialog__surface) {
+  body.dark-theme .cdk-overlay-pane .mat-mdc-dialog-surface,
+  body.dark-theme .cdk-overlay-pane .mdc-dialog__surface {
     border-radius: 16px !important;
     background-color: var(--obs-float-tint) !important;
     background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px);
@@ -309,7 +324,8 @@
     text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
-  body.dark-theme .cdk-overlay-pane :is(.mat-mdc-dialog-surface, .mdc-dialog__surface) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), textarea) {
+  body.dark-theme .cdk-overlay-pane :is(.mat-mdc-dialog-surface, .mdc-dialog__surface) input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  body.dark-theme .cdk-overlay-pane :is(.mat-mdc-dialog-surface, .mdc-dialog__surface) textarea:not(._):not(._):not(._) {
     min-height: 40px !important;
     padding: 8px 12px !important;
     border-radius: 10px !important;
@@ -382,7 +398,10 @@
     box-shadow: var(--oled-rim);
   }
 
-  body.dark-theme nb-segmented-button-row :is(.nb-segmented-button-row-slider, button, .mat-mdc-button-persistent-ripple, .mat-focus-indicator) {
+  body.dark-theme nb-segmented-button-row .nb-segmented-button-row-slider,
+  body.dark-theme nb-segmented-button-row .mat-mdc-button-persistent-ripple,
+  body.dark-theme nb-segmented-button-row .mat-focus-indicator,
+  body.dark-theme nb-segmented-button-row :is(button, .nb-segmented-button-row-slider) {
     border-radius: 8px !important;
   }
 

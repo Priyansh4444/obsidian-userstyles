@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.23
+@version      1.1.24
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"Frosted obsidian*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -28,7 +28,7 @@
       body {
         --obs-float-tint: rgb(0 0 0 / 0.55);
         --obs-list-tint: rgb(0 0 0 / 0.6);
-        --obs-float-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='l' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABjUlEQVR42g3LQQZAMQxAwXfcUELoooRQShahlNLr/j/74T3u4zz2ox75WI/5iIc/xqM/7KGP9pAH73Iv57IvdcnLusxLXPwyLv1iF720i9w/HO7hHPahDnlYh3mIgx/GoR/soId2kPOHzd2czd7UJjdrMzex8c3Y9I1tdNM2sv9Q3OIUu6gii1XMIgovRtELK7RohdQfkpucZCeVZLKSmUTiyUh6YokmLZH8w+IuzmIvapGLtZiLWPhiLPrCFrpoC1l/mNzJmexJTXKyJnMSE5+MSZ/YRCdtIvMPwQ1OsIMKMljBDCLwYAQ9sECDFkj8wbnOcbZTTjrLmU447gynO+ao0xzxPwzu4Az2oAY5WIM5iIEPxqAPbKCDNpDxh87tnM7uVCc7qzM70fHO6PSOdbTTOtL/YFzjGNsoI41lTCMMN4bRDTPUaIbYH5SrHGUrpaSylKmE4spQumKKKk0R/UPjNk5jN6qRjdWYjWh4YzR6wxraaA1pfxCucIQtlJDCEqYQggtD6IIJKjRBhA+3/P8B5WxJaQAAAABJRU5ErkJggg==' preserveAspectRatio='none' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAMCAIAAACMdijuAAAAWklEQVR42u3NoQ2DABAAwIMSQtKkogkGg6nBoeqQSCS2Fo3H4xmABbpAF2CvKjQL/C1wDn582dlYWZiZ+DAy0NPxpqXhRU1FyZMHdwpyMm6kJE4RRBBBBNfBH1VXX60YnFgqAAAAAElFTkSuQmCC' height='12' preserveAspectRatio='xMinYMin meet'/%3E%3CfeTile/%3E%3CfeBlend in2='m' mode='screen' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAMCAIAAABnQZPtAAAAX0lEQVR42u3NoQ2DUABAQebqAizQBRgAj69HY7FIJBKHwtVgajBNKpqQENLCkaAYAfFfnr/I0cbKnx8LMxNfPrwZeTHwpKejpaGmoqQg50FGSsKdmNvpKEhBClKQLiHtqERr8YTfvScAAAAASUVORK5CYII=' height='12' preserveAspectRatio='xMaxYMin meet'/%3E%3CfeTile/%3E%3CfeOffset dx='3'/%3E%3CfeBlend in2='m' mode='multiply' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAgCAIAAACpeQ79AAAAZ0lEQVR42q3CLQ5GAACA4dfPzGYTbIqifEWTNFEUVVXWdd0BXOC7gAu4lyN4g2cP3LznEvmLnCKHyC6yiawii8gsMomMIoNIL9KJtCKNyE+kFqlESpFCJBfJRFKRRCQWiURCkUD8zAMYhV+tHaTBggAAAABJRU5ErkJggg==' width='12' preserveAspectRatio='xMinYMin meet'/%3E%3CfeTile/%3E%3CfeBlend in2='m' mode='screen' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAjCAIAAAAv7XxTAAAAfUlEQVR42r3KrY1CAQDA4M7FAizAAgyAx+PRZ7EnkUgcCofBYM6QIEguIYSfMkKfovlkcUAMm94mfJnwacKHCe8mvJnw34RXE15MeDbhnwlPJjya8GDCvQl3JtyacGPCtQl/Tbgy4Y8JlyZcmHBuwpkJpyacmHBswpHpy9MHNMNr8dM/YmkAAAAASUVORK5CYII=' width='12' preserveAspectRatio='xMinYMax meet'/%3E%3CfeTile/%3E%3CfeOffset dy='3'/%3E%3CfeBlend in2='m' mode='multiply' result='m'/%3E%3CfeGaussianBlur stdDeviation='2' result='m'/%3E%3CfeGaussianBlur in='SourceGraphic' stdDeviation='1.5' result='s'/%3E%3CfeDisplacementMap in='s' in2='m' scale='30.2' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0' result='r'/%3E%3CfeDisplacementMap in='s' in2='m' scale='36.0' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0' result='g'/%3E%3CfeDisplacementMap in='s' in2='m' scale='41.8' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0' result='b'/%3E%3CfeBlend in='r' in2='g' mode='screen'/%3E%3CfeBlend in2='b' mode='screen'/%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3CfeColorMatrix values='1.314 -0.258 -0.026 0 0 -0.077 1.133 -0.026 0 0 -0.077 -0.258 1.365 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#l");
+        --obs-float-filter: blur(1.5px) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='l' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIUlEQVR42hXMwaYEIAAAwP3ciIgOERHRISKW/dz3psNc5/P7ff6+XA6bxWTQaVQKmUQk8Pl9BVwOm8Vk0GlUCplEJHxfcAVcDpvFZNBpVAqZRCTcFxwBl8NmMRl0GpVCJhEJ5wVbwOWwWUwGnUalkElEwn7BEnA5bBaTQadRKWQSkbBeMAVcDpvFZNBpVAqZRCTMFwwBl8NmMRl0GpVCJhEJ4wVdwOWwWUwGnUalkElEQn9BE3A5bBaTQadRKWQSkdBeUAVcDpvFZNBpVAqZRCTUFxQBl8NmMRl0GpVCJhEJ5QVZwOWwWUwGnUalkElEQn5BEnA5bBaTQadRKWQSkZBeEAVcDpvFZNBpVAqZRCTEFwQBl8NmMRl0GpVCJhEJ/APOM/4QnY8/VQAAAABJRU5ErkJggg==' preserveAspectRatio='none' result='m'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAABCAYAAAC/iqxnAAAAVElEQVR42hXDqw2DUAAAwMcnhIQEQYKpwdTgUDgkEonFovEVdfUdoAuwAAt0LjguuXC+w9/D3Z9fP77cXF2cnRwd7O1sfdr4sLaytDA3MzUxNjLcL0pjN9plMW1SAAAAAElFTkSuQmCC' width='32' preserveAspectRatio='none' result='l'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAgCAYAAADT5RIaAAAAWklEQVR42h3Eqw2DUAAAwMcnpEkTBAkGU4OpQ9VVViKxWDQegatnABZggS7AXNDjxIX5CHv499OmVYu+mjRqUK9OrT5666VGT9V6qFKpQrnuuilTqkSxIoWrE98xN9r9488pAAAAAElFTkSuQmCC' height='32' preserveAspectRatio='none' result='t'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAMCAYAAADoIwS6AAAAYklEQVR42u3OLRJAUBiG0c/PGDNmBDOKoijaTZooiqoq64KmW4AN2IAN3H15gmIPbzj9mO1mnwAhIsRIkCJDjgIlKtRo0MKhQ48BIybMWLBiw4ETF2488D/KKKOMMsooY/4FdqBNcHIzw+AAAAAASUVORK5CYII=' height='12' preserveAspectRatio='xMaxYMin meet'/%3E%3CfeTile/%3E%3CfeOffset dx='3' result='r'/%3E%3CfeImage href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAjCAYAAACgj+sEAAAAhUlEQVR42s3Lqw2DABRA0ccnhIQE0QRTg6nBVdUhkchaLBpfUVffAVigC7BA9yJ3hItCHHniHRFGHAmJQUgNQmYQcoNQGITSIFQGoTYIF4PQGISrQWgNws0gdAbhbhAeBqE3CINBGA3C0yBMBmE2CItBeBmEj0H4GoTVIPwMwmYQ/sYJww693U1wwhVlIQAAAABJRU5ErkJggg==' width='12' preserveAspectRatio='xMinYMax meet'/%3E%3CfeTile/%3E%3CfeOffset dy='3' result='b'/%3E%3CfeMerge result='m'%3E%3CfeMergeNode in='m'/%3E%3CfeMergeNode in='l'/%3E%3CfeMergeNode in='r'/%3E%3CfeMergeNode in='t'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3CfeDisplacementMap in='SourceGraphic' in2='m' scale='30.2' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='1 0 0 0 0 0 .5 0 0 0 0 0 0 0 0 0 0 0 1 0' result='r'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='m' scale='41.8' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 .5 0 0 0 0 0 1 0 0 0 0 0 1 0' result='b'/%3E%3CfeComposite in='r' in2='b' operator='arithmetic' k2='1' k3='1'/%3E%3CfeGaussianBlur stdDeviation='0.6'/%3E%3CfeColorMatrix values='1.314 -0.258 -0.026 0 0 -0.077 1.133 -0.026 0 0 -0.077 -0.258 1.365 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#l");
         --obs-list-filter: var(--obs-float-filter);
       }
     }
@@ -111,7 +111,10 @@
   }
 
   html[dark]:root,
-  html[dark] :is(ytd-app, #background.ytd-masthead, #contentContainer.tp-yt-app-drawer, #guide-content.ytd-app, ytd-mini-guide-renderer, yt-live-chat-renderer) {
+  html[dark] #background.ytd-masthead,
+  html[dark] #contentContainer.tp-yt-app-drawer,
+  html[dark] #guide-content.ytd-app,
+  html[dark] :is(ytd-app, ytd-mini-guide-renderer, yt-live-chat-renderer, #background.ytd-masthead) {
     background-color: #000 !important;
   }
 
@@ -119,7 +122,16 @@
     --app-drawer-content-container-background-color: #000;
   }
 
-  html[dark] :is(yt-formatted-string, span, p, a, h1, h2, h3, li, code, pre)::selection {
+  html[dark] yt-formatted-string::selection,
+  html[dark] span::selection,
+  html[dark] p::selection,
+  html[dark] a::selection,
+  html[dark] h1::selection,
+  html[dark] h2::selection,
+  html[dark] h3::selection,
+  html[dark] li::selection,
+  html[dark] code::selection,
+  html[dark] pre::selection {
     background-color: rgb(255 255 255 / 0.22);
   }
 
@@ -227,7 +239,8 @@
   }
 
   /* Narrow windows swap "Ask YouTube" for an icon-only search button drawn dark-on-white; flattened, it vanished. */
-  html[dark] .ytSearchboxComponentActions :is(.ytSpecButtonShapeNextHost, .yt-spec-button-shape-next) {
+  html[dark] .ytSearchboxComponentActions .ytSpecButtonShapeNextHost,
+  html[dark] .ytSearchboxComponentActions .yt-spec-button-shape-next {
     color: #eaeaea !important;
   }
 
@@ -245,18 +258,31 @@
   }
 
   /* Buttons inside the search field stay flat with concentric 8px corners and single calm hover (never stacked touch-feedback). */
-  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .yt-spec-button-shape-next,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .ytSpecButtonShapeNextHost,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next) {
     border-radius: 8px !important;
     background-color: transparent !important;
     background-image: none !important;
     box-shadow: none !important;
   }
 
-  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect) {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) .ytSpecTouchFeedbackShapeFill,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) .ytSpecTouchFeedbackShapeStroke,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) .yt-spec-touch-feedback-shape__fill,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) .yt-spec-touch-feedback-shape__stroke,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions, #voice-search-button) .yt-spec-touch-feedback-shape__hover-effect {
     opacity: 0 !important;
   }
 
-  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .ytSpecTouchFeedbackShapeFill,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .ytSpecTouchFeedbackShapeStroke,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .yt-spec-touch-feedback-shape__fill,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .yt-spec-touch-feedback-shape__stroke,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .yt-spec-touch-feedback-shape__hover-effect,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeFill) {
     border-radius: 8px !important;
   }
 
@@ -269,7 +295,9 @@
     display: none !important;
   }
 
-  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost):hover {
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .yt-spec-button-shape-next:hover,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) .ytSpecButtonShapeNextHost:hover,
+  html[dark] :is(.ytSearchboxComponentInputBox.ytSearchboxComponentInputBox, .ytSearchboxComponentActions.ytSearchboxComponentActions) :is(button, .yt-spec-button-shape-next):hover {
     background-color: rgb(255 255 255 / 0.055) !important;
   }
 
@@ -289,11 +317,17 @@
     border-radius: 12px !important;
   }
 
-  html[dark] #voice-search-button :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, yt-touch-feedback-shape) {
+  html[dark] #voice-search-button .yt-spec-button-shape-next,
+  html[dark] #voice-search-button .ytSpecButtonShapeNextHost,
+  html[dark] #voice-search-button .ytSpecTouchFeedbackShapeFill,
+  html[dark] #voice-search-button .ytSpecTouchFeedbackShapeStroke,
+  html[dark] #voice-search-button :is(button, yt-touch-feedback-shape, .yt-spec-button-shape-next) {
     border-radius: 12px !important;
   }
 
-  html[dark] #voice-search-button :is(button, .yt-spec-button-shape-next, .ytSpecButtonShapeNextHost) {
+  html[dark] #voice-search-button .yt-spec-button-shape-next,
+  html[dark] #voice-search-button .ytSpecButtonShapeNextHost,
+  html[dark] #voice-search-button :is(button, .yt-spec-button-shape-next) {
     width: 40px !important;
     height: 40px !important;
     background-color: var(--obs-surface) !important;
@@ -302,36 +336,74 @@
   }
 
   /* Text buttons: 10px corners. Icon buttons and avatars stay round. */
-  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)),
-  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] .yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button),
+  html[dark] .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton),
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) .ytSpecTouchFeedbackShapeFill,
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) .ytSpecTouchFeedbackShapeStroke,
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) .yt-spec-touch-feedback-shape__fill,
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) .yt-spec-touch-feedback-shape__stroke,
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) .yt-spec-touch-feedback-shape__hover-effect,
+  html[dark] :is(.yt-spec-button-shape-next:not(.yt-spec-button-shape-next--icon-button), .ytSpecButtonShapeNextHost:not(.ytSpecButtonShapeNextIconButton)) :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeFill) {
     border-radius: 10px !important;
   }
 
   /* Icon buttons that sit on a surface (Share, Save, More…) square off to match the text buttons
      beside them. Transparent icon buttons (masthead, comments) and Shorts keep their round shape. */
-  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)),
-  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] .yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled),
+  html[dark] .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled),
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) .ytSpecTouchFeedbackShapeFill,
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) .ytSpecTouchFeedbackShapeStroke,
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) .yt-spec-touch-feedback-shape__fill,
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) .yt-spec-touch-feedback-shape__stroke,
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) .yt-spec-touch-feedback-shape__hover-effect,
+  html[dark] :is(.yt-spec-button-shape-next--icon-button:is(.yt-spec-button-shape-next--tonal, .yt-spec-button-shape-next--filled), .ytSpecButtonShapeNextIconButton:is(.ytSpecButtonShapeNextTonal, .ytSpecButtonShapeNextFilled)) :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeFill) {
     border-radius: 10px !important;
   }
 
-  html[dark] ytd-shorts :is(.yt-spec-button-shape-next--icon-button, .ytSpecButtonShapeNextIconButton, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] ytd-shorts .yt-spec-button-shape-next--icon-button,
+  html[dark] ytd-shorts .ytSpecButtonShapeNextIconButton,
+  html[dark] ytd-shorts .ytSpecTouchFeedbackShapeFill,
+  html[dark] ytd-shorts .ytSpecTouchFeedbackShapeStroke,
+  html[dark] ytd-shorts .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] ytd-shorts .yt-spec-touch-feedback-shape__fill,
+  html[dark] ytd-shorts .yt-spec-touch-feedback-shape__stroke,
+  html[dark] ytd-shorts .yt-spec-touch-feedback-shape__hover-effect,
+  html[dark] ytd-shorts :is(yt-touch-feedback-shape, .yt-spec-button-shape-next--icon-button) {
     border-radius: 9999px !important;
   }
 
   /* Segmented pairs (like | dislike): one 10px shape split down the middle. */
-  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart),
-  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] .yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start:not(._),
+  html[dark] .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) .ytSpecTouchFeedbackShapeFill,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) .ytSpecTouchFeedbackShapeStroke,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) .yt-spec-touch-feedback-shape__fill,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) .yt-spec-touch-feedback-shape__stroke,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) .yt-spec-touch-feedback-shape__hover-effect,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-start.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart.ytSpecButtonShapeNextSegmentedStart) :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeFill) {
     border-radius: 10px 0 0 10px !important;
   }
 
-  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd),
-  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) :is(.ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke, .ytSpecTouchFeedbackShapeHoverEffect, .yt-spec-touch-feedback-shape__fill, .yt-spec-touch-feedback-shape__stroke, .yt-spec-touch-feedback-shape__hover-effect, yt-touch-feedback-shape) {
+  html[dark] .yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end:not(._),
+  html[dark] .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) .ytSpecTouchFeedbackShapeFill,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) .ytSpecTouchFeedbackShapeStroke,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) .ytSpecTouchFeedbackShapeHoverEffect,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) .yt-spec-touch-feedback-shape__fill,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) .yt-spec-touch-feedback-shape__stroke,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) .yt-spec-touch-feedback-shape__hover-effect,
+  html[dark] :is(.yt-spec-button-shape-next.yt-spec-button-shape-next--segmented-end.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextHost.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd.ytSpecButtonShapeNextSegmentedEnd) :is(yt-touch-feedback-shape, .ytSpecTouchFeedbackShapeFill) {
     border-radius: 0 10px 10px 0 !important;
   }
 
   /* Segmented light-shape overlay and SmartImations wrapper sit outside the two buttons,
      so they keep YouTube's 20px/18px pill radii unless overridden to 10px here. */
-  html[dark] :is(.ytSegmentedLikeDislikeButtonViewModelLightShape, .yt-segmented-like-dislike-button-view-model__light-shape, segmented-like-dislike-button-view-model yt-light-shape, ytd-segmented-like-dislike-button-renderer yt-light-shape) {
+  html[dark] .ytSegmentedLikeDislikeButtonViewModelLightShape,
+  html[dark] .yt-segmented-like-dislike-button-view-model__light-shape,
+  html[dark] :is(segmented-like-dislike-button-view-model yt-light-shape, ytd-segmented-like-dislike-button-renderer yt-light-shape, .ytSegmentedLikeDislikeButtonViewModelLightShape) {
     border-radius: 10px !important;
   }
 
@@ -344,21 +416,26 @@
   }
 
   /* The pair shares one rim: drop the inner edges so the split is just YouTube's divider. */
-  html[dark] :is(.yt-spec-button-shape-next--segmented-start, .ytSpecButtonShapeNextSegmentedStart):is(.yt-spec-button-shape-next--tonal, .ytSpecButtonShapeNextTonal) {
+  html[dark] .yt-spec-button-shape-next--segmented-start:is(.yt-spec-button-shape-next--tonal, .ytSpecButtonShapeNextTonal),
+  html[dark] .ytSpecButtonShapeNextSegmentedStart:is(.yt-spec-button-shape-next--tonal, .ytSpecButtonShapeNextTonal) {
     box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.10), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
   }
 
-  html[dark] :is(.yt-spec-button-shape-next--segmented-end, .ytSpecButtonShapeNextSegmentedEnd):is(.yt-spec-button-shape-next--tonal, .ytSpecButtonShapeNextTonal) {
+  html[dark] .yt-spec-button-shape-next--segmented-end:is(.yt-spec-button-shape-next--tonal, .ytSpecButtonShapeNextTonal),
+  html[dark] .ytSpecButtonShapeNextSegmentedEnd:is(.yt-spec-button-shape-next--tonal, .ytSpecButtonShapeNextTonal) {
     box-shadow: inset -1px 0 0 rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.10), inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
   }
 
-  html[dark] :is(.yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono, .ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono) {
+  html[dark] .yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono,
+  html[dark] .ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono {
     background-color: var(--obs-surface) !important;
     background-image: none !important;
     box-shadow: var(--oled-rim);
   }
 
-  html[dark] :is(.yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono, .ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono):hover,
+  html[dark] .yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono:hover,
+  html[dark] .ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono:hover,
+  html[dark] #voice-search-button .ytSpecButtonShapeNextHost:hover,
   html[dark] #voice-search-button :is(button, .ytSpecButtonShapeNextHost):hover {
     background-color: var(--obs-surface-hover) !important;
   }
@@ -386,12 +463,12 @@
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06);
   }
 
-  html[dark] :is(#guide-inner-content, ytd-guide-renderer #sections) {
+  html[dark] #guide-inner-content:not(_), html[dark] :is(ytd-guide-renderer #sections) {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
   }
 
-  html[dark] :is(#guide-inner-content, ytd-guide-renderer #sections):hover {
+  html[dark] #guide-inner-content:not(_):hover, html[dark] :is(ytd-guide-renderer #sections):hover {
     scrollbar-color: rgb(255 255 255 / 0.12) transparent;
   }
 
@@ -419,7 +496,11 @@
   }
 
   /* Menus: glass on 4px grid (12px outer = 4px padding + 8px item corners). */
-  html[dark] tp-yt-iron-dropdown :is(ytd-menu-popup-renderer, ytd-multi-page-menu-renderer, yt-sheet-view-model, yt-contextual-sheet-layout, tp-yt-paper-listbox.yt-dropdown-menu) {
+  html[dark] tp-yt-iron-dropdown ytd-menu-popup-renderer:not(._),
+  html[dark] tp-yt-iron-dropdown ytd-multi-page-menu-renderer:not(._),
+  html[dark] tp-yt-iron-dropdown yt-sheet-view-model:not(._),
+  html[dark] tp-yt-iron-dropdown yt-contextual-sheet-layout:not(._),
+  html[dark] tp-yt-iron-dropdown tp-yt-paper-listbox.yt-dropdown-menu {
     border-radius: 12px !important;
     background-color: var(--obs-float-tint) !important;
     background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px);
@@ -446,23 +527,34 @@
   }
 
   /* Keep preview/cinematic wrappers clipped and rounded so no #000 corner peeks out on hovered cards. */
-  html[dark] :is(.ytThumbnailViewModelCinematic, ytd-playlist-custom-thumbnail-renderer[watch-feed-thumbnail]) {
+  html[dark] .ytThumbnailViewModelCinematic:not(_),
+  html[dark] ytd-playlist-custom-thumbnail-renderer[watch-feed-thumbnail] {
     background-color: transparent !important;
     border-radius: 12px !important;
     overflow: hidden !important;
   }
 
-  html[dark] :is(.ytdVideoPreviewMediaContainer, a.ytdVideoPreviewMediaContainerLink, .ytdVideoPreviewPlayerContainerWrapper, #inline-preview-player.html5-video-player, #video-preview-container.ytd-video-preview, ytd-thumbnail #thumbnail.ytd-thumbnail, ytd-playlist-thumbnail #thumbnail.ytd-playlist-thumbnail, .ytCollectionsStackCollectionStack1, .ytdShortsCarouselThumbnail, .reel-video-in-sequence-thumbnail.ytd-shorts) {
+  html[dark] .ytdVideoPreviewMediaContainer:not(#_):not(_),
+  html[dark] a.ytdVideoPreviewMediaContainerLink:not(#_),
+  html[dark] .ytdVideoPreviewPlayerContainerWrapper:not(#_):not(_),
+  html[dark] #inline-preview-player.html5-video-player:not(_),
+  html[dark] #video-preview-container.ytd-video-preview:not(_),
+  html[dark] .ytCollectionsStackCollectionStack1:not(#_):not(_),
+  html[dark] .ytdShortsCarouselThumbnail:not(#_):not(_),
+  html[dark] :is(ytd-thumbnail #thumbnail.ytd-thumbnail, ytd-playlist-thumbnail #thumbnail.ytd-playlist-thumbnail, .reel-video-in-sequence-thumbnail.ytd-shorts) {
     border-radius: 12px !important;
     overflow: hidden !important;
   }
 
-  html[dark] :is(ytm-shorts-lockup-view-model, ytd-compact-video-renderer, #related yt-lockup-view-model) :is(ytd-thumbnail #thumbnail.ytd-thumbnail, .ytThumbnailViewModelHost, .ytThumbnailViewModelCinematic) {
+  html[dark] :is(ytm-shorts-lockup-view-model, ytd-compact-video-renderer, #related yt-lockup-view-model) .ytThumbnailViewModelHost:not(#_):not(_),
+  html[dark] :is(ytm-shorts-lockup-view-model, ytd-compact-video-renderer, #related yt-lockup-view-model) .ytThumbnailViewModelCinematic:not(#_):not(_),
+  html[dark] :is(ytm-shorts-lockup-view-model, ytd-compact-video-renderer, #related yt-lockup-view-model) :is(ytd-thumbnail #thumbnail.ytd-thumbnail) {
     border-radius: 8px !important;
   }
 
   /* Live & secondary inputs match the desktop search bar. */
-  html[dark] :is(.ytAiSearchInputViewModelForm, .input-container.ytd-transcript-search-box-renderer) {
+  html[dark] .ytAiSearchInputViewModelForm:not(._),
+  html[dark] .input-container.ytd-transcript-search-box-renderer {
     border-radius: 12px !important;
     background-color: var(--obs-surface) !important;
     box-shadow: var(--oled-rim) !important;
@@ -507,16 +599,23 @@
     opacity: 0 !important;
   }
 
-  html[dark] tp-yt-iron-dropdown :is(yt-list-view-model, yt-contextual-sheet-layout > yt-list-view-model) {
+  html[dark] tp-yt-iron-dropdown yt-list-view-model:not(_),
+  html[dark] tp-yt-iron-dropdown :is(yt-contextual-sheet-layout > yt-list-view-model) {
     padding: 4px !important;
   }
 
-  html[dark] tp-yt-iron-dropdown :is(tp-yt-paper-item, yt-list-item-view-model, ytd-menu-service-item-renderer, ytd-compact-link-renderer) {
+  html[dark] tp-yt-iron-dropdown tp-yt-paper-item,
+  html[dark] tp-yt-iron-dropdown yt-list-item-view-model,
+  html[dark] tp-yt-iron-dropdown ytd-menu-service-item-renderer,
+  html[dark] tp-yt-iron-dropdown ytd-compact-link-renderer {
     border-radius: 8px !important;
     overflow: hidden;
   }
 
-  html[dark] tp-yt-iron-dropdown :is(tp-yt-paper-item, yt-list-item-view-model, ytd-menu-service-item-renderer, ytd-compact-link-renderer):hover {
+  html[dark] tp-yt-iron-dropdown tp-yt-paper-item:hover,
+  html[dark] tp-yt-iron-dropdown yt-list-item-view-model:hover,
+  html[dark] tp-yt-iron-dropdown ytd-menu-service-item-renderer:hover,
+  html[dark] tp-yt-iron-dropdown ytd-compact-link-renderer:hover {
     background-color: rgb(255 255 255 / 0.045) !important;
   }
 
@@ -569,7 +668,8 @@
   }
 
   /* Dialogs (Search filters, Share, Save): blurred obsidian glass instead of #212121. */
-  html[dark] :is(tp-yt-paper-dialog, ytd-modal-with-title-and-button-renderer[modern-modal][modern-modal][modern-modal]) {
+  html[dark] tp-yt-paper-dialog:not(._):not(._):not(._),
+  html[dark] ytd-modal-with-title-and-button-renderer[modern-modal][modern-modal][modern-modal] {
     border-radius: 14px !important;
     background-color: var(--obs-float-tint) !important;
     background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px);
@@ -586,7 +686,8 @@
     text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
-  html[dark] tp-yt-paper-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]), textarea) {
+  html[dark] tp-yt-paper-dialog input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]),
+  html[dark] tp-yt-paper-dialog textarea:not(._):not(._):not(._):not(._) {
     min-height: 40px !important;
     padding: 8px 12px !important;
     border-radius: 10px !important;
@@ -600,7 +701,9 @@
     box-shadow: var(--oled-rim) !important;
   }
 
-  html[dark] :is(#header.ytd-engagement-panel-title-header-renderer, .ytdMiniplayerComponentContent, ytd-miniplayer-info-bar) {
+  html[dark] #header.ytd-engagement-panel-title-header-renderer,
+  html[dark] .ytdMiniplayerComponentContent:not(#_),
+  html[dark] :is(ytd-miniplayer-info-bar, #header.ytd-engagement-panel-title-header-renderer) {
     background-color: #0a0a0a !important;
   }
 
@@ -623,7 +726,9 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.06) !important;
   }
 
+  html[dark] ytd-playlist-panel-renderer #end-actions-in-header .ytSpecButtonShapeNextHost,
   html[dark] ytd-playlist-panel-renderer #end-actions-in-header :is(button, .ytSpecButtonShapeNextHost),
+  html[dark] ytd-playlist-panel-renderer #playlist-actions .ytSpecButtonShapeNextHost,
   html[dark] ytd-playlist-panel-renderer #playlist-actions :is(button, .ytSpecButtonShapeNextHost) {
     border-radius: 8px !important;
     background-color: #141414 !important;
@@ -631,7 +736,9 @@
     box-shadow: var(--oled-rim) !important;
   }
 
+  html[dark] ytd-playlist-panel-renderer #end-actions-in-header .ytSpecButtonShapeNextHost:hover,
   html[dark] ytd-playlist-panel-renderer #end-actions-in-header :is(button, .ytSpecButtonShapeNextHost):hover,
+  html[dark] ytd-playlist-panel-renderer #playlist-actions .ytSpecButtonShapeNextHost:hover,
   html[dark] ytd-playlist-panel-renderer #playlist-actions :is(button, .ytSpecButtonShapeNextHost):hover {
     background-color: #1c1c1c !important;
   }
@@ -665,6 +772,7 @@
     box-shadow: var(--oled-rim), 0 8px 24px rgb(0 0 0 / 0.75);
   }
 
+  html[dark] #skip-navigation.ytd-masthead,
   html[dark] :is(tp-yt-paper-toast.capsule, #skip-navigation.ytd-masthead) {
     border-radius: 12px !important;
   }
@@ -685,11 +793,17 @@
   }
 
   /* Shorts: pure black frame and backdrop without grey cinematic ambient wash. */
-  html[dark] :is(ytd-shorts, #shorts-container, #shorts-inner-container, .reel-video-in-sequence-new, ytd-reel-video-renderer, #reel-overlay-container, #player-container, #shorts-player) {
+  html[dark] #shorts-container,
+  html[dark] #shorts-inner-container,
+  html[dark] #reel-overlay-container,
+  html[dark] #player-container,
+  html[dark] #shorts-player,
+  html[dark] :is(ytd-shorts, .reel-video-in-sequence-new, ytd-reel-video-renderer, #shorts-container) {
     background-color: #000 !important;
   }
 
-  html[dark] :is(#shorts-cinematic-container, ytd-reel-video-renderer #cinematic-container, ytd-shorts #cinematics) {
+  html[dark] #shorts-cinematic-container:not(_),
+  html[dark] :is(ytd-reel-video-renderer #cinematic-container, ytd-shorts #cinematics) {
     display: none !important;
   }
 }

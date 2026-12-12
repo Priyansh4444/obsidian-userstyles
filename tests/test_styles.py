@@ -32,6 +32,15 @@ def read_style(filename: str) -> str:
     return (STYLES_DIR / filename).read_text(encoding="utf-8")
 
 
+def decls(css: str, *selectors: str) -> str:
+    """Declarations of every rule whose selector list ends entries on all of these (however the list is written)."""
+    out = []
+    for prelude, body in re.findall(r"([^{};]+)\{([^{}]*)\}", css):
+        if all(re.search(re.escape(sel) + r"(?::not\([#.]?_\))*\s*(?:,|$)", prelude.rstrip()) for sel in selectors):
+            out.append(body)
+    return "\n".join(out)
+
+
 class StyleParserUnitTests(unittest.TestCase):
     def test_handles_quantifier_braces_in_moz_regexp(self) -> None:
         sample = (
@@ -121,10 +130,9 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Composer fade scrim must only target rich-textarea composers, not full-width-immersive Canvas previews.
         self.assertIn("input-container.input-gradient:has(rich-textarea):not(.full-width-immersive", css)
         # Upload (+) menu must stay opaque without nested-container corner crescent artifacts.
-        self.assertRegex(
-            css,
-            r":is\(gem-menu,\s*\.mat-mdc-menu-panel,\s*\.mat-mdc-select-panel,\s*mat-bottom-sheet-container\)\s*\{[^}]*background-color:\s*var\(--obs-float-tint\)\s*!important;[^}]*backdrop-filter:\s*var\(--obs-float-filter\)",
-        )
+        menu = decls(css, "gem-menu", ".mat-mdc-menu-panel", ".mat-mdc-select-panel", "mat-bottom-sheet-container")
+        self.assertIn("background-color: var(--obs-float-tint) !important;", menu)
+        self.assertIn("backdrop-filter: var(--obs-float-filter)", menu)
         self.assertIn(".container:has(> gem-menu)", css)
         # Collapsed rail must not clip 32px active icons; Images blue ambient glow hidden; prompt toggle pill compact 32x24.
         self.assertIn("bard-sidenav:not(.collapsed) gem-nav-list-item", css)
@@ -162,18 +170,14 @@ class StaticUiRegressionTests(unittest.TestCase):
             css,
             r"tp-yt-paper-listbox\.yt-dropdown-menu\.yt-dropdown-menu\s*\{[^}]*background-color:\s*#090909\s*!important;",
         )
-        self.assertRegex(
-            css,
-            r":is\(#shorts-cinematic-container,\s*ytd-reel-video-renderer #cinematic-container,\s*ytd-shorts #cinematics\)\s*\{[^}]*display:\s*none\s*!important;",
-        )
+        self.assertIn("display: none !important;", decls(css, "#shorts-cinematic-container"))
+        self.assertRegex(css, r"ytd-reel-video-renderer #cinematic-container, ytd-shorts #cinematics\)\s*\{[^}]*display:\s*none\s*!important;")
         # Empty suggestions container must stay hidden so no 8px empty lip peeks below the search field.
         self.assertIn(".ytSearchboxComponentSuggestionsContainer:not(:has(.ytSuggestionComponentSuggestion))", css)
         # Focused unified search bar, thumbnail corner clipping, 3-dot sheet padding, and queue panel obsidian tokens.
         self.assertIn(".ytSearchboxComponentInputWrapperIsFocused", css)
-        self.assertRegex(
-            css,
-            r":is\(\.ytThumbnailViewModelCinematic,\s*ytd-playlist-custom-thumbnail-renderer\[watch-feed-thumbnail\]\)\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*overflow:\s*hidden\s*!important;",
-        )
+        for sel in (".ytThumbnailViewModelCinematic", "ytd-playlist-custom-thumbnail-renderer[watch-feed-thumbnail]"):
+            self.assertRegex(decls(css, sel), r"border-radius:\s*12px\s*!important;[^}]*overflow:\s*hidden\s*!important;")
         self.assertIn("yt-list-view-model", css)
         self.assertIn("--yt-active-playlist-panel-background-color: #101010 !important;", css)
         self.assertRegex(
@@ -189,7 +193,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex(css, r"\.ytSuggestionComponentIcon\s*\{[^}]*margin-right:\s*4px")
         # Narrow windows: query stays one line (no clipped wrap) and the icon-only search button stays light.
         self.assertRegex(css, r"textarea\.ytSearchboxComponentInput\s*\{[^}]*white-space:\s*pre\s*!important")
-        self.assertRegex(css, r"\.ytSearchboxComponentActions :is\(\.ytSpecButtonShapeNextHost, \.yt-spec-button-shape-next\)\s*\{[^}]*color:\s*#eaeaea")
+        self.assertIn("color: #eaeaea", decls(css, ".ytSearchboxComponentActions .ytSpecButtonShapeNextHost", ".ytSearchboxComponentActions .yt-spec-button-shape-next"))
         self.assertRegex(
             css,
             r"\.ytSearchboxComponentActions\s*\{[^}]*padding:\s*4px\s*!important;",
@@ -201,7 +205,7 @@ class StaticUiRegressionTests(unittest.TestCase):
 
     def test_instagram_dialog_textarea_focus_has_no_oval_ring(self) -> None:
         css = read_style("instagram-oled.user.css")
-        self.assertIn('[role="dialog"] :is(button, a, [role="button"], [tabindex]):not(input, textarea):focus-visible', css)
+        self.assertIn("outline", decls(css, '[role="dialog"] [tabindex]:not(input, textarea):focus-visible'))
 
     def test_readme_and_docs_reference_existing_styles_and_assets(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -312,12 +316,12 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Loading glow: every conic sweep is the same white sheen (no blue/red/yellow/green).
         self.assertRegex(css, r":is\(\.woYZkf, \.Cdaq3d\) \.wrqyud:nth-child\(n\),\s*body\[data-dt=\"1\"\] \.HECelc:nth-child\(n\)\s*\{[^}]*conic-gradient\([^}]*rgb\(255 255 255 / 0\.5\)")
         self.assertIn(".SoTdyb:has(> table.nOQsj)", css)
-        self.assertRegex(css, r":is\(\.bKxaof,\s*\.eGAasd,\s*\.cEme7d,\s*\.t1Pcf,\s*\.wVj4w\):not\(\[role=\"menuitem\"\]\)\s*\{[^}]*background:\s*transparent\s*!important;")
+        self.assertIn("background: transparent !important;", decls(css, *(f'{c}:not([role="menuitem"])' for c in (".bKxaof", ".eGAasd", ".cEme7d", ".t1Pcf", ".wVj4w"))))
         # The history menu's Share row reuses .eGAasd; it must not be squeezed into a 32px icon box.
         self.assertNotRegex(css, r":is\(\.bKxaof,\s*\.eGAasd,\s*\.cEme7d,\s*\.t1Pcf,\s*\.wVj4w\)\s*\{")
         self.assertIn("body[data-dt=\"1\"] .KmyaV", css)
-        self.assertIn(":is(.AgWCw, .bXx1Ed", css)
-        self.assertIn(":is(.iIXkZe, .LrrQLb)", css)
+        self.assertTrue(decls(css, ".AgWCw", ".bXx1Ed"))
+        self.assertTrue(decls(css, ".iIXkZe", ".LrrQLb"))
         self.assertIn("mark.b6AQX", css)
         self.assertIn(".LGKDTe.BQmez", css)
         self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', css)
@@ -349,10 +353,8 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn(".J09ahd.TanRXd:has(.Fgl6fe-fmcmS-yrriRe)", cal)
         self.assertIn(".Fgl6fe-fmcmS-BdhkG-ksKsZd", cal)
         self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', cal)
-        self.assertRegex(
-            cal,
-            r":is\(\.GTG3wb,\s*\.KF4T6b,\s*\[data-eventchip\]:not\(\.vEJ0bc\)\)[^\{]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none\s*!important;",
-        )
+        chips = re.search(r"\.GTG3wb[^{}]*\[data-eventchip\]:not\(\.vEJ0bc\)[^{}]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none", cal)
+        self.assertIsNotNone(chips)
 
         gmail = read_style("gmail-oled.user.css")
         self.assertIn("form#aso_search_form_anchor#aso_search_form_anchor", gmail)
@@ -362,10 +364,10 @@ class StaticUiRegressionTests(unittest.TestCase):
         )
         self.assertNotIn("border-radius: 12px 12px 0 0", gmail)
         self.assertNotIn("border-left-color: #fff", gmail)
-        self.assertIn("body.aAU .gssb_c :is(.asor, .gsoi)", gmail)
+        self.assertTrue(decls(gmail, "body.aAU .gssb_c .asor", "body.aAU .gssb_c .gsoi"))
         self.assertIn("body.aAU .gssb_c .gssb_i > td.gssb_a", gmail)
         self.assertIn("body.aAU .gssb_c .gsas_c > table", gmail)
-        self.assertIn(":is(.QlRAxe, .YfAtle, .kMEVYd)", gmail)
+        self.assertTrue(decls(gmail, ".QlRAxe", ".YfAtle", ".kMEVYd"))
         self.assertIn("body.aAU .aDG", gmail)
         self.assertIn(".JLWipf.MxbzUd.Wruybe", gmail)
         self.assertIn(".St7Oof", gmail)
@@ -417,6 +419,15 @@ class StaticPerformanceTests(unittest.TestCase):
 
         for path in sorted((ROOT / "styles").glob("*.user.css")):
             self.assertEqual(apply_lens.apply(path.read_text()), path.read_text(), f"{path.name}: run scripts/apply_lens.py")
+
+    def test_selectors_end_on_something_chromium_can_index(self) -> None:
+        import split_subjects
+
+        self.assertEqual(split_subjects.specificity("td.Ap:not(#x, .y):hover::before"), (1, 2, 2))
+        self.assertEqual(split_subjects.split_selector("x :is(.a, b.c)"), ["x .a:not(_)", "x b.c"])
+        for path in sorted(STYLES_DIR.glob("*.user.css")):
+            css = path.read_text()
+            self.assertEqual(split_subjects.apply(css), css, f"{path.name}: run scripts/split_subjects.py")
 
     def test_lens_map_stays_cheap(self) -> None:
         """Chromium re-sends and redraws a filter's images on every frame: no SVG maps, no large PNGs."""
