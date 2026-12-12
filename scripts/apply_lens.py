@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glass_lens  # noqa: E402
 
 STYLES = Path(__file__).resolve().parent.parent / "styles"
-VAR = ('@var          select obsidian-glass "Glass" {"Frosted obsidian*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", '
+VAR = ('@var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", '
        '"Clear glass": "1", "Ultra clear (experimental)": "1.35"}')
 LENS = glass_lens.css(**glass_lens.ULTRA_MENU)
 # Darker than in T3 Code: web pages put white text and bright thumbnails behind menus, and at 0.55 white text still

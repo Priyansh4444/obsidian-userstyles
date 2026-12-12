@@ -39,13 +39,11 @@ def displacement_map(B, edge, dome):
     return (img(16, 16, lambda x, y: (ramp(x), ramp(y), 0, 1), "preserveAspectRatio='none' result='m'")
             + img(B, 1, lambda x, y: (1, .5, 0, k[x]), f"width='{B}' preserveAspectRatio='none' result='l'")
             + img(1, B, lambda x, y: (.5, 1, 0, k[y]), f"height='{B}' preserveAspectRatio='none' result='t'")
-            + img(B + OVER, TILE, lambda x, y: (0, .5, 0, far(x)), f"height='{TILE}' preserveAspectRatio='xMaxYMin meet'")
-            + f"<feTile/><feOffset dx='{OVER}' result='r'/>"
-            + img(TILE, B + OVER, lambda x, y: (.5, 0, 0, far(y)), f"width='{TILE}' preserveAspectRatio='xMinYMax meet'")
-            + f"<feTile/><feOffset dy='{OVER}' result='b'/>"
+            + img(B + OVER, TILE, lambda x, y: (0, .5, 0, far(x)), f"x='{OVER}' height='{TILE}' preserveAspectRatio='xMaxYMin meet'") + "<feTile result='r'/>"
+            + img(TILE, B + OVER, lambda x, y: (.5, 0, 0, far(y)), f"y='{OVER}' width='{TILE}' preserveAspectRatio='xMinYMax meet'") + "<feTile result='b'/>"
             + "<feMerge result='m'>" + "".join(f"<feMergeNode in='{i}'/>" for i in "mlrtb") + "</feMerge>")
 
-def filt(B, shift, disp, post, edge=.8, dome=.2, sat=1.35, bright=1.03, debug=False):
+def filt(B, shift, disp, edge=.8, dome=.2, sat=1.35, bright=1.03, debug=False):
     s = ("<svg xmlns='http://www.w3.org/2000/svg'><filter id='l' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'>"
          + displacement_map(B, edge, dome))
     if debug: return s + "</filter></svg>"
@@ -53,7 +51,6 @@ def filt(B, shift, disp, post, edge=.8, dome=.2, sat=1.35, bright=1.03, debug=Fa
         s += (f"<feDisplacementMap in='SourceGraphic' in2='m' scale='{2*shift*f:.1f}' xChannelSelector='R' yChannelSelector='G'/>"
               f"<feColorMatrix values='{r} 0 0 0 0 0 .5 0 0 0 0 0 {b} 0 0 0 0 0 1 0' result='{name}'/>")
     s += "<feComposite in='r' in2='b' operator='arithmetic' k2='1' k3='1'/>"
-    if post: s += f"<feGaussianBlur stdDeviation='{post}'/>"     # hides the displacement's nearest-pixel steps
     luma = (.213, .715, .072)          # saturate and brightness in one matrix
     grade = " ".join(" ".join(f"{bright * (l * (1 - sat) + sat * (i == j)):.3f}" for j, l in enumerate(luma)) + " 0 0" for i in range(3))
     return s + f"<feColorMatrix values='{grade} 0 0 0 1 0'/></filter></svg>"
@@ -64,6 +61,7 @@ MENU = dict(B=28, shift=15, disp=.13, pre=2.2, post=.6)
 ULTRA_COMPOSER = dict(B=36, shift=21, disp=.15, pre=.8, post=.6, bright=1.02)
 ULTRA_MENU = dict(B=32, shift=18, disp=.16, pre=1.5, post=.6)
 
-def css(pre, **k):
-    """A backdrop-filter value; pre = softening blur in px."""
-    return f'blur({pre}px) url("data:image/svg+xml,' + Q(filt(**k)) + '#l")'
+def css(pre, post, **k):
+    """A backdrop-filter value. pre = softening blur in px; post = a hairline blur that hides the displacement's
+    nearest-pixel steps. Both are CSS functions because the same blur inside the SVG filter costs more."""
+    return f'blur({pre}px) url("data:image/svg+xml,' + Q(filt(**k)) + f'#l") blur({post}px)'

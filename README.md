@@ -66,7 +66,7 @@ Built for **Gemini**, **NotebookLM / Gemini Notebook**, **ChatGPT**, **YouTube**
 
 | Pick | What it does |
 | :-- | :-- |
-| *Frosted obsidian* (default) | Nearly opaque frosted panels |
+| *OLED black, original* (default) | Near-black panels; the page behind is barely a tint |
 | *T3 Code liquid glass, refracting (Chromium)* | The lens from the *Liquid Glass Ultra* theme: the rim bends what is behind it and splits it into a faint colour fringe, the middle bends gently. Other browsers show *Clear glass* |
 | *Clear glass* | See-through panels that pick up blurred colour from the page |
 | *Ultra clear (experimental)* | Clear glass with less tint and blur |

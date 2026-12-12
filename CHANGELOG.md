@@ -7,6 +7,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## YouTube Obsidian
 
 ### 1.1.24
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
+- Notifications and the account menu stay dark and readable with every *Glass* pick (thumbnails used to show through the
+  text), and their header is part of the panel instead of a grey slab. Audit: `youtube-notifications`.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 10.3 to 6.4 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -56,6 +59,8 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## Google Search Obsidian
 
 ### 1.0.17
+- Search suggestions: the "People also ask" chips are neutral dark instead of slate-blue.
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 8.6 to 3.6 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -99,6 +104,7 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## Gmail Obsidian
 
 ### 1.1.21
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 21.0 to 6.4 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -149,6 +155,7 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## Google Calendar Obsidian
 
 ### 1.0.11
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 0.8 to 0.2 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -181,6 +188,7 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## Gemini Obsidian
 
 ### 1.3.16
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 3.9 to 1.4 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -211,6 +219,7 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## ChatGPT Obsidian
 
 ### 1.1.12
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 4.7 to 2.2 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -236,6 +245,7 @@ Every user-visible change, newest first, per style. Measured invariants for each
 ## Gemini Notebook Obsidian
 
 ### 1.1.8
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 4.0 to 0.6 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
@@ -263,6 +273,7 @@ Older history: `git log`.
 ## Instagram Obsidian
 
 ### 1.1.12
+- Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
   restyle of a 4,200-element test page went from 8.5 to 3.6 ms.
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).

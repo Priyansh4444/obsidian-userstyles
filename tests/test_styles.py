@@ -87,7 +87,7 @@ class StyleSuiteValidationTests(unittest.TestCase):
             if "var(--obs-float-tint)" not in css and "var(--obs-list-tint)" not in css:
                 continue
             with self.subTest(style=path.name):
-                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"Frosted obsidian\*": "0", "T3 Code liquid glass, refracting \(Chromium\)": "2", "Clear glass": "1", "Ultra clear \(experimental\)": "1\.35"\}')
+                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"OLED black, original\*": "0", "T3 Code liquid glass, refracting \(Chromium\)": "2", "Clear glass": "1", "Ultra clear \(experimental\)": "1\.35"\}')
                 sections = parse_moz_document_sections(css)
                 for sec in sections:
                     if "--obs-" in sec.body.replace("--obs-g:", ""):
