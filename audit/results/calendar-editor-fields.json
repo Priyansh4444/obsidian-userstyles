@@ -1,0 +1,78 @@
+{
+ "spec": "calendar-editor-fields",
+ "surface": "Calendar event editor fields",
+ "style": "calendar",
+ "version": "1.0.9",
+ "ran": "2026-12-11",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      51.99
+     ],
+     "want": 52
+    },
+    "name": "title 52px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "title text inset 16px",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "single-line fields 44px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      43.99
+     ],
+     "want": 44
+    },
+    "name": "dropdowns match the fields",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "location text on the title's column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxH": 24,
+     "values": [
+      23.99,
+      23.99
+     ]
+    },
+    "name": "dates not clipped",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

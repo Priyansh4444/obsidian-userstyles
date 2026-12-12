@@ -18,7 +18,7 @@ EMPTY_RULE_RE = re.compile(r"(?:^|[;{}])\s*[^{}@;]+\{\s*\}", re.MULTILINE)
 ATTR_SUBSTRING_RE = re.compile(r"\*=")
 DESCENDANT_SELECTION_RE = re.compile(r"(?:^|[\s,{])::selection")
 UNANCHORED_HAS_RE = re.compile(r"(?:^|[\s,{]):has\(")
-ACTIVE_BACKDROP_RE = re.compile(r"(?<![a-z-])backdrop-filter\s*:(?!\s*none\b)")
+ACTIVE_BACKDROP_RE = re.compile(r"(?<![a-z(-])backdrop-filter\s*:(?!\s*none\b)")
 MAX_BACKDROP_FILTERS_PER_STYLE = 4
 FORBIDDEN_TEXT_PATTERNS = [
     (re.compile(r"/home/[a-zA-Z0-9._-]+"), "local home directory path"),

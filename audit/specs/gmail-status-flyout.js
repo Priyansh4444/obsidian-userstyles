@@ -9,8 +9,11 @@ viewports: 1440x900
 async function setup() {
   await wait(4000);
   await page.mouse.move(700, 700);
-  await page.locator('[aria-label="Status: Active"]').filter({ visible: true }).first().click();
-  await wait(3000);
+  // On a cold tab Gmail can swallow the first click, so click until the flyout has a size.
+  const shown = () => page.evaluate(() => (document.querySelector("iframe#talk_flyout")?.getBoundingClientRect().height || 0) > 100);
+  const status = page.locator('[aria-label="Status: Active"]').filter({ visible: true }).first();
+  await status.waitFor({ state: "visible", timeout: 30000 });
+  for (let i = 0; i < 5 && !(await shown()); i++) { await status.click(); await wait(4000); }
 }
 
 function checks(P) {

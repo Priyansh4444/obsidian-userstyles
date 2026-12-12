@@ -8,8 +8,11 @@ viewports: 1440x900
 */
 async function setup() {
   await wait(2000);
-  await page.locator('[aria-label^="Google Account:"]').first().click();
-  await wait(4000);
+  // On a cold tab Gmail can swallow the first click, so click until the popover has a size.
+  const open = () => page.evaluate(() => [...document.querySelectorAll('iframe[src="about:blank"]')].some((e) => e.getBoundingClientRect().height > 200));
+  const avatar = page.locator('[aria-label^="Google Account:"]').first();
+  await avatar.waitFor({ state: "visible", timeout: 30000 });
+  for (let i = 0; i < 5 && !(await open()); i++) { await avatar.click(); await wait(4000); }
   await page.mouse.move(150, 600);
 }
 

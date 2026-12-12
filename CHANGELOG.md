@@ -6,6 +6,13 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.22
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Video ⋮ menu: one layer of glass instead of two stacked ones, so *Clear* is actually clear.
+- Live chat search and transcript search fields are 44px with 8px 12px padding; dialog fields are 40px.
+
 ### 1.1.21
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
   pick up colour from the page, with a subtle Apple-style specular edge), **Frosted obsidian**, or **Ultra clear
@@ -35,6 +42,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.15
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Dialog text fields are 40px with 8px 12px padding.
+
 ### 1.0.14
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
   pick up colour from the page, with a subtle Apple-style specular edge), **Frosted obsidian**, or **Ultra clear
@@ -60,6 +73,15 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.19
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Advanced search: fields and dropdowns are 40px (were 30px), all start on one column ("Includes the words" was
+  pushed 31px right), and text fields sit level with their labels (they hung 10px low and touched the Size row).
+- Dialog and Contacts fields get the same roomier padding.
+- Audit: `gmail-filter-fields`; `ogs-account-switcher` no longer flakes on a cold tab.
 
 ### 1.1.18
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
@@ -91,6 +113,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.9
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Event editor: the title text has a 16px inset (it touched the edge), fields are 44px, dates are no longer clipped,
+  and dropdowns match the fields next to them (44px, 12px corners; were 40px, 4px).
+- Audit: `calendar-editor-fields`.
+
 ### 1.0.8
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
   pick up colour from the page, with a subtle Apple-style specular edge), **Frosted obsidian**, or **Ultra clear
@@ -103,6 +133,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Apps launcher and Account switcher popovers shared with Gmail, on the 4px grid.
 
 ## Gemini Obsidian
+
+### 1.3.14
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Dialog text fields are 40px with 8px 12px padding.
 
 ### 1.3.13
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
@@ -117,6 +153,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.10
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Dialog text fields are 40px with 8px 12px padding.
+
 ### 1.1.9
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
   pick up colour from the page, with a subtle Apple-style specular edge), **Frosted obsidian**, or **Ultra clear
@@ -125,6 +167,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Notebook Obsidian
 
+### 1.1.6
+- *Glass* option: new pick **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Dialog text fields are 40px with 8px 12px padding.
+
 ### 1.1.5
 - New *Glass* option in Stylus (⚙): **Clear liquid glass** (default; see-through menus, dialogs and popovers that
   pick up colour from the page, with a subtle Apple-style specular edge), **Frosted obsidian**, or **Ultra clear
@@ -132,3 +180,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Subtle directional liquid-glass rims across dialogs and menus.
 
 Older history: `git log`.
+
+## Instagram Obsidian
+
+### 1.1.10
+- *Glass* option: now available here too, including **Liquid glass, refracting (Chromium)**, a real lens that bends and colour-splits what is
+  behind menus and dialogs. The existing picks are unchanged.
+- Glass edges: a faint top-left / bottom-right rim line in the clear modes.
+- Search and comment fields are 44px with 8px 16px padding.

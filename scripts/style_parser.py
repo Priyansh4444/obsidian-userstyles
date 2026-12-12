@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
+from typing import Any
 
 EXPECTED_NAMESPACE = "github.com/Priyansh4444/oled-userstyles"
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
@@ -19,20 +21,125 @@ class MozSection:
     targets: dict[str, list[str]]
 
 
-def parse_userstyle_metadata(css_text: str) -> dict[str, str]:
-    """Extract required UserStyle header fields from a .user.css file."""
+def _read_quoted_prefix(text: str) -> tuple[str, str]:
+    """Read a quoted string at the start of text and return (unquoted, remainder)."""
+    if not text or text[0] not in ('"', "'"):
+        raise ValueError(f"Expected quoted string near: {text[:40]!r}")
+    quote = text[0]
+    chars: list[str] = []
+    i = 1
+    while i < len(text):
+        ch = text[i]
+        if ch == "\\" and i + 1 < len(text):
+            chars.append(text[i + 1])
+            i += 2
+            continue
+        if ch == quote:
+            return "".join(chars), text[i + 1 :].lstrip()
+        chars.append(ch)
+        i += 1
+    raise ValueError(f"Unterminated quoted string near: {text[:40]!r}")
+
+
+def _parse_select_var(name: str, label: str, rest: str) -> dict[str, Any]:
+    """Parse a @var select JSON object or array into Stylus usercssData.vars format."""
+    raw = json.loads(rest)
+    if isinstance(raw, dict):
+        pairs = list(raw.items())
+    elif isinstance(raw, list):
+        pairs = [(item, None) for item in raw]
+    else:
+        raise ValueError(f"@var select {name!r} options must be a JSON object or array")
+
+    if not pairs:
+        raise ValueError(f"@var select {name!r} must define at least one option")
+
+    options: list[dict[str, str]] = []
+    defaults: list[str] = []
+    for raw_key, raw_val in pairs:
+        if not isinstance(raw_key, str) or (raw_val is not None and not isinstance(raw_val, str)):
+            raise ValueError(f"@var select {name!r} option keys/values must be strings")
+        is_default = raw_key.endswith("*")
+        clean_key = raw_key[:-1] if is_default else raw_key
+        match = re.match(r"^(\w+):(.*)$", clean_key)
+        opt_name, opt_label = (match.group(1), match.group(2)) if match else (clean_key, clean_key)
+        if not opt_label:
+            raise ValueError(f"@var select {name!r} has empty option label")
+        opt_val = opt_name if raw_val is None else raw_val
+        options.append({"name": opt_name, "label": opt_label, "value": opt_val})
+        if is_default:
+            defaults.append(opt_name)
+
+    if len(defaults) > 1:
+        raise ValueError(f"@var select {name!r} defines multiple default options")
+
+    return {
+        "type": "select",
+        "label": label,
+        "name": name,
+        "value": None,
+        "default": defaults[0] if defaults else options[0]["name"],
+        "options": options,
+    }
+
+
+def _parse_var_definition(spec: str) -> dict[str, Any]:
+    """Parse a @var directive into Stylus usercssData.vars entry format."""
+    head = re.match(r"^(\S+)\s+(\S+)\s+(.+)$", spec.strip(), re.DOTALL)
+    if not head:
+        raise ValueError(f"Malformed @var declaration: {spec!r}")
+    var_type, var_name, tail = head.group(1), head.group(2), head.group(3).lstrip()
+    label, rest = _read_quoted_prefix(tail)
+
+    if var_type == "select":
+        return _parse_select_var(var_name, label, rest)
+    if var_type in ("number", "range"):
+        parsed = json.loads(rest)
+        default_val = parsed[0] if isinstance(parsed, list) else parsed
+        return {
+            "type": var_type,
+            "label": label,
+            "name": var_name,
+            "value": None,
+            "default": default_val,
+            "min": parsed[1] if isinstance(parsed, list) and len(parsed) > 1 else None,
+            "max": parsed[2] if isinstance(parsed, list) and len(parsed) > 2 else None,
+            "step": parsed[3] if isinstance(parsed, list) and len(parsed) > 3 else None,
+            "units": parsed[4] if isinstance(parsed, list) and len(parsed) > 4 else None,
+        }
+    return {
+        "type": var_type,
+        "label": label,
+        "name": var_name,
+        "value": None,
+        "default": rest,
+    }
+
+
+def parse_userstyle_metadata(css_text: str) -> dict[str, Any]:
+    """Extract UserStyle header fields, preprocessor, and @var options from a .user.css file."""
     match = HEADER_RE.search(css_text)
     if not match:
         raise ValueError("Missing /* ==UserStyle== ... ==/UserStyle== */ metadata header")
 
-    meta: dict[str, str] = {}
+    entries: list[tuple[str, str]] = []
     for raw_line in match.group(1).splitlines():
         line = raw_line.strip()
-        if not line.startswith("@"):
-            continue
-        parts = line.split(None, 1)
-        key = parts[0][1:]
-        meta[key] = parts[1].strip() if len(parts) > 1 else ""
+        if line.startswith("@"):
+            parts = line.split(None, 1)
+            entries.append((parts[0][1:], parts[1].strip() if len(parts) > 1 else ""))
+        elif line and entries:
+            prev_key, prev_val = entries[-1]
+            entries[-1] = (prev_key, f"{prev_val}\n{line}" if prev_val else line)
+
+    meta: dict[str, str] = {}
+    parsed_vars: dict[str, dict[str, Any]] = {}
+    for key, val in entries:
+        if key == "var":
+            var_entry = _parse_var_definition(val)
+            parsed_vars[var_entry["name"]] = var_entry
+        else:
+            meta[key] = val
 
     for required in ("name", "namespace", "version", "description"):
         if not meta.get(required):
@@ -43,12 +150,17 @@ def parse_userstyle_metadata(css_text: str) -> dict[str, str]:
     if not SEMVER_RE.match(meta["version"]):
         raise ValueError(f"Invalid @version {meta['version']!r}; expected X.Y.Z semver")
 
-    return {
+    result: dict[str, Any] = {
         "name": meta["name"],
         "namespace": meta["namespace"],
         "version": meta["version"],
         "description": meta["description"],
     }
+    if meta.get("preprocessor"):
+        result["preprocessor"] = meta["preprocessor"]
+    if parsed_vars:
+        result["vars"] = parsed_vars
+    return result
 
 
 def _consume_target_call_arg(clause: str, start: int) -> tuple[str, int]:

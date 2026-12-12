@@ -6,19 +6,20 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 
 | Surface | Spec | Style | Audited at | Current | Viewports | Checks | Status | Ran |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 9/9 | ✅ pass | 2026-12-07 |
-| Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 10/10 | ✅ pass | 2026-12-07 |
-| Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 8/8 | ✅ pass | 2026-12-07 |
-| Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.14 | 1.0.14 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-07 |
-| Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.14 | 1.0.14 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-07 |
-| Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.18 | 1.1.18 | 1440x900 | 7/7 | ✅ pass | 2026-12-07 |
-| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.21 | 1.1.21 | 1440x900 | 8/8 | ✅ pass | 2026-12-07 |
-| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.21 | 1.1.21 | 1440x900 | 11/11 | ✅ pass | 2026-12-07 |
-| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.21 | 1.1.21 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-07 |
+| Calendar event editor fields | `calendar-editor-fields` | calendar | 1.0.9 | 1.0.9 | 1440x900 | 6/6 | ✅ pass | 2026-12-11 |
+| Gmail advanced-search form fields | `gmail-filter-fields` | gmail | 1.1.19 | 1.1.19 | 1440x900 | 8/8 | ✅ pass | 2026-12-11 |
+| Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.19 | 1.1.19 | 1440x900 | 9/9 | ✅ pass | 2026-12-11 |
+| Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.19 | 1.1.19 | 1440x900 | 10/10 | ✅ pass | 2026-12-11 |
+| Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.19 | 1.1.19 | 1440x900 | 8/8 | ✅ pass | 2026-12-11 |
+| Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.15 | 1.0.15 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-11 |
+| Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.15 | 1.0.15 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-11 |
+| Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.19 | 1.1.19 | 1440x900 | 7/7 | ✅ pass | 2026-12-11 |
+| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.22 | 1.1.22 | 1440x900 | 8/8 | ✅ pass | 2026-12-11 |
+| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.22 | 1.1.22 | 1440x900 | 11/11 | ✅ pass | 2026-12-11 |
+| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.22 | 1.1.22 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-11 |
 
 ## Not yet covered
 
-- calendar
 - chatgpt
 - gemini
 - gemini-notebook

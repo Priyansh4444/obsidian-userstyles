@@ -2,8 +2,8 @@
  "spec": "youtube-search",
  "surface": "YouTube search field + suggestions",
  "style": "youtube",
- "version": "1.1.21",
- "ran": "2026-12-07",
+ "version": "1.1.22",
+ "ran": "2026-12-11",
  "viewports": {
   "1440x900": [
    {
@@ -29,7 +29,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      15.99
+      16
      ],
      "want": 16
     },
@@ -40,7 +40,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      43.97
+      43.99
      ],
      "want": 44
     },
@@ -72,7 +72,7 @@
     "detail": {
      "metric": "h",
      "values": [
-      48
+      47.99
      ],
      "want": 48
     },
@@ -94,7 +94,7 @@
     "detail": {
      "metric": "r",
      "values": [
-      0
+      0.01
      ],
      "want": 0
     },
@@ -153,7 +153,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      15.99
+      16
      ],
      "want": 16
     },
@@ -164,7 +164,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      43.97
+      43.99
      ],
      "want": 44
     },
@@ -196,7 +196,7 @@
     "detail": {
      "metric": "h",
      "values": [
-      48
+      47.99
      ],
      "want": 48
     },
@@ -218,7 +218,7 @@
     "detail": {
      "metric": "r",
      "values": [
-      0.02
+      -0.32
      ],
      "want": 0
     },
@@ -277,7 +277,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      15.99
+      16
      ],
      "want": 16
     },
@@ -288,7 +288,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      43.97
+      43.99
      ],
      "want": 44
     },
@@ -320,7 +320,7 @@
     "detail": {
      "metric": "h",
      "values": [
-      48
+      47.99
      ],
      "want": 48
     },
@@ -342,7 +342,7 @@
     "detail": {
      "metric": "r",
      "values": [
-      0
+      0.06
      ],
      "want": 0
     },

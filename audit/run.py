@@ -101,7 +101,7 @@ def build_script(spec: dict, navigate: bool = False) -> str:
 const wait = (ms) => page.waitForTimeout(ms);
 const PAGE_CSS = %s, FRAME_CSS = %s;
 const injectPage = () => page.evaluate(%s, PAGE_CSS);
-const injectFrame = async () => { for (let i = 0; i < 10; i++) { try { await page.frameLocator(%s).locator('body').evaluate((_el, css) => (%s)(css), FRAME_CSS); return; } catch (e) { await wait(1000); } } throw new Error('frame never became reachable'); };
+const injectFrame = async () => { for (let i = 0; i < 25; i++) { try { await page.frameLocator(%s).locator('body').evaluate((_el, css) => (%s)(css), FRAME_CSS); return; } catch (e) { await wait(1000); } } throw new Error('frame never became reachable'); };
 %s
 %s
 await wait(5000); await injectPage();

@@ -2,8 +2,8 @@
  "spec": "gmail-status-flyout",
  "surface": "Gmail Chat status menu (Workspace account)",
  "style": "gmail",
- "version": "1.1.18",
- "ran": "2026-12-07",
+ "version": "1.1.19",
+ "ran": "2026-12-11",
  "viewports": {
   "1440x900": [
    {
@@ -18,7 +18,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      15.99
+      16
      ],
      "want": 16
     },
@@ -45,7 +45,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      47.98
+      47.99
      ],
      "want": 48
     },
@@ -58,7 +58,7 @@
      "step": 4,
      "values": [
       51.99,
-      48
+      47.99
      ]
     },
     "name": "row heights on 4px grid",
@@ -68,7 +68,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      15.99
+      16
      ],
      "want": 16
     },
@@ -77,8 +77,8 @@
    },
    {
     "detail": {
-     "bottom": 271.94,
-     "frame": 274
+     "bottom": 271.9,
+     "frame": 273
     },
     "name": "menu fits its frame",
     "pass": true

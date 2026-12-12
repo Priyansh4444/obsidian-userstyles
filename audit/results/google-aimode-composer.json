@@ -2,8 +2,8 @@
  "spec": "google-aimode-composer",
  "surface": "Google AI Mode composer (+, mic, Send)",
  "style": "google",
- "version": "1.0.14",
- "ran": "2026-12-07",
+ "version": "1.0.15",
+ "ran": "2026-12-11",
  "viewports": {
   "1440x900": [
    {
@@ -18,8 +18,7 @@
     "detail": {
      "metric": "cy",
      "values": [
-      78.01,
-      78
+      77.99
      ]
     },
     "name": "+, mic, Send share one centre line",
@@ -88,8 +87,7 @@
     "detail": {
      "metric": "cy",
      "values": [
-      78.01,
-      78
+      77.99
      ]
     },
     "name": "+, mic, Send share one centre line",

@@ -1,0 +1,91 @@
+{
+ "spec": "gmail-filter-fields",
+ "surface": "Gmail advanced-search form fields",
+ "style": "gmail",
+ "version": "1.1.19",
+ "ran": "2026-12-11",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 5,
+     "n": 5
+    },
+    "name": "text fields shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      39.99
+     ],
+     "want": 40
+    },
+    "name": "text fields 40px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      39.99
+     ],
+     "want": 40
+    },
+    "name": "dropdowns 40px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      39.99
+     ],
+     "want": 40
+    },
+    "name": "size and date fields 40px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      8
+     ],
+     "want": 8
+    },
+    "name": "rows 8px apart",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      159.99
+     ]
+    },
+    "name": "every field starts on one column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      23.99
+     ]
+    },
+    "name": "label column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 5,
+     "off": []
+    },
+    "name": "text fields centred in their rows",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

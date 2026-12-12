@@ -75,7 +75,7 @@ class StyleSuiteValidationTests(unittest.TestCase):
             if "var(--obs-float-tint)" not in css and "var(--obs-list-tint)" not in css:
                 continue
             with self.subTest(style=path.name):
-                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"Clear liquid glass\*": "1", "Frosted obsidian": "0", "Ultra clear \(experimental\)": "1\.35"\}')
+                self.assertRegex(css, r'@var\s+select obsidian-glass "Glass" \{"Clear liquid glass\*": "1", "Liquid glass, refracting \(Chromium\)": "2", "Ultra clear \(experimental\)": "1\.35", "Frosted obsidian": "0"\}')
                 sections = parse_moz_document_sections(css)
                 for sec in sections:
                     if "--obs-" in sec.body.replace("--obs-g:", ""):
@@ -408,6 +408,12 @@ class StaticPerformanceTests(unittest.TestCase):
     def test_no_unbounded_substring_scans_on_large_youtube_dom(self) -> None:
         yt = strip_comments_and_strings(read_style("youtube-oled.user.css"))
         self.assertIsNone(ATTR_SUBSTRING_RE.search(yt), "youtube-oled.user.css must avoid attribute substring '*=' scans")
+
+    def test_generated_glass_lens_is_current(self) -> None:
+        import apply_lens
+
+        for path in sorted((ROOT / "styles").glob("*.user.css")):
+            self.assertEqual(apply_lens.apply(path.read_text()), path.read_text(), f"{path.name}: run scripts/apply_lens.py")
 
     def test_tooltips_and_stationary_composers_skip_backdrop_blur(self) -> None:
         for path in sorted(STYLES_DIR.glob("*.user.css")):
