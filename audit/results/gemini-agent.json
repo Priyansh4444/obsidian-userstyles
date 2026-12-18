@@ -1,0 +1,72 @@
+{
+ "spec": "gemini-agent",
+ "surface": "Gemini Agent page (replies, composer, activity panel)",
+ "style": "gemini",
+ "version": "1.3.17",
+ "ran": "2026-12-17",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 1,
+     "n": 15
+    },
+    "name": "replies shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightest": 12,
+     "limit": 12
+    },
+    "name": "replies near-black",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightest": 28,
+     "limit": 28
+    },
+    "name": "your messages neutral dark, not blue",
+    "pass": true
+   },
+   {
+    "detail": {
+     "drawn": false
+    },
+    "name": "top fade pure black when drawn",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightest": 10,
+     "limit": 10
+    },
+    "name": "composer near-black",
+    "pass": true
+   },
+   {
+    "detail": {
+     "values": [
+      27.99
+     ],
+     "want": 28
+    },
+    "name": "activity headings start at x28",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      27.99
+     ],
+     "want": 28
+    },
+    "name": "activity row icons at x28",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

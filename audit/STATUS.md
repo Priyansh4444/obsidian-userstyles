@@ -7,6 +7,7 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 | Surface | Spec | Style | Audited at | Current | Viewports | Checks | Status | Ran |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | Calendar event editor fields | `calendar-editor-fields` | calendar | 1.0.11 | 1.0.11 | 1440x900 | 6/6 | ✅ pass | 2026-12-12 |
+| Gemini Agent page (replies, composer, activity panel) | `gemini-agent` | gemini | 1.3.17 | 1.3.17 | 1440x900 | 7/7 | ✅ pass | 2026-12-17 |
 | Gmail advanced-search form fields | `gmail-filter-fields` | gmail | 1.1.21 | 1.1.21 | 1440x900 | 8/8 | ✅ pass | 2026-12-12 |
 | Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.21 | 1.1.21 | 1440x900 | 9/9 | ✅ pass | 2026-12-12 |
 | Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.21 | 1.1.21 | 1440x900 | 10/10 | ✅ pass | 2026-12-12 |
@@ -23,6 +24,5 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 ## Not yet covered
 
 - chatgpt
-- gemini
 - gemini-notebook
 - instagram

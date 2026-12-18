@@ -187,6 +187,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Obsidian
 
+### 1.3.17
+- **Agent page** (`/agent`), which Gemini rebuilt with its own layout, matches the rest of the style: near-black reply
+  bubbles and action cards with 14px corners, a neutral bubble for your messages (was blue), the 12px composer, pure
+  black fades at the top and bottom (were grey), dark menus, and a black Activity panel with quiet tiles.
+- Action cards start in the same column as the bubbles' text (16px in, was 36px); Activity headings share the row
+  icons' column (28px in).
+- Audit: `gemini-agent`.
+
 ### 1.3.16
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full

@@ -6,6 +6,7 @@
     --obs-float-filter: var(--obs-lens-menu);
     --obs-lens-composer: {{lens_composer}};
     --obs-lens-menu: {{lens_menu}};
+    --obs-lens-card: {{lens_card}};
     --obs-rim-light: linear-gradient(135deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0.07) 18%, rgb(255 255 255 / 0.02) 42%, rgb(255 255 255 / 0.02) 58%, rgb(255 255 255 / 0.06) 82%, rgb(255 255 255 / 0.14) 100%);
     --obs-bevel: inset 0 0 0 0.5px rgb(255 255 255 / 0.06), inset 0 1px 1px rgb(255 255 255 / 0.04), inset 0 -1px 1px rgb(0 0 0 / 0.35);
     --obs-rim: inset 1px 1px 0 rgb(255 255 255 / 0.11), inset -1px -1px 0 rgb(255 255 255 / 0.04), inset 0 0 0 0.5px rgb(255 255 255 / 0.06);
@@ -67,7 +68,7 @@
     --oled-control-fill: rgb(24 24 24 / 0.7);
   }
 
-  .dark :is([data-slot="popover-popup"], [data-slot="menu-popup"], [data-slot="dialog-popup"], [data-thread-details-card]) {
+  .dark :is([data-slot="popover-popup"]:not(.bg-transparent, :has([data-thread-details-card])), [data-slot="menu-popup"], [data-slot="dialog-popup"], [data-thread-details-card]) {
     background-color: var(--obs-float-tint) !important;
     background-image: none !important;
     backdrop-filter: var(--obs-float-filter) !important;
@@ -76,7 +77,7 @@
     text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
   }
 
-  .dark :is([data-slot="popover-popup"], [data-slot="menu-popup"], [data-slot="dialog-popup"], [data-thread-details-card])::after {
+  .dark :is([data-slot="popover-popup"]:not(.bg-transparent, :has([data-thread-details-card])), [data-slot="menu-popup"], [data-slot="dialog-popup"], [data-thread-details-card])::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -89,7 +90,11 @@
     mask-composite: exclude;
   }
 
+  /* Sits over the conversation for as long as it is open: darker and softer than a menu, so chat text never ghosts
+     through its rows. The popover around it (excluded above) is only an invisible 8px gutter. */
   .dark [data-thread-details-card] {
+    --obs-float-tint: rgb(0 0 0 / 0.72);
+    --obs-float-filter: var(--obs-lens-card);
     position: relative;
   }
 
