@@ -90,10 +90,10 @@
     mask-composite: exclude;
   }
 
-  /* Sits over the conversation for as long as it is open: darker and softer than a menu, so chat text never ghosts
-     through its rows. The popover around it (excluded above) is only an invisible 8px gutter. */
+  /* Sits over the conversation for as long as it is open: the same lens as a menu, slightly denser so its rows stay
+     easy to read over chat text. The popover around it (excluded above) is only an invisible 8px gutter. */
   .dark [data-thread-details-card] {
-    --obs-float-tint: rgb(0 0 0 / 0.72);
+    --obs-float-tint: rgb(0 0 0 / 0.44);
     --obs-float-filter: var(--obs-lens-card);
     position: relative;
   }

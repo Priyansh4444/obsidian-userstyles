@@ -2,8 +2,8 @@
  "spec": "google-aimode-page",
  "surface": "Google AI Mode page (header, collapsed rail, loading glow)",
  "style": "google",
- "version": "1.0.17",
- "ran": "2026-12-12",
+ "version": "1.0.18",
+ "ran": "2026-12-17",
  "viewports": {
   "1440x900": [
    {
@@ -23,7 +23,7 @@
    {
     "detail": {
      "maxSpread": 10,
-     "n": 8,
+     "n": 16,
      "worst": 0
     },
     "name": "loading glow is neutral (no blue/red/yellow/green sweep)",
@@ -80,7 +80,7 @@
    {
     "detail": {
      "maxSpread": 10,
-     "n": 8,
+     "n": 16,
      "worst": 0
     },
     "name": "loading glow is neutral (no blue/red/yellow/green sweep)",

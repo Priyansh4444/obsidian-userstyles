@@ -6,6 +6,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.25
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
+
 ### 1.1.24
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Notifications and the account menu stay dark and readable with every *Glass* pick (thumbnails used to show through the
@@ -58,6 +62,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.18
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
+
 ### 1.0.17
 - Search suggestions: the "People also ask" chips are neutral dark instead of slate-blue.
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
@@ -102,6 +110,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.22
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
 
 ### 1.1.21
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
@@ -154,6 +166,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.12
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
+
 ### 1.0.11
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
@@ -186,6 +202,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Apps launcher and Account switcher popovers shared with Gmail, on the 4px grid.
 
 ## Gemini Obsidian
+
+### 1.3.18
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
 
 ### 1.3.17
 - **Agent page** (`/agent`), which Gemini rebuilt with its own layout, matches the rest of the style: near-black reply
@@ -226,6 +246,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.13
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
+
 ### 1.1.12
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
 - Selectors end on a class, id or tag that Chromium can index instead of `:is(…)`. Same look; selector matching in a full
@@ -251,6 +275,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Subtle directional liquid-glass rims across menus and dialogs.
 
 ## Gemini Notebook Obsidian
+
+### 1.1.9
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
 
 ### 1.1.8
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.
@@ -279,6 +307,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.13
+- *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
+  or orange cast. The glass picks are unchanged.
 
 ### 1.1.12
 - Default look is the original **OLED black** again: near-black panels (96%) on every site. The glass looks are opt-in.

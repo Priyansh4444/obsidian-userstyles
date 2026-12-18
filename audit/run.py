@@ -18,6 +18,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,7 +80,7 @@ def css_for(style: str, url: str) -> str:
     return "\n".join(s.body for s in secs if matches(s.targets, url))
 
 
-def build_script(spec: dict, navigate: bool = False) -> str:
+def build_script(spec: dict, navigate: bool = False, viewport: dict | None = None) -> str:
     probe = (AUDIT / "probe.js").read_text()
     page_css = css_for(spec["style"], spec["url"])
     frame = spec.get("frame")
@@ -104,14 +105,21 @@ const injectPage = () => page.evaluate(%s, PAGE_CSS);
 const injectFrame = async () => { for (let i = 0; i < 25; i++) { try { await page.frameLocator(%s).locator('body').evaluate((_el, css) => (%s)(css), FRAME_CSS); return; } catch (e) { await wait(1000); } } throw new Error('frame never became reachable'); };
 %s
 %s
-await wait(5000); await injectPage();
+await wait(5000);
+// A popup from another extension resets the tab's emulated size when it closes, so set it again here and insist on it.
+const VIEWPORT = %s;
+if (VIEWPORT) for (let i = 0; ; i++) {
+  try { await browse.emulate({ viewport: VIEWPORT }); break; }
+  catch (e) { if (i > 20) throw e; await page.keyboard.press("Escape").catch(() => {}); await wait(500); }
+}
+await injectPage();
 await setup();
 if (FRAME_CSS) await injectFrame();
 await wait(600);
 return await %s.evaluate(%s);
 """ % (
         json.dumps(page_css), json.dumps(frame_css), inject, json.dumps(frame or ""), inject,
-        setup_src, "await page.goto(%s);" % json.dumps(spec["url"]) if navigate else "", target, measure,
+        setup_src, "await page.goto(%s);" % json.dumps(spec["url"]) if navigate else "", json.dumps(viewport), target, measure,
     )
 
 
@@ -120,15 +128,28 @@ def browse(*args: str, timeout: int = 120) -> str:
     return r.stdout + r.stderr
 
 
+def set_viewport(tab: str, w: int, h: int) -> None:
+    """Another extension's popup can cover a fresh page, and the browser refuses to resize the tab until it is gone.
+    Measuring at the wrong width would be meaningless, so dismiss it and retry until the size is accepted."""
+    want = json.dumps({"viewport": {"width": w, "height": h, "deviceScaleFactor": 2, "mobile": False}})
+    for _ in range(20):
+        if '"applied"' in browse("emulate", "--tab", tab, "--json", want):
+            return
+        browse("press", "--tab", tab, "--json", json.dumps({"key": "Escape"}))
+        time.sleep(0.5)
+    raise SystemExit(f"tab {tab}: the browser never accepted a {w}x{h} viewport")
+
+
 def run_spec(spec: dict, reuse_tab: str | None = None) -> dict:
     script = AUDIT / ".run.js"
-    script.write_text(build_script(spec, navigate=bool(reuse_tab)))
     out = {
         "spec": spec["name"], "surface": spec["surface"], "style": spec["style"],
         "version": style_version(spec["style"]), "ran": dt.date.today().isoformat(), "viewports": {},
     }
     for vp in spec["viewports"]:
         w, h = vp.split("x")
+        size = {"width": int(w), "height": int(h), "deviceScaleFactor": 2, "mobile": False}
+        script.write_text(build_script(spec, navigate=bool(reuse_tab), viewport=size))
         m = None
         for _ in range(0 if reuse_tab else 4):
             opened = browse("tabs", "--json", json.dumps({"action": "new", "url": spec["url"], "keepVisible": True}))
@@ -140,7 +161,7 @@ def run_spec(spec: dict, reuse_tab: str | None = None) -> dict:
             continue
         tab = reuse_tab or m.group(1)
         try:
-            browse("emulate", "--tab", tab, "--json", json.dumps({"viewport": {"width": int(w), "height": int(h), "deviceScaleFactor": 2, "mobile": False}}))
+            set_viewport(tab, int(w), int(h))
             raw = browse("execute", "--tab", tab, "--file", str(script), "--json", '{"timeoutMs": 170000}', timeout=180)
             # The result array is the first JSON value; browse may append notes such as "Page: moved … [truncated]".
             try:

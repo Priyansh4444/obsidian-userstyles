@@ -21,7 +21,7 @@ def build(id):
     css = (HERE / "theme.css").read_text()
     for k, v in {"name": t["name"], "menu_tint": t["menu_tint"], "composer_opacity": t["composer_opacity"],
                  "lens_composer": lens.css(**t["composer"]), "lens_menu": lens.css(**t["menu"]),
-                 "lens_card": lens.css(**{**t["menu"], "pre": 12})}.items():
+                 "lens_card": lens.css(**{**t["menu"], "pre": 3})}.items():
         css = css.replace("{{%s}}" % k, str(v))
     assert "{{" not in css
     return {"name": t["name"], **json.loads((HERE / "base.json").read_text()), "css": css}

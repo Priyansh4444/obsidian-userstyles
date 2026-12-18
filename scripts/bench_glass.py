@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import glass_lens as lens
 
-V = {"none": "brightness(1)", "frosted": "blur(28px) saturate(1.4) brightness(1)", "clear": "blur(9px) saturate(1.8) brightness(1.04)",
+V = {"none": "brightness(1)", "frosted": "blur(28px) saturate(0.6) brightness(1)", "clear": "blur(9px) saturate(1.8) brightness(1.04)",
      "refracting": lens.css(**lens.ULTRA_MENU), "composer": lens.css(**lens.ULTRA_COMPOSER)}
 for extra in filter(None, os.environ.get("EXTRA", "").split(os.pathsep)):     # files holding one backdrop-filter value each
     V[Path(extra).stem] = Path(extra).read_text().strip()
