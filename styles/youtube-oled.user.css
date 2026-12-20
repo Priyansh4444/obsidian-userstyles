@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         YouTube Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.25
+@version      1.1.26
 @description  Pure black desktop YouTube with T3 Code-style glass and untouched video controls.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -532,7 +532,7 @@
   }
 
   /* The video menu nests two of these panels: only the outer one is glass, or the tint and the lens apply twice. */
-  html[dark] tp-yt-iron-dropdown yt-sheet-view-model yt-contextual-sheet-layout {
+  html[dark] tp-yt-iron-dropdown yt-sheet-view-model > yt-contextual-sheet-layout:not(._) {
     background: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -649,6 +649,29 @@
 
   html[dark] tp-yt-iron-dropdown ytd-menu-popup-renderer :is(ytd-menu-service-item-renderer, ytd-menu-service-item-download-renderer, ytd-menu-navigation-item-renderer) tp-yt-paper-item {
     padding-inline: 12px !important;
+  }
+
+  /* Home uses a sheet for the same actions. The list already supplies the 4px inset. */
+  html[dark] tp-yt-iron-dropdown yt-sheet-view-model > yt-contextual-sheet-layout:has(yt-list-view-model[role="menu"] .ytListItemViewModelCompact) {
+    padding-block: 0 !important;
+  }
+
+  html[dark] tp-yt-iron-dropdown yt-list-view-model[role="menu"] > yt-list-item-view-model > .ytListItemViewModelLayoutWrapper.ytListItemViewModelCompact {
+    padding: 0 12px !important;
+    background-color: transparent !important;
+  }
+
+  /* One highlight per row, including Add to queue and its keyboard focus state. */
+  html[dark] tp-yt-iron-dropdown ytd-menu-popup-renderer ytd-menu-service-item-renderer:hover {
+    background-color: transparent !important;
+  }
+
+  html[dark] tp-yt-iron-dropdown ytd-menu-popup-renderer tp-yt-paper-item:is(:hover, :focus-visible),
+  html[dark] tp-yt-iron-dropdown ytd-menu-popup-renderer :focus-visible > tp-yt-paper-item,
+  html[dark] tp-yt-iron-dropdown yt-list-view-model[role="menu"] > yt-list-item-view-model:has(> .ytListItemViewModelCompact):is(:hover, :focus-visible),
+  html[dark] tp-yt-iron-dropdown yt-list-view-model[role="menu"] > yt-list-item-view-model:has(> .ytListItemViewModelCompact :focus-visible) {
+    background-color: rgb(255 255 255 / 0.065) !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.075) !important;
   }
 
   /* Confirm dialogs (Unsubscribe, Remove…): one 24px inset on every side, 24px from message to buttons, and a

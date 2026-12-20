@@ -2,8 +2,8 @@
  "spec": "youtube-video-menu",
  "surface": "YouTube video \u22ee menu (search results)",
  "style": "youtube",
- "version": "1.1.25",
- "ran": "2026-12-19",
+ "version": "1.1.26",
+ "ran": "2026-12-20",
  "viewports": {
   "1440x900": [
    {
@@ -45,6 +45,59 @@
      "want": 52
     },
     "name": "labels share x52 (Download included)",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "one highlight on Add to queue",
+    "pass": true
+   }
+  ],
+  "720x900": [
+   {
+    "detail": {
+     "min": 4,
+     "n": 6
+    },
+    "name": "menu open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      35.99
+     ],
+     "want": 36
+    },
+    "name": "rows 36px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "icons share x16 (Download included)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      51.99
+     ],
+     "want": 52
+    },
+    "name": "labels share x52 (Download included)",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "one highlight on Add to queue",
     "pass": true
    }
   ]

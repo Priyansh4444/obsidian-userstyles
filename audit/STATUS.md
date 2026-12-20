@@ -20,14 +20,16 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 | Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 8/8 | ✅ pass | 2026-12-19 |
 | Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.18 | 1.0.18 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-19 |
 | Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.18 | 1.0.18 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-17 |
-| Instagram Messages search | `instagram-dm-search` | instagram | 1.1.14 | 1.1.14 | 1440x900 1024x768 | 6/6 | ✅ pass | 2026-12-20 |
-| Instagram Explore search (idle and typing) | `instagram-search` | instagram | 1.1.14 | 1.1.14 | 1440x900 1024x768 768x700 720x900 400x840 | 45/45 | ✅ pass | 2026-12-20 |
+| Instagram Messages search | `instagram-dm-search` | instagram | 1.1.15 | 1.1.15 | 1440x900 1024x768 | 6/6 | ✅ pass | 2026-12-20 |
+| Instagram floating Messages panel | `instagram-floating-chat` | instagram | 1.1.15 | 1.1.15 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
+| Instagram Explore search (idle and typing) | `instagram-search` | instagram | 1.1.15 | 1.1.15 | 1440x900 1024x768 768x700 720x900 400x840 | 45/45 | ✅ pass | 2026-12-20 |
 | Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.23 | 1.1.23 | 1440x900 1024x600 | 20/20 | ✅ pass | 2026-12-19 |
-| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.25 | 1.1.25 | 1440x900 | 8/8 | ✅ pass | 2026-12-19 |
-| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.25 | 1.1.25 | 1440x900 | 11/11 | ✅ pass | 2026-12-19 |
-| YouTube notifications panel (refracting glass pick) | `youtube-notifications` | youtube | 1.1.25 | 1.1.25 | 1440x900 | 5/5 | ✅ pass | 2026-12-19 |
-| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.25 | 1.1.25 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-19 |
-| YouTube video ⋮ menu (search results) | `youtube-video-menu` | youtube | 1.1.25 | 1.1.25 | 1440x900 | 4/4 | ✅ pass | 2026-12-19 |
+| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.26 | 1.1.26 | 1440x900 | 8/8 | ✅ pass | 2026-12-20 |
+| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.26 | 1.1.26 | 1440x900 | 11/11 | ✅ pass | 2026-12-20 |
+| YouTube Home ⋮ menu (Add to queue) | `youtube-home-menu` | youtube | 1.1.26 | 1.1.26 | 1440x900 720x900 | 16/16 | ✅ pass | 2026-12-20 |
+| YouTube notifications panel (refracting glass pick) | `youtube-notifications` | youtube | 1.1.26 | 1.1.26 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
+| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.26 | 1.1.26 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-20 |
+| YouTube video ⋮ menu (search results) | `youtube-video-menu` | youtube | 1.1.26 | 1.1.26 | 1440x900 720x900 | 10/10 | ✅ pass | 2026-12-20 |
 
 ## Not yet covered
 
