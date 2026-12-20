@@ -1,0 +1,70 @@
+{
+ "spec": "instagram-dm-search",
+ "surface": "Instagram Messages search",
+ "style": "instagram",
+ "version": "1.1.14",
+ "ran": "2026-12-20",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      39.98
+     ],
+     "want": 40
+    },
+    "name": "search label fits the inbox header",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icon and search input share a center",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input fits inside the label",
+    "pass": true
+   }
+  ],
+  "1024x768": [
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      39.98
+     ],
+     "want": 40
+    },
+    "name": "search label fits the inbox header",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icon and search input share a center",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input fits inside the label",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}
