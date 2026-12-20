@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gmail Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.22
+@version      1.1.23
 @description  Pure black Gmail with T3 Code-style glass, calmer corners, and preserved email readability.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -1171,7 +1171,7 @@
 
   body.aAU .nH.a98.iY .MiaGM:not(._):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
   body.aAU .nH.a98.iY .hi:not(._):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
-  body.aAU .nH.a98.iY .a8X:not(._):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
+  body.aAU .nH.a98.iY .a8X:not(.gU):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
   body.aAU .nH.a98.iY .adF:not(._):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
   body.aAU .nH.a98.iY [role="alert"]:not(._):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
   body.aAU .nH.a98.iY [role="status"]:not(._):not(._):not(._):not(.a3s [role="alert"], .a3s [role="status"]),
@@ -1464,14 +1464,14 @@
     background-color: rgb(255 255 255 / 0.10) !important;
   }
 
-  /* Compose window (.nH.Hd) and inline thread replies: full obsidian glass, calmer 14px corners, monochrome Send CTA. */
+  /* Gmail floats Compose above the bottom of the page. Round the content too,
+     without clipping recipient suggestions or toolbar menus. */
   body.aAU .nH.Hd,
   body.aAU .nH.Hd.rT5Apb {
-    border-radius: 14px 14px 0 0 !important;
+    border-radius: 14px !important;
     background-color: #080808 !important;
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.10),
-      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 0 0 1px rgb(255 255 255 / 0.14),
       0 20px 50px -8px rgb(0 0 0 / 0.92) !important;
   }
 
@@ -1491,8 +1491,11 @@
     filter: brightness(0) invert(0.85);
   }
 
-  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .aaZ:not(._),
-  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .aaZ.rT5Apb,
+  body.aAU .nH.Hd .aaZ {
+    background: #080808 !important;
+    border-radius: 0 0 14px 14px !important;
+  }
+
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .Ar.Au,
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .aO7:not(._),
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .qz:not(._),
@@ -1539,10 +1542,29 @@
     border-color: rgb(255 255 255 / 0.08) !important;
   }
 
-  body.aAU .nH.a98.iY .ip .HM .iN {
+  /* In replies, the recipient header and editor are separate tables in one cell.
+     Put the rim on that cell and keep the toolbar and its menus unclipped. */
+  body.aAU .nH.a98.iY .ip .HM td.I5 {
     border-radius: 14px !important;
-    box-shadow: var(--oled-rim) !important;
-    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14) !important;
+  }
+
+  body.aAU .nH.a98.iY .ip .HM table.IG {
+    border-radius: 14px 14px 0 0 !important;
+  }
+
+  body.aAU .nH.a98.iY .ip .HM .iN,
+  body.aAU .nH.a98.iY .ip .HM .aDj,
+  body.aAU .nH.a98.iY .ip .HM .aDg,
+  body.aAU .nH.a98.iY .ip .HM .aDh {
+    border-radius: 0 0 14px 14px !important;
+    box-shadow: none !important;
+  }
+
+  body.aAU .nH.a98.iY .ip .HQ .mL,
+  body.aAU .nH.a98.iY .ip .HQ .Un::after,
+  body.aAU .nH.a98.iY .ip .Iy .Sz {
+    filter: brightness(0) invert(0.85) !important;
   }
 
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .LbtP4e {
@@ -1629,19 +1651,24 @@
     --gm3-sys-color-outline-variant: rgb(255 255 255 / 0.10) !important;
   }
 
-  body.aAU .QlRAxe, body.aAU .YfAtle, body.aAU .kMEVYd {
+  /* QlRAxe wraps the actual input. Put padding and the focus ring on one layer. */
+  body.aAU .QlRAxe {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body.aAU .YfAtle, body.aAU .kMEVYd {
     background: #121212 !important;
-    background-color: #121212 !important;
     color: #eaeaea !important;
-    border-color: transparent !important;
+    border: 0 !important;
     border-radius: 12px !important;
     box-shadow: var(--oled-rim) !important;
-    min-height: 44px !important;
-    padding: 8px 12px !important;
+    min-height: 48px !important;
+    padding: 8px !important;
     box-sizing: border-box !important;
   }
 
-  body.aAU .QlRAxe:focus-within, body.aAU .YfAtle:focus-within, body.aAU .kMEVYd:focus-within {
+  body.aAU .YfAtle:focus-within, body.aAU .kMEVYd:focus-within {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.14) !important;
   }
 
@@ -1668,8 +1695,17 @@
     border-radius: 8px !important;
   }
 
-  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) :is(.aoT::placeholder, .agP::placeholder, input::placeholder) {
-    color: #7a7a7a !important;
+  /* Recipients is a separate label. Subject uses a real placeholder, so the
+     pseudo-element must follow :is() to participate in the cascade. */
+  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .hl .oL,
+  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) input:is(.aoT, .agP)::placeholder {
+    color: #9e9e9e !important;
+    opacity: 1 !important;
+  }
+
+  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .k1rxSb {
+    margin-inline-start: 4px !important;
+    color: #999 !important;
   }
 
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .aoU:not(._),
@@ -1681,14 +1717,19 @@
   }
 
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .az6,
-  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .ahe,
-  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .wO,
-  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .aDh,
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .fX,
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .hl {
     background-color: #080808 !important;
     border-color: transparent !important;
-    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08) !important;
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.12) !important;
+  }
+
+  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .ahe,
+  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .wO,
+  body.aAU :is(.nH.Hd, .nH.a98.iY .ip) .aDh {
+    background-color: #080808 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
   }
 
   body.aAU :is(.nH.Hd, .nH.a98.iY .ip, .qK) :is(.btC, .J-Z) .aaA:not(._),
@@ -2874,8 +2915,9 @@
   }
 
   /* Google Account switcher iframe (ogs.google.com/widget/account): unified 12px Obsidian glass on 4px grid. */
+  /* Google reserves 8px above and 16px below the panel when sizing its frame. */
   body.EIlDfe:has(.Lvwayc) .UFjXSc {
-    padding: 0 !important;
+    padding: 8px 0 16px !important;
   }
 
   .Lvwayc,
@@ -2932,8 +2974,8 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
-  .Lvwayc .Pzuhxc {
-    --common-x-button-top: 12px;
+  .UFjXSc .Pzuhxc {
+    --common-x-button-top: 16px;
     --common-x-button-right: 12px;
     width: 32px !important;
     height: 32px !important;
@@ -2942,7 +2984,7 @@
     color: #c8c8c8 !important;
   }
 
-  .Lvwayc .Pzuhxc:hover {
+  .UFjXSc .Pzuhxc:hover {
     background-color: rgb(255 255 255 / 0.08) !important;
     color: #ffffff !important;
   }
@@ -2985,9 +3027,12 @@
   .Lvwayc .XCZuF .iz5qmd,
   .Lvwayc .XCZuF .Agku8b,
   .Lvwayc .XCZuF .PGoMbe,
-  .Lvwayc .XCZuF .agfK1d,
-  .Lvwayc .XCZuF .JP6mTe {
+  .Lvwayc .XCZuF .agfK1d {
     border-radius: 0 !important;
+  }
+
+  .Lvwayc .HEN9Lb .JP6mTe.w5k6Yd {
+    border-radius: 8px !important;
   }
 
   .Lvwayc .XCZuF .Agku8b {
@@ -3043,14 +3088,49 @@
     fill: #161616 !important;
   }
 
-  /* 4px grid: header 104px, account rows exactly 56px (divider drawn inside the row, no 2px gaps), so rows land on whole pixels. */
+  /* The divider sits inside each 56px row. */
   .Lvwayc .XCZuF:not(._), .Lvwayc :is(.XCZuF > .isCFFd, .XCZuF .fHnZse) {
     gap: 0 !important;
   }
 
-  .Lvwayc .XCZuF .HEN9Lb {
-    box-sizing: border-box !important;
+  /* The identity and Manage button now stack. Let the disclosure control the list
+     directly so Google's cached max-height cannot clip it after a font or style change. */
+  .Lvwayc .isCFFd:has(.agfK1d[aria-expanded]) {
+    max-height: none !important;
+  }
+
+  .Lvwayc .isCFFd:has(.agfK1d[aria-expanded="false"]) .fHnZse {
+    display: none !important;
+  }
+
+  .Lvwayc .HEN9Lb:has(.kykVM) .PGoMbe {
     min-height: 104px !important;
+  }
+
+  .Lvwayc .HEN9Lb .MIO7jc {
+    color: #ddd !important;
+    background-color: #242424 !important;
+  }
+
+  .Lvwayc .HEN9Lb .DyC1Je {
+    background-color: #222 !important;
+    border-radius: 8px !important;
+  }
+
+  .Lvwayc .HEN9Lb .DyC1Je:hover {
+    background-color: #303030 !important;
+  }
+
+  /* On the Pro layout, two subscription actions and the basket arrive separately.
+     Keep the footer stationary while each 56px row and its 8px gap load. */
+  .Lvwayc .XCZuF:has(.kykVM) + div:has(+ .cCJzwc) {
+    display: flow-root;
+    min-height: 128px;
+  }
+
+  .Lvwayc .XCZuF:has(.kykVM) ~ .cCJzwc {
+    display: flow-root;
+    min-height: 64px;
   }
 
   .Lvwayc .XCZuF .fHnZse .iz5qmd {
@@ -3063,14 +3143,11 @@
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
   }
 
-  /* One leading column: the header avatar ring's outer edge, 32px account avatars and 24px action icons all start at x=32 in the card; every label starts at x=76. */
-  /* Only when the 66px Pro ring is drawn: shift by its 5px overhang so the ring, not the photo, sits on the column. */
-  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.JP6mTe {
-    padding-left: 21px !important;
-  }
-
-  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.agfK1d {
-    padding-left: 7px !important;
+  /* Move only the photo inside its slot. Google balances padding against negative
+     margins on hover and focus, so overriding either moves the entire identity row. */
+  .Lvwayc .HEN9Lb:has(img.R1BIob) .zH8ZJ {
+    position: relative;
+    inset-inline-start: 5px;
   }
 
   /* Light-theme widget variant (e.g. Workspace-managed accounts) hard-codes #1f1f1f labels and a #d3e3fd "Default" chip. */
@@ -3100,13 +3177,9 @@
     justify-content: center !important;
   }
 
-  .Lvwayc .DgDbFe {
-    height: auto !important;
-    padding: 12px 0 16px !important;
-  }
-
-  .Lvwayc .DgDbFe .vZvJBb {
-    height: auto !important;
+  .Lvwayc .DgDbFe .BVnP4c {
+    height: 48px !important;
+    line-height: 48px !important;
   }
 
   .Lvwayc .Z6NXed {

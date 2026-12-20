@@ -23,6 +23,10 @@ function checks(P) {
   const fade = '[data-testid="chat-top-edge-fade"]';
   P.check("top fade pure black when drawn", !document.querySelector(fade) || max(fade) === 0, { drawn: !!document.querySelector(fade) });
   dark("composer near-black", '[data-testid="vega-composer"] form > div', 10);
+  const row = '[data-testid="vega-bubble-action-row"]';
+  P.origin('[data-testid="vega-composer"]');
+  P.equals("messages and composer share left edge", row, "x", 0);
+  P.equals("messages and composer share right edge", row, "r", 0);
   P.origin('[data-testid="vega-activity-panel"]');
   P.textColumn("activity headings start at x28", '[data-testid="vega-activity-panel"] h3', 28);
   P.equals("activity row icons at x28", '[data-testid="vega-activity-panel"] li button > span:first-child', "x", 28);

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Calendar Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.0.12
+@version      1.0.13
 @description  Pure black Google Calendar with T3 Code-style glass, calmer corners, and preserved event colors.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -776,8 +776,9 @@
   }
 
   /* Google Account switcher iframe (ogs.google.com/widget/account): unified 12px Obsidian glass on 4px grid. */
+  /* Google reserves 8px above and 16px below the panel when sizing its frame. */
   body.EIlDfe:has(.Lvwayc) .UFjXSc {
-    padding: 0 !important;
+    padding: 8px 0 16px !important;
   }
 
   .Lvwayc,
@@ -834,8 +835,8 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
   }
 
-  .Lvwayc .Pzuhxc {
-    --common-x-button-top: 12px;
+  .UFjXSc .Pzuhxc {
+    --common-x-button-top: 16px;
     --common-x-button-right: 12px;
     width: 32px !important;
     height: 32px !important;
@@ -844,7 +845,7 @@
     color: #c8c8c8 !important;
   }
 
-  .Lvwayc .Pzuhxc:hover {
+  .UFjXSc .Pzuhxc:hover {
     background-color: rgb(255 255 255 / 0.08) !important;
     color: #ffffff !important;
   }
@@ -887,9 +888,12 @@
   .Lvwayc .XCZuF .iz5qmd,
   .Lvwayc .XCZuF .Agku8b,
   .Lvwayc .XCZuF .PGoMbe,
-  .Lvwayc .XCZuF .agfK1d,
-  .Lvwayc .XCZuF .JP6mTe {
+  .Lvwayc .XCZuF .agfK1d {
     border-radius: 0 !important;
+  }
+
+  .Lvwayc .HEN9Lb .JP6mTe.w5k6Yd {
+    border-radius: 8px !important;
   }
 
   .Lvwayc .XCZuF .Agku8b {
@@ -945,14 +949,49 @@
     fill: #161616 !important;
   }
 
-  /* 4px grid: header 104px, account rows exactly 56px (divider drawn inside the row, no 2px gaps), so rows land on whole pixels. */
+  /* The divider sits inside each 56px row. */
   .Lvwayc .XCZuF:not(._), .Lvwayc :is(.XCZuF > .isCFFd, .XCZuF .fHnZse) {
     gap: 0 !important;
   }
 
-  .Lvwayc .XCZuF .HEN9Lb {
-    box-sizing: border-box !important;
+  /* The identity and Manage button now stack. Let the disclosure control the list
+     directly so Google's cached max-height cannot clip it after a font or style change. */
+  .Lvwayc .isCFFd:has(.agfK1d[aria-expanded]) {
+    max-height: none !important;
+  }
+
+  .Lvwayc .isCFFd:has(.agfK1d[aria-expanded="false"]) .fHnZse {
+    display: none !important;
+  }
+
+  .Lvwayc .HEN9Lb:has(.kykVM) .PGoMbe {
     min-height: 104px !important;
+  }
+
+  .Lvwayc .HEN9Lb .MIO7jc {
+    color: #ddd !important;
+    background-color: #242424 !important;
+  }
+
+  .Lvwayc .HEN9Lb .DyC1Je {
+    background-color: #222 !important;
+    border-radius: 8px !important;
+  }
+
+  .Lvwayc .HEN9Lb .DyC1Je:hover {
+    background-color: #303030 !important;
+  }
+
+  /* On the Pro layout, two subscription actions and the basket arrive separately.
+     Keep the footer stationary while each 56px row and its 8px gap load. */
+  .Lvwayc .XCZuF:has(.kykVM) + div:has(+ .cCJzwc) {
+    display: flow-root;
+    min-height: 128px;
+  }
+
+  .Lvwayc .XCZuF:has(.kykVM) ~ .cCJzwc {
+    display: flow-root;
+    min-height: 64px;
   }
 
   .Lvwayc .XCZuF .fHnZse .iz5qmd {
@@ -965,14 +1004,11 @@
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
   }
 
-  /* One leading column: the header avatar ring's outer edge, 32px account avatars and 24px action icons all start at x=32 in the card; every label starts at x=76. */
-  /* Only when the 66px Pro ring is drawn: shift by its 5px overhang so the ring, not the photo, sits on the column. */
-  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.JP6mTe {
-    padding-left: 21px !important;
-  }
-
-  .Lvwayc .XCZuF .HEN9Lb:has(img.R1BIob) span.agfK1d {
-    padding-left: 7px !important;
+  /* Move only the photo inside its slot. Google balances padding against negative
+     margins on hover and focus, so overriding either moves the entire identity row. */
+  .Lvwayc .HEN9Lb:has(img.R1BIob) .zH8ZJ {
+    position: relative;
+    inset-inline-start: 5px;
   }
 
   /* Light-theme widget variant (e.g. Workspace-managed accounts) hard-codes #1f1f1f labels and a #d3e3fd "Default" chip. */
@@ -1002,13 +1038,9 @@
     justify-content: center !important;
   }
 
-  .Lvwayc .DgDbFe {
-    height: auto !important;
-    padding: 12px 0 16px !important;
-  }
-
-  .Lvwayc .DgDbFe .vZvJBb {
-    height: auto !important;
+  .Lvwayc .DgDbFe .BVnP4c {
+    height: 48px !important;
+    line-height: 48px !important;
   }
 
   .Lvwayc .Z6NXed {

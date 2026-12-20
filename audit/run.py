@@ -105,21 +105,51 @@ const injectPage = () => page.evaluate(%s, PAGE_CSS);
 const injectFrame = async () => { for (let i = 0; i < 25; i++) { try { await page.frameLocator(%s).locator('body').evaluate((_el, css) => (%s)(css), FRAME_CSS); return; } catch (e) { await wait(1000); } } throw new Error('frame never became reachable'); };
 %s
 %s
-await wait(5000);
-// A popup from another extension resets the tab's emulated size when it closes, so set it again here and insist on it.
+// Popup dismissal can reset emulation. Browser zoom also scales the requested size.
 const VIEWPORT = %s;
-if (VIEWPORT) for (let i = 0; ; i++) {
-  try { await browse.emulate({ viewport: VIEWPORT }); break; }
-  catch (e) { if (i > 20) throw e; await page.keyboard.press("Escape").catch(() => {}); await wait(500); }
+const readSize = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio }));
+const matchesSize = s => s.width === VIEWPORT.width && s.height === VIEWPORT.height;
+const wrongSize = s => [{ name: "CSS viewport", pass: false, detail: s }];
+async function ensureViewport() {
+  if (!VIEWPORT) return;
+  for (let i = 0; ; i++) {
+    try {
+      // Calibrate browser zoom at a known scale, then restore native pixel density.
+      // Forcing 2x during measurement shrinks cross-origin frames on a 1.33x display.
+      await browse.emulate({ viewport: VIEWPORT });
+      await wait(200);
+      const size = await readSize();
+      const zoom = size.dpr / VIEWPORT.deviceScaleFactor;
+      await browse.emulate({ viewport: {
+        ...VIEWPORT, deviceScaleFactor: 0,
+        width: Math.round(VIEWPORT.width * zoom), height: Math.round(VIEWPORT.height * zoom)
+      } });
+      await wait(200);
+      const actual = await readSize();
+      if (matchesSize(actual)) return;
+      if (i >= 2) return wrongSize(actual);
+    } catch (e) {
+      if (i >= 20) throw e;
+      await page.keyboard.press("Escape").catch(() => {});
+      await wait(500);
+    }
+  }
 }
+const initialError = await ensureViewport();
+if (initialError) return initialError;
 await injectPage();
 await setup();
 if (FRAME_CSS) await injectFrame();
 await wait(600);
+// Opening a panel can detach emulation. Restore the size without replaying clicks.
+if (VIEWPORT && !matchesSize(await readSize())) {
+  const finalError = await ensureViewport();
+  if (finalError) return finalError;
+}
 return await %s.evaluate(%s);
 """ % (
         json.dumps(page_css), json.dumps(frame_css), inject, json.dumps(frame or ""), inject,
-        setup_src, "await page.goto(%s);" % json.dumps(spec["url"]) if navigate else "", json.dumps(viewport), target, measure,
+        setup_src, "await page.goto(%s); await wait(5000);" % json.dumps(spec["url"]) if navigate else "", json.dumps(viewport), target, measure,
     )
 
 
@@ -161,6 +191,10 @@ def run_spec(spec: dict, reuse_tab: str | None = None) -> dict:
             continue
         tab = reuse_tab or m.group(1)
         try:
+            # Let page-load popups settle before emulating. Otherwise dismissal can
+            # detach the tab mid-script, resetting its size and pausing animations.
+            if not reuse_tab:
+                time.sleep(5)
             set_viewport(tab, int(w), int(h))
             raw = browse("execute", "--tab", tab, "--file", str(script), "--json", '{"timeoutMs": 170000}', timeout=180)
             # The result array is the first JSON value; browse may append notes such as "Page: moved … [truncated]".

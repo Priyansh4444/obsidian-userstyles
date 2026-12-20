@@ -6,9 +6,9 @@ viewports: 1440x900
 */
 async function setup() {
   await wait(3000);
-  const row = page.locator("tr.zA").first();
-  const bb = await row.boundingBox();
-  await page.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2);
+  // Use an already-read message and open its subject, avoiding row actions.
+  const row = page.locator("tr.zA.yO:not(:has(.boq)) .y6").filter({ visible: true }).first();
+  await row.click();
   await wait(3500);
   const open = await page.evaluate(() => { const p = document.querySelector(".MxSLJe"); return !!p && p.getBoundingClientRect().width > 0; });
   if (!open) { await page.locator('[aria-label="Ask Gemini"]').filter({ visible: true }).first().click(); await wait(7000); }

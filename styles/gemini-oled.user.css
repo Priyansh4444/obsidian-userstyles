@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gemini Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.3.18
+@version      1.3.19
 @description  Pure black Gemini with T3 Code-style glass, calmer corners, and sheen.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -370,7 +370,8 @@
     border-radius: 9999px !important;
   }
 
-  body.dark-theme input-area-v2 button:is(.send-button, [aria-label*="Send" i]):not([disabled], [aria-disabled="true"]) {
+  body.dark-theme input-area-v2 button:is(.send-button, [aria-label*="Send" i]):not([disabled], [aria-disabled="true"]),
+  body.dark-theme [data-testid="vega-composer"] button[data-test-id="send-button"]:enabled:not([aria-disabled="true"]) {
     background-color: #fff !important;
     color: #000 !important;
     box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(0 0 0 / 0.4);
@@ -583,6 +584,16 @@
       var(--obs-lens-rim),
       0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
     text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  }
+
+  /* The upload menu removes its vertical inset, putting keyboard focus against the rim. */
+  body.dark-theme .cdk-overlay-pane > gem-menu[menunavcontainer] {
+    padding-block: 8px !important;
+  }
+
+  /* The model picker's scrolling wrapper clips the inner rim at its native 20px corners. */
+  body.dark-theme .cdk-overlay-pane .popover-menu:has(> gem-menu) {
+    border-radius: 14px !important;
   }
 
   /* When Gemini nests gem-menu inside a mat menu panel, only the outer wrapper draws glass. */
@@ -887,8 +898,17 @@
   }
 
   /* Agent page (/agent). Its class names are hashed, so everything here hangs off test ids and roles. */
-  body.dark-theme [data-testid="chat-top-edge-fade"] {
+  body.dark-theme [data-testid="chat-top-edge-fade"],
+  body.dark-theme [data-testid="chat-header-underlay"] {
     background-color: #000 !important;
+  }
+
+  /* The logo extends to y80. Fade below it so scrolling text never cuts across it.
+     On narrow screens the logo lives outside the transcript header. */
+  body.dark-theme [data-testid="chat-header-underlay"],
+  body.dark-theme [data-testid="chat-top-edge-fade"]:has(+ div [data-testid="vega-thinking-header"]) {
+    min-height: 100px !important;
+    mask-image: linear-gradient(#000 80px, transparent 100px) !important;
   }
 
   body.dark-theme [data-testid="vega-shell"] > div:has([data-testid="vega-composer"])::before {
@@ -919,6 +939,11 @@
     padding-inline: 16px !important;
   }
 
+  /* Match the transcript's column, including when the Activity panel narrows it. */
+  body.dark-theme [data-testid="vega-composer"] {
+    max-width: 708px !important;
+  }
+
   body.dark-theme [data-testid="vega-composer"] form > div {
     border-radius: 12px !important;
     background-color: #0a0a0a !important;
@@ -940,6 +965,11 @@
   body.dark-theme [data-testid="vega-composer"] form button,
   body.dark-theme [data-testid="vega-composer"] form button::after {
     border-radius: 8px !important;
+  }
+
+  body.dark-theme [data-testid="vega-composer"] button[data-test-id="send-button"],
+  body.dark-theme [data-testid="vega-composer"] button[data-test-id="send-button"]::after {
+    border-radius: 9999px !important;
   }
 
   body.dark-theme [data-testid="vega-thread-scrubber-pill"] {
