@@ -1,0 +1,66 @@
+{
+ "spec": "gmail-reply",
+ "surface": "Gmail inline reply (Workspace, empty editor)",
+ "style": "gmail",
+ "version": "1.1.23",
+ "ran": "2026-12-19",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "message and Send share the left inset",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 180,
+     "values": [
+      226
+     ]
+    },
+    "name": "reply text legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "radii": [
+      14,
+      14,
+      14,
+      14
+     ]
+    },
+    "name": "recipient row and toolbar follow the outer corners",
+    "pass": true
+   },
+   {
+    "detail": {
+     "rings": [
+      true,
+      false,
+      false
+     ]
+    },
+    "name": "one rim around the whole reply",
+    "pass": true
+   },
+   {
+    "detail": {
+     "icons": [
+      true,
+      true
+     ]
+    },
+    "name": "dark reply sprites lightened",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

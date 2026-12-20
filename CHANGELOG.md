@@ -19,6 +19,7 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - *T3 Code liquid glass*: about a third of the previous GPU cost (two colour passes, one blur instead of three, a simpler map).
 
 ### 1.1.23
+- Inline replies have one continuous rounded frame and brighter reply and pop-out icons.
 - *Glass*: **Frosted obsidian** is the default again. A pick you made yourself in Stylus is kept.
 - *Glass*: the refracting pick is now **T3 Code liquid glass**, the same lens as the *Liquid Glass Ultra* T3 theme,
   with a darker tint so white text stays readable over bright pages.
@@ -111,6 +112,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gmail Obsidian
 
+### 1.1.23
+- Compose has readable Recipients and Subject labels, one divider per field, and rounded lower corners.
+  The writing hint clears the caret by 4px. Help me write has one outline around its prompt.
+- The account name and photo stay in place on hover. The switcher reserves room for late-loading Pro
+  actions, fits the expanded account list, and centres the close button in the top bar.
+
 ### 1.1.22
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
   or orange cast. The glass picks are unchanged.
@@ -166,6 +173,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.13
+- Use the same account switcher spacing as Gmail, including the stable profile row and compact footer.
+
 ### 1.0.12
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
   or orange cast. The glass picks are unchanged.
@@ -202,6 +212,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Apps launcher and Account switcher popovers shared with Gmail, on the 4px grid.
 
 ## Gemini Obsidian
+
+### 1.3.19
+- Align the Agent composer with reply text and keep scrolling messages clear of the logo.
+  The enabled Send button matches the round white control in regular chat.
+- Give upload menu highlights room at the edges and match the model picker's scroll area to its rounded corners.
 
 ### 1.3.18
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue

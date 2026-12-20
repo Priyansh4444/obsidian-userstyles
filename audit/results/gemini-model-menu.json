@@ -1,0 +1,28 @@
+{
+ "spec": "gemini-model-menu",
+ "surface": "Gemini model picker corners",
+ "style": "gemini",
+ "version": "1.3.19",
+ "ran": "2026-12-19",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 2,
+     "n": 5
+    },
+    "name": "model choices shown",
+    "pass": true
+   },
+   {
+    "detail": {
+     "clip": 14,
+     "rim": 14
+    },
+    "name": "scroll container follows the menu rim",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

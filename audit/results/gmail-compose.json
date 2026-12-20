@@ -1,0 +1,146 @@
+{
+ "spec": "gmail-compose",
+ "style": "gmail",
+ "surface": "Gmail Compose (Workspace, empty message)",
+ "ran": "2026-12-19",
+ "version": "1.1.23",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "fields and Send start 16px in",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 180,
+     "values": [
+      226
+     ]
+    },
+    "name": "message text legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      20
+     ],
+     "want": 20
+    },
+    "name": "writing hint clears the caret by 4px",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 130,
+     "values": [
+      145
+     ]
+    },
+    "name": "writing hint legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightness": 158
+    },
+    "name": "Recipients placeholder legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightness": 158
+    },
+    "name": "Subject placeholder legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "corners": [
+      14,
+      14
+     ]
+    },
+    "name": "floating window and content share rounded corners",
+    "pass": true
+   }
+  ],
+  "1024x768": [
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "fields and Send start 16px in",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 180,
+     "values": [
+      226
+     ]
+    },
+    "name": "message text legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      20
+     ],
+     "want": 20
+    },
+    "name": "writing hint clears the caret by 4px",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 130,
+     "values": [
+      145
+     ]
+    },
+    "name": "writing hint legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightness": 158
+    },
+    "name": "Recipients placeholder legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "brightness": 158
+    },
+    "name": "Subject placeholder legible",
+    "pass": true
+   },
+   {
+    "detail": {
+     "corners": [
+      14,
+      14
+     ]
+    },
+    "name": "floating window and content share rounded corners",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}
