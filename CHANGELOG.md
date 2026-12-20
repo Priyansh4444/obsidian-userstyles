@@ -213,6 +213,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Obsidian
 
+### 1.3.21
+- Blue messages in Chat and Agent have a fine blue-white edge with an extra highlight along the top.
+
 ### 1.3.20
 - Your messages use Gemini Agent’s blue in both regular chats and Agent. The fade on long messages matches the bubble.
 
