@@ -7,9 +7,10 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 | Surface | Spec | Style | Audited at | Current | Viewports | Checks | Status | Ran |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | Calendar event editor fields | `calendar-editor-fields` | calendar | 1.0.13 | 1.0.13 | 1440x900 | 6/6 | ✅ pass | 2026-12-19 |
-| Gemini Agent page (replies, composer, activity panel) | `gemini-agent` | gemini | 1.3.19 | 1.3.19 | 1440x900 | 9/9 | ✅ pass | 2026-12-19 |
-| Gemini model picker corners | `gemini-model-menu` | gemini | 1.3.19 | 1.3.19 | 1440x900 | 2/2 | ✅ pass | 2026-12-19 |
-| Gemini upload and tools menu | `gemini-upload-menu` | gemini | 1.3.19 | 1.3.19 | 1440x900 | 3/3 | ✅ pass | 2026-12-19 |
+| ChatGPT email draft layers (fixture) | `chatgpt-draft` | chatgpt | 1.1.14 | 1.1.14 | 1440x900 | 2/2 | ✅ pass | 2026-12-19 |
+| Gemini Agent page (replies, composer, activity panel) | `gemini-agent` | gemini | 1.3.20 | 1.3.20 | 1440x900 | 10/10 | ✅ pass | 2026-12-19 |
+| Gemini model picker corners | `gemini-model-menu` | gemini | 1.3.20 | 1.3.20 | 1440x900 | 2/2 | ✅ pass | 2026-12-19 |
+| Gemini upload and tools menu | `gemini-upload-menu` | gemini | 1.3.20 | 1.3.20 | 1440x900 | 3/3 | ✅ pass | 2026-12-19 |
 | Gmail Help me write (Workspace, empty prompt) | `gmail-compose-prompt` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 6/6 | ✅ pass | 2026-12-19 |
 | Gmail Compose (Workspace, empty message) | `gmail-compose` | gmail | 1.1.23 | 1.1.23 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-19 |
 | Gmail advanced-search form fields | `gmail-filter-fields` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 8/8 | ✅ pass | 2026-12-19 |
@@ -28,6 +29,5 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 
 ## Not yet covered
 
-- chatgpt
 - gemini-notebook
 - instagram

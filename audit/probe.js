@@ -99,7 +99,9 @@ const P = (() => {
         range.selectNodeContents(n);
         return r2(range.getBoundingClientRect().x - o.x);
       }).filter((v) => v !== null);
-      const ok = xs.length > 1 && Math.max(...xs) - Math.min(...xs) <= tol && (want === null || Math.abs(xs[0] - want) <= tol);
+      // A single heading can meet an explicit target. Comparing rows requires two.
+      const ok = xs.length >= (want === null ? 2 : 1) && Math.max(...xs) - Math.min(...xs) <= tol &&
+        (want === null || xs.every(x => Math.abs(x - want) <= tol));
       check(name, ok, { want, values: [...new Set(xs)] });
     },
     /** Text box is one line tall (height <= maxH). */

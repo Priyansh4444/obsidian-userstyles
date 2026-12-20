@@ -123,6 +123,13 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex(css, r":root\s*\{[^}]*font-family:\s*\"Google Sans\"")
         self.assertRegex(css, r"html,\s*body,\s*button,\s*input,\s*select,\s*textarea,\s*\.font-sans\s*\{[^}]*Google Sans")
 
+    def test_gemini_chat_shares_agent_blue_with_long_message_fade(self) -> None:
+        css = read_style("gemini-oled.user.css")
+        bubble = ".user-query-bubble-with-background"
+        shared = decls(css, bubble, '[data-testid="user-prompt-bubble"]')
+        self.assertIn("background-color: var(--obs-prompt-blue)", shared)
+        self.assertIn("var(--obs-prompt-blue)", decls(css, bubble + " .luminous-expand-fade"))
+
     def test_gemini_lightbox_canvas_plus_menu_calendar_and_daily_brief(self) -> None:
         css = read_style("gemini-oled.user.css")
         # Fullscreen image/video lightbox panel must not be dimmed/blurred out by dialog backdrop-filter.
