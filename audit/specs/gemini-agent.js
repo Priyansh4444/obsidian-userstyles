@@ -18,7 +18,13 @@ function checks(P) {
   const dark = (name, sel, limit) => P.check(name, document.querySelector(sel) && max(sel) <= limit, { brightest: document.querySelector(sel) ? max(sel) : null, limit });
   P.present("replies shown", '[data-testid="vega-response-bubble"]', 1);
   dark("replies near-black", '[data-testid="vega-response-bubble"]', 12);
-  dark("your messages neutral dark, not blue", '[data-testid="user-prompt-bubble"]', 28);
+  const prompt = '[data-testid="user-prompt-bubble"]';
+  const colors = [...new Set(P.all(prompt).map(e => getComputedStyle(e).backgroundColor))];
+  P.check("your messages use Gemini blue", colors.length > 0 && colors.every(color => {
+    const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
+    return a === 1 && b >= Math.max(r, g) + 48;
+  }), { colors });
+  P.legible("your message text stands out on blue", prompt + " p");
   // Gemini only draws this fade while the thread is scrolled under it.
   const fade = '[data-testid="chat-top-edge-fade"]';
   P.check("top fade pure black when drawn", !document.querySelector(fade) || max(fade) === 0, { drawn: !!document.querySelector(fade) });
