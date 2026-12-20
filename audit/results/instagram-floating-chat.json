@@ -1,0 +1,58 @@
+{
+ "spec": "instagram-floating-chat",
+ "surface": "Instagram floating Messages panel",
+ "style": "instagram",
+ "version": "1.1.15",
+ "ran": "2026-12-20",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 1,
+     "n": 1
+    },
+    "name": "floating inbox open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 0,
+     "n": 1,
+     "worst": 0
+    },
+    "name": "header has no blue cast",
+    "pass": true
+   },
+   {
+    "detail": {
+     "thread": [
+      0,
+      0,
+      0
+     ]
+    },
+    "name": "chat canvas black",
+    "pass": true
+   },
+   {
+    "detail": {
+     "border": [
+      32,
+      32,
+      32
+     ]
+    },
+    "name": "separator neutral",
+    "pass": true
+   },
+   {
+    "detail": {
+     "width": 0.9375
+    },
+    "name": "window rim visible",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

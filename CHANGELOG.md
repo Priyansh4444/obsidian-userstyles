@@ -6,6 +6,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.26
+- The video ⋮ menu gives Add to queue one rounded highlight on hover and keyboard focus. Home and search results now share 36px rows, 4px insets and aligned icons.
+
 ### 1.1.25
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
   or orange cast. The glass picks are unchanged.
@@ -331,6 +334,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.15
+- Floating Messages windows use a black conversation background, a neutral header and a fine outline. Blue outgoing messages keep their original color.
 
 ### 1.1.14
 - Explore shows a single Search label and a continuous dark field at desktop and narrow widths. Typed queries leave room for the clear button.

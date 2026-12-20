@@ -1,0 +1,160 @@
+{
+ "spec": "youtube-home-menu",
+ "surface": "YouTube Home \u22ee menu (Add to queue)",
+ "style": "youtube",
+ "version": "1.1.26",
+ "ran": "2026-12-20",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 4,
+     "n": 7
+    },
+    "name": "menu open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      35.99
+     ],
+     "want": 36
+    },
+    "name": "row heights",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "icon column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      51.99
+     ],
+     "want": 52
+    },
+    "name": "label column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "y",
+     "values": [
+      4
+     ],
+     "want": 4
+    },
+    "name": "first row inset",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "b",
+     "values": [
+      3.98
+     ],
+     "want": 4
+    },
+    "name": "last row inset",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "inner panel transparent",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "one highlight on Add to queue",
+    "pass": true
+   }
+  ],
+  "720x900": [
+   {
+    "detail": {
+     "min": 4,
+     "n": 7
+    },
+    "name": "menu open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      35.99
+     ],
+     "want": 36
+    },
+    "name": "row heights",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      16
+     ],
+     "want": 16
+    },
+    "name": "icon column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      51.99
+     ],
+     "want": 52
+    },
+    "name": "label column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "y",
+     "values": [
+      4
+     ],
+     "want": 4
+    },
+    "name": "first row inset",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "b",
+     "values": [
+      3.98
+     ],
+     "want": 4
+    },
+    "name": "last row inset",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "inner panel transparent",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "one highlight on Add to queue",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

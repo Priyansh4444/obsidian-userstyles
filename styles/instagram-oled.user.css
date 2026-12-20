@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Instagram Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.14
+@version      1.1.15
 @description  Pure black Instagram with neutral panels and T3 Code-style glass touches.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -302,6 +302,23 @@
   /* Leave 8px between a long query and the 20px clear button inset by 12px. */
   .__fb-dark-mode div > input[aria-label="Search input"]:has(~ div[role="button"][aria-label="Clear the search box"]) {
     padding-inline-end: 40px !important;
+  }
+
+  /* Floating chat resets these tokens inline, independently of the inbox theme. */
+  html.__fb-dark-mode [data-pagelet^="IGDChatTabsRootContent"] > div {
+    --ig-primary-background: 0, 0, 0 !important;
+    --ig-elevated-background: 10, 10, 10 !important;
+    --ig-secondary-background: 18, 18, 18 !important;
+    --ig-highlight-background: 24, 24, 24 !important;
+    --ig-separator: 32, 32, 32 !important;
+    --messenger-card-background: #101010 !important;
+    --secondary-text: #ababab !important;
+  }
+
+  /* Keep the chat window edge visible over a black feed. */
+  html.__fb-dark-mode [data-pagelet^="IGDChatTabsRootContent"] .x7r02ix:has(svg[aria-label="Expand"]) {
+    outline: 1px solid rgb(255 255 255 / 0.12);
+    outline-offset: -1px;
   }
 
   /* Floating Messages pill: dark glass with a top-lit rim. */
