@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         ChatGPT Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.13
+@version      1.1.14
 @description  Pure black ChatGPT with T3 Code-style glass, Google Sans UI, Iosevka code, and Vesper code colors.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -347,17 +347,13 @@
     border-color: rgb(255 255 255 / 0.11) !important;
   }
 
-  :root:is(.dark, [data-theme="dark"]) [class*="writing-block-surface"] {
+  /* The outline sits above the draft. Tint only the native background layer. */
+  :root:is(.dark, [data-theme="dark"]) [data-oai-writing-block-surface] {
+    --wb-surface-primary: #080808 !important;
     border-radius: 12px !important;
   }
 
-  :root:is(.dark, [data-theme="dark"]) [class*="writing-block-surface"] > div.pointer-events-none {
-    background-color: #080808 !important;
-    background-image: var(--oled-sheen) !important;
-    box-shadow: var(--oled-rim) !important;
-  }
-
-  :root:is(.dark, [data-theme="dark"]) [class*="writing-block-surface"] header {
+  :root:is(.dark, [data-theme="dark"]) [data-oai-writing-block-surface] header {
     background-color: rgb(255 255 255 / 0.025) !important;
     border-bottom: 1px solid rgb(255 255 255 / 0.06);
   }

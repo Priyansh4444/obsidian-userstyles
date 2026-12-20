@@ -1,0 +1,26 @@
+{
+ "spec": "chatgpt-draft",
+ "surface": "ChatGPT email draft layers (fixture)",
+ "style": "chatgpt",
+ "version": "1.1.14",
+ "ran": "2026-12-19",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "layers": 1
+    },
+    "name": "draft background stays near black",
+    "pass": true
+   },
+   {
+    "detail": {
+     "layers": 1
+    },
+    "name": "draft outline leaves text visible",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

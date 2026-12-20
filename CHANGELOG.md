@@ -213,6 +213,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Obsidian
 
+### 1.3.20
+- Your messages use Gemini Agent’s blue in both regular chats and Agent. The fade on long messages matches the bubble.
+
 ### 1.3.19
 - Align the Agent composer with reply text and keep scrolling messages clear of the logo.
   The enabled Send button matches the round white control in regular chat.
@@ -260,6 +263,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Glassy OLED composer, Library and Images tiles, prompt toggle.
 
 ## ChatGPT Obsidian
+
+### 1.1.14
+- Email drafts are readable again. The dark fill now sits behind the editor, leaving the outline above the text transparent.
 
 ### 1.1.13
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue

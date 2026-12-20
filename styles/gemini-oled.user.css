@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Gemini Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.3.19
+@version      1.3.20
 @description  Pure black Gemini with T3 Code-style glass, calmer corners, and sheen.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -397,13 +397,19 @@
     display: none !important;
   }
 
-  /* Conversation: near-black glass bubble, calmer corners, and clear right gutter when expandable. */
+  /* Use Gemini Agent's blue accent for outgoing messages in both chat views. */
+  body.dark-theme [data-testid="user-prompt-bubble"],
   body.dark-theme .user-query-bubble-with-background {
-    padding: 12px 18px !important;
+    --obs-prompt-blue: var(--lumi-sys-color-acc-color--accent, #1f3b9b);
     border-radius: 14px !important;
-    background-color: #0a0a0a !important;
+    background-color: var(--obs-prompt-blue) !important;
+    color: #fff !important;
     background-image: var(--oled-sheen);
     box-shadow: var(--oled-rim);
+  }
+
+  body.dark-theme .user-query-bubble-with-background {
+    padding: 12px 18px !important;
   }
 
   body.dark-theme .user-query-bubble-with-background:has(.luminous-toggle-container) {
@@ -415,10 +421,10 @@
     inset-inline-end: 14px !important;
   }
 
-  /* Long-message fade must end on the new bubble colour, not Gemini's grey. */
+  /* The long-message fade ends on the same blue as the bubble. */
   body.dark-theme .user-query-bubble-with-background .luminous-expand-fade {
     inset-inline-end: 0 !important;
-    background-image: linear-gradient(to right, rgb(10 10 10 / 0), rgb(10 10 10) 56px, rgb(10 10 10) 100%) !important;
+    background-image: linear-gradient(to right, transparent, var(--obs-prompt-blue) 56px) !important;
   }
 
   /* Keep the 40x40 hit button transparent; draw the compact 32x24 pill inside .luminous-toggle-pill. */
@@ -916,18 +922,11 @@
   }
 
   body.dark-theme [data-testid="vega-response-bubble"],
-  body.dark-theme [data-testid="user-prompt-bubble"],
   body.dark-theme [data-test-id$="-action-card"] {
     border-radius: 14px !important;
     background-color: #0c0c0c !important;
     background-image: var(--oled-sheen);
     box-shadow: var(--oled-rim);
-  }
-
-  /* Your own messages: one neutral step brighter than the replies, in place of Gemini's blue. */
-  body.dark-theme [data-testid="user-prompt-bubble"] {
-    background-color: #1c1c1c !important;
-    color: #fff !important;
   }
 
   /* Action cards: content starts in the same column as the text of the bubbles above (16px in). */
