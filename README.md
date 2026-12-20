@@ -49,7 +49,7 @@ Built for **Gemini**, **NotebookLM / Gemini Notebook**, **ChatGPT**, **YouTube**
     </td>
     <td width="50%">
       <a href="styles/instagram-oled.user.css"><img src="assets/thumbnails/instagram-obsidian.jpg" alt="Instagram Obsidian"></a>
-      <br><strong>Instagram Obsidian</strong> · <code>v1.1.13</code> — Pure black feed, DMs, Reels, and calmer post modals without stray focus rings (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/instagram-oled.user.css">Install</a>)
+      <br><strong>Instagram Obsidian</strong> · <code>v1.1.14</code> — Pure black feed, DMs, Reels, and calmer post modals without stray focus rings (<a href="https://raw.githubusercontent.com/Priyansh4444/obsidian-userstyles/main/styles/instagram-oled.user.css">Install</a>)
     </td>
   </tr>
 </table>
@@ -88,7 +88,7 @@ Full walkthrough & troubleshooting live in [`docs/INSTALL.md`](docs/INSTALL.md).
 | [YouTube Obsidian](styles/youtube-oled.user.css) | `1.1.25` | `youtube.com` | `#000` watch & browse pages, liquid-glass Sort-by/action menus, clean Shorts frame with ambient glow disabled |
 | [Calendar Obsidian](styles/calendar-oled.user.css) | `1.0.13` | `calendar.google.com`, `ogs.google.com` | Pure `#000` calendar grid, Obsidian glass menus, Google Apps/Account popovers, preserved category colors |
 | [Gemini Notebook Obsidian](styles/gemini-notebook-oled.user.css) | `1.1.9` | `notebook.google.com`, `notebooklm.google.com` | `#000` workspace & source cards with cohesive Obsidian borders & tooltips |
-| [Instagram Obsidian](styles/instagram-oled.user.css) | `1.1.13` | `instagram.com` | `#000` feed/Messages/Reels, neutral dark panels, focus-ring polish on dialog comment boxes |
+| [Instagram Obsidian](styles/instagram-oled.user.css) | `1.1.14` | `instagram.com` | `#000` feed/Messages/Reels, neutral dark panels, focus-ring polish on dialog comment boxes |
 
 ---
 

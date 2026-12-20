@@ -1,0 +1,435 @@
+{
+ "spec": "instagram-search",
+ "surface": "Instagram Explore search (idle and typing)",
+ "style": "instagram",
+ "version": "1.1.14",
+ "ran": "2026-12-20",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "singleLabel": true,
+     "visibleHint": true
+    },
+    "name": "one placeholder before and after focus",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      40,
+      40,
+      40
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle search surface has a fill and rim",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      40,
+      40,
+      40
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle input and click target fit the slot",
+    "pass": true
+   },
+   {
+    "detail": {
+     "radius": 12
+    },
+    "name": "active field stays painted",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input stays in its wrapper",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icons centered on query",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 140,
+     "values": [
+      227
+     ]
+    },
+    "name": "query readable",
+    "pass": true
+   },
+   {
+    "detail": {
+     "gap": 8,
+     "padding": 40
+    },
+    "name": "text clears the button",
+    "pass": true
+   },
+   {
+    "detail": {
+     "width": 1440
+    },
+    "name": "field fits the viewport",
+    "pass": true
+   }
+  ],
+  "1024x768": [
+   {
+    "detail": {
+     "singleLabel": true,
+     "visibleHint": true
+    },
+    "name": "one placeholder before and after focus",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      40,
+      40,
+      40
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle search surface has a fill and rim",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      40,
+      40,
+      40
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle input and click target fit the slot",
+    "pass": true
+   },
+   {
+    "detail": {
+     "radius": 12
+    },
+    "name": "active field stays painted",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input stays in its wrapper",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icons centered on query",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 140,
+     "values": [
+      227
+     ]
+    },
+    "name": "query readable",
+    "pass": true
+   },
+   {
+    "detail": {
+     "gap": 8,
+     "padding": 40
+    },
+    "name": "text clears the button",
+    "pass": true
+   },
+   {
+    "detail": {
+     "width": 1024
+    },
+    "name": "field fits the viewport",
+    "pass": true
+   }
+  ],
+  "768x700": [
+   {
+    "detail": {
+     "singleLabel": true,
+     "visibleHint": true
+    },
+    "name": "one placeholder before and after focus",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      40,
+      40,
+      40
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle search surface has a fill and rim",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      40,
+      40,
+      40
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle input and click target fit the slot",
+    "pass": true
+   },
+   {
+    "detail": {
+     "radius": 12
+    },
+    "name": "active field stays painted",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input stays in its wrapper",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icons centered on query",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 140,
+     "values": [
+      227
+     ]
+    },
+    "name": "query readable",
+    "pass": true
+   },
+   {
+    "detail": {
+     "gap": 8,
+     "padding": 40
+    },
+    "name": "text clears the button",
+    "pass": true
+   },
+   {
+    "detail": {
+     "width": 768
+    },
+    "name": "field fits the viewport",
+    "pass": true
+   }
+  ],
+  "720x900": [
+   {
+    "detail": {
+     "singleLabel": true,
+     "visibleHint": true
+    },
+    "name": "one placeholder before and after focus",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      36,
+      36,
+      36
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle search surface has a fill and rim",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      36,
+      36,
+      36
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle input and click target fit the slot",
+    "pass": true
+   },
+   {
+    "detail": {
+     "radius": 12
+    },
+    "name": "active field stays painted",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input stays in its wrapper",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icons centered on query",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 140,
+     "values": [
+      227
+     ]
+    },
+    "name": "query readable",
+    "pass": true
+   },
+   {
+    "detail": {
+     "gap": 8,
+     "padding": 40
+    },
+    "name": "text clears the button",
+    "pass": true
+   },
+   {
+    "detail": {
+     "width": 720
+    },
+    "name": "field fits the viewport",
+    "pass": true
+   }
+  ],
+  "400x840": [
+   {
+    "detail": {
+     "singleLabel": true,
+     "visibleHint": true
+    },
+    "name": "one placeholder before and after focus",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      36,
+      36,
+      36
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle search surface has a fill and rim",
+    "pass": true
+   },
+   {
+    "detail": {
+     "heights": [
+      36,
+      36,
+      36
+     ],
+     "painted": true,
+     "singleLabel": true
+    },
+    "name": "idle input and click target fit the slot",
+    "pass": true
+   },
+   {
+    "detail": {
+     "radius": 12
+    },
+    "name": "active field stays painted",
+    "pass": true
+   },
+   {
+    "detail": {
+     "inset": 0,
+     "n": 1,
+     "off": []
+    },
+    "name": "input stays in its wrapper",
+    "pass": true
+   },
+   {
+    "detail": {
+     "n": 2,
+     "off": []
+    },
+    "name": "icons centered on query",
+    "pass": true
+   },
+   {
+    "detail": {
+     "minDelta": 140,
+     "values": [
+      227
+     ]
+    },
+    "name": "query readable",
+    "pass": true
+   },
+   {
+    "detail": {
+     "gap": 8,
+     "padding": 40
+    },
+    "name": "text clears the button",
+    "pass": true
+   },
+   {
+    "detail": {
+     "width": 400
+    },
+    "name": "field fits the viewport",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

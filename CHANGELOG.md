@@ -332,6 +332,10 @@ Older history: `git log`.
 
 ## Instagram Obsidian
 
+### 1.1.14
+- Explore shows a single Search label and a continuous dark field at desktop and narrow widths. Typed queries leave room for the clear button.
+- Search fields follow Instagram’s native height so they fit the Explore and Messages headers.
+
 ### 1.1.13
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
   or orange cast. The glass picks are unchanged.
