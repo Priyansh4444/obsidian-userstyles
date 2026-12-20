@@ -2,7 +2,7 @@
  "spec": "gemini-agent",
  "surface": "Gemini Agent page (replies, composer, activity panel)",
  "style": "gemini",
- "version": "1.3.20",
+ "version": "1.3.21",
  "ran": "2026-12-19",
  "viewports": {
   "1440x900": [
@@ -29,6 +29,13 @@
      ]
     },
     "name": "your messages use Gemini blue",
+    "pass": true
+   },
+   {
+    "detail": {
+     "bubbles": 8
+    },
+    "name": "blue prompts have a continuous 1px inset rim",
     "pass": true
    },
    {
@@ -81,7 +88,7 @@
    {
     "detail": {
      "values": [
-      27.99
+      27.43
      ],
      "want": 28
     },
@@ -92,7 +99,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      27.99
+      27.43
      ],
      "want": 28
     },

@@ -24,6 +24,9 @@ function checks(P) {
     const [r, g, b, a = 1] = color.match(/[\d.]+/g).map(Number);
     return a === 1 && b >= Math.max(r, g) + 48;
   }), { colors });
+  const rims = P.all(prompt).map(e => getComputedStyle(e).boxShadow);
+  P.check("blue prompts have a continuous 1px inset rim", rims.length && rims.every(shadow =>
+    shadow.includes("0px 0px 0px 1px inset")), { bubbles: rims.length });
   P.legible("your message text stands out on blue", prompt + " p");
   // Gemini only draws this fade while the thread is scrolled under it.
   const fade = '[data-testid="chat-top-edge-fade"]';
