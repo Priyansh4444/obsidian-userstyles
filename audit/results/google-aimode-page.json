@@ -2,8 +2,8 @@
  "spec": "google-aimode-page",
  "surface": "Google AI Mode page (header, collapsed rail, loading glow)",
  "style": "google",
- "version": "1.0.18",
- "ran": "2026-12-17",
+ "version": "1.0.19",
+ "ran": "2026-12-20",
  "viewports": {
   "1440x900": [
    {

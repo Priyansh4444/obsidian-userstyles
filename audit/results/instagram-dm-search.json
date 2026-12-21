@@ -2,7 +2,7 @@
  "spec": "instagram-dm-search",
  "surface": "Instagram Messages search",
  "style": "instagram",
- "version": "1.1.15",
+ "version": "1.1.16",
  "ran": "2026-12-20",
  "viewports": {
   "1440x900": [

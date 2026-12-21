@@ -6,30 +6,30 @@ CI fails if a recorded audit fails or is older than the style's current `@versio
 
 | Surface | Spec | Style | Audited at | Current | Viewports | Checks | Status | Ran |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| Calendar event editor fields | `calendar-editor-fields` | calendar | 1.0.13 | 1.0.13 | 1440x900 | 6/6 | ✅ pass | 2026-12-19 |
-| ChatGPT email draft layers (fixture) | `chatgpt-draft` | chatgpt | 1.1.14 | 1.1.14 | 1440x900 | 2/2 | ✅ pass | 2026-12-19 |
-| Gemini Agent page (replies, composer, activity panel) | `gemini-agent` | gemini | 1.3.21 | 1.3.21 | 1440x900 | 11/11 | ✅ pass | 2026-12-19 |
-| Gemini model picker corners | `gemini-model-menu` | gemini | 1.3.21 | 1.3.21 | 1440x900 | 2/2 | ✅ pass | 2026-12-19 |
-| Gemini upload and tools menu | `gemini-upload-menu` | gemini | 1.3.21 | 1.3.21 | 1440x900 | 3/3 | ✅ pass | 2026-12-19 |
-| Gmail Help me write (Workspace, empty prompt) | `gmail-compose-prompt` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 6/6 | ✅ pass | 2026-12-19 |
-| Gmail Compose (Workspace, empty message) | `gmail-compose` | gmail | 1.1.23 | 1.1.23 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-19 |
-| Gmail advanced-search form fields | `gmail-filter-fields` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 8/8 | ✅ pass | 2026-12-19 |
-| Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 9/9 | ✅ pass | 2026-12-19 |
-| Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 10/10 | ✅ pass | 2026-12-19 |
-| Gmail inline reply (Workspace, empty editor) | `gmail-reply` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 5/5 | ✅ pass | 2026-12-19 |
-| Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.23 | 1.1.23 | 1440x900 | 8/8 | ✅ pass | 2026-12-19 |
-| Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.18 | 1.0.18 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-19 |
-| Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.18 | 1.0.18 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-17 |
-| Instagram Messages search | `instagram-dm-search` | instagram | 1.1.15 | 1.1.15 | 1440x900 1024x768 | 6/6 | ✅ pass | 2026-12-20 |
-| Instagram floating Messages panel | `instagram-floating-chat` | instagram | 1.1.15 | 1.1.15 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
-| Instagram Explore search (idle and typing) | `instagram-search` | instagram | 1.1.15 | 1.1.15 | 1440x900 1024x768 768x700 720x900 400x840 | 45/45 | ✅ pass | 2026-12-20 |
-| Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.23 | 1.1.23 | 1440x900 1024x600 | 20/20 | ✅ pass | 2026-12-19 |
-| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.26 | 1.1.26 | 1440x900 | 8/8 | ✅ pass | 2026-12-20 |
-| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.26 | 1.1.26 | 1440x900 | 11/11 | ✅ pass | 2026-12-20 |
-| YouTube Home ⋮ menu (Add to queue) | `youtube-home-menu` | youtube | 1.1.26 | 1.1.26 | 1440x900 720x900 | 16/16 | ✅ pass | 2026-12-20 |
-| YouTube notifications panel (refracting glass pick) | `youtube-notifications` | youtube | 1.1.26 | 1.1.26 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
-| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.26 | 1.1.26 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-20 |
-| YouTube video ⋮ menu (search results) | `youtube-video-menu` | youtube | 1.1.26 | 1.1.26 | 1440x900 720x900 | 10/10 | ✅ pass | 2026-12-20 |
+| Calendar event editor fields | `calendar-editor-fields` | calendar | 1.0.14 | 1.0.14 | 1440x900 | 6/6 | ✅ pass | 2026-12-20 |
+| ChatGPT email draft layers (fixture) | `chatgpt-draft` | chatgpt | 1.1.15 | 1.1.15 | 1440x900 | 2/2 | ✅ pass | 2026-12-20 |
+| Gemini Agent page (replies, composer, activity panel) | `gemini-agent` | gemini | 1.3.22 | 1.3.22 | 1440x900 | 11/11 | ✅ pass | 2026-12-20 |
+| Gemini model picker corners | `gemini-model-menu` | gemini | 1.3.22 | 1.3.22 | 1440x900 | 2/2 | ✅ pass | 2026-12-20 |
+| Gemini upload and tools menu | `gemini-upload-menu` | gemini | 1.3.22 | 1.3.22 | 1440x900 | 3/3 | ✅ pass | 2026-12-20 |
+| Gmail Help me write (Workspace, empty prompt) | `gmail-compose-prompt` | gmail | 1.1.24 | 1.1.24 | 1440x900 | 6/6 | ✅ pass | 2026-12-20 |
+| Gmail Compose (Workspace, empty message) | `gmail-compose` | gmail | 1.1.24 | 1.1.24 | 1440x900 1024x768 | 10/10 | ✅ pass | 2026-12-20 |
+| Gmail advanced-search form fields | `gmail-filter-fields` | gmail | 1.1.24 | 1.1.24 | 1440x900 | 8/8 | ✅ pass | 2026-12-20 |
+| Gmail Gemini side panel suggestion chips | `gmail-gemini-chips` | gmail | 1.1.24 | 1.1.24 | 1440x900 | 9/9 | ✅ pass | 2026-12-20 |
+| Gmail Gemini side panel ☰ menu | `gmail-gemini-menu` | gmail | 1.1.24 | 1.1.24 | 1440x900 | 10/10 | ✅ pass | 2026-12-20 |
+| Gmail inline reply (Workspace, empty editor) | `gmail-reply` | gmail | 1.1.24 | 1.1.24 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
+| Gmail Chat status menu (Workspace account) | `gmail-status-flyout` | gmail | 1.1.24 | 1.1.24 | 1440x900 | 8/8 | ✅ pass | 2026-12-20 |
+| Google AI Mode composer (+, mic, Send) | `google-aimode-composer` | google | 1.0.19 | 1.0.19 | 1440x900 1024x768 | 14/14 | ✅ pass | 2026-12-20 |
+| Google AI Mode page (header, collapsed rail, loading glow) | `google-aimode-page` | google | 1.0.19 | 1.0.19 | 1440x900 990x700 | 12/12 | ✅ pass | 2026-12-20 |
+| Instagram Messages search | `instagram-dm-search` | instagram | 1.1.16 | 1.1.16 | 1440x900 1024x768 | 6/6 | ✅ pass | 2026-12-20 |
+| Instagram floating Messages panel | `instagram-floating-chat` | instagram | 1.1.16 | 1.1.16 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
+| Instagram Explore search (idle and typing) | `instagram-search` | instagram | 1.1.16 | 1.1.16 | 1440x900 1024x768 768x700 720x900 400x840 | 45/45 | ✅ pass | 2026-12-20 |
+| Google Account switcher popover (Gmail) | `ogs-account-switcher` | gmail | 1.1.24 | 1.1.24 | 1440x900 1024x600 | 20/20 | ✅ pass | 2026-12-20 |
+| YouTube notification bell menu (Subscriptions) | `youtube-bell-menu` | youtube | 1.1.27 | 1.1.27 | 1440x900 | 8/8 | ✅ pass | 2026-12-20 |
+| YouTube confirm dialog (Unsubscribe; only Cancel is ever pressed) | `youtube-confirm-dialog` | youtube | 1.1.27 | 1.1.27 | 1440x900 | 11/11 | ✅ pass | 2026-12-20 |
+| YouTube Home ⋮ menu (Add to queue) | `youtube-home-menu` | youtube | 1.1.27 | 1.1.27 | 1440x900 720x900 | 16/16 | ✅ pass | 2026-12-20 |
+| YouTube notifications panel (refracting glass pick) | `youtube-notifications` | youtube | 1.1.27 | 1.1.27 | 1440x900 | 5/5 | ✅ pass | 2026-12-20 |
+| YouTube search field + suggestions | `youtube-search` | youtube | 1.1.27 | 1.1.27 | 1440x900 760x600 660x600 | 36/36 | ✅ pass | 2026-12-20 |
+| YouTube video ⋮ menu (search results) | `youtube-video-menu` | youtube | 1.1.27 | 1.1.27 | 1440x900 720x900 | 10/10 | ✅ pass | 2026-12-20 |
 
 ## Not yet covered
 
