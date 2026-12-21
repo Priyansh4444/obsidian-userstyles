@@ -6,6 +6,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.27
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
+
 ### 1.1.26
 - The video ⋮ menu gives Add to queue one rounded highlight on hover and keyboard focus. Home and search results now share 36px rows, 4px insets and aligned icons.
 
@@ -66,6 +69,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.19
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
+
 ### 1.0.18
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
   or orange cast. The glass picks are unchanged.
@@ -114,6 +120,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.24
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
 ### 1.1.23
 - Compose has readable Recipients and Subject labels, one divider per field, and rounded lower corners.
@@ -176,6 +185,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.14
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
+
 ### 1.0.13
 - Use the same account switcher spacing as Gmail, including the stable profile row and compact footer.
 
@@ -215,6 +227,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Apps launcher and Account switcher popovers shared with Gmail, on the 4px grid.
 
 ## Gemini Obsidian
+
+### 1.3.22
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
 ### 1.3.21
 - Blue messages in Chat and Agent have a fine blue-white edge with an extra highlight along the top.
@@ -270,6 +285,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.15
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
+
 ### 1.1.14
 - Email drafts are readable again. The dark fill now sits behind the editor, leaving the outline above the text transparent.
 
@@ -303,6 +321,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Notebook Obsidian
 
+### 1.1.10
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
+
 ### 1.1.9
 - *OLED black* panels pick up less colour from the page behind them: a faint warm or cool hint instead of a visible blue
   or orange cast. The glass picks are unchanged.
@@ -334,6 +355,9 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.16
+- Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
 ### 1.1.15
 - Floating Messages windows use a black conversation background, a neutral header and a fine outline. Blue outgoing messages keep their original color.

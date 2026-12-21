@@ -1,13 +1,47 @@
 /* ==UserStyle==
 @name         ChatGPT Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.14
+@version      1.1.15
 @description  Pure black ChatGPT with T3 Code-style glass, Google Sans UI, Iosevka code, and Vesper code colors.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
 ==/UserStyle== */
 
 @-moz-document domain("chatgpt.com") {
+  /* Button press. Leave transform available for the site's positioning. */
+  @media (prefers-reduced-motion: no-preference) {
+    button,
+    input:is([type="button"], [type="submit"], [type="reset"], [type="image"]),
+    [role="button"],
+    [role="menuitem"],
+    .T-I,
+    .J-Z-I {
+      /* Include the common hover and focus properties in the transition list. */
+      &:not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"]) {
+        transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1),
+          background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+          box-shadow 150ms ease, opacity 150ms ease, border-radius 350ms ease !important;
+
+        /* Only the innermost pressed control moves. */
+        &:active:not(:focus-visible):not(:has(
+          button:active, [role="button"]:active, [role="menuitem"]:active, .T-I:active, .J-Z-I:active,
+          input:active, textarea:active, [contenteditable]:active, [role="textbox"]:active)) {
+          scale: 0.97 !important;
+
+          /* Restore the outer 1.5% of the hit area while pressed. Site pseudo-elements win. */
+          @layer obsidian-hit-area {
+            &::after {
+              content: "";
+              position: absolute;
+              inset: -1.55%;
+              z-index: -1;
+            }
+          }
+        }
+      }
+    }
+  }
+
   /* Glass style (Stylus ⚙ option "Glass"): 0 = the original OLED black, 2 = refracting, 1 = clear, 1.35 = ultra clear.
      Every value below is derived from that one number, so the CSS needs no preprocessor. Like Apple's glass,
      the light lives in thin top-left / bottom-right rim lines; there are no glow blobs or inner haze. */

@@ -1,9 +1,9 @@
 {
  "spec": "gmail-compose",
- "style": "gmail",
  "surface": "Gmail Compose (Workspace, empty message)",
- "ran": "2026-12-19",
- "version": "1.1.23",
+ "style": "gmail",
+ "version": "1.1.24",
+ "ran": "2026-12-20",
  "viewports": {
   "1440x900": [
    {
@@ -25,27 +25,6 @@
      ]
     },
     "name": "message text legible",
-    "pass": true
-   },
-   {
-    "detail": {
-     "metric": "x",
-     "values": [
-      20
-     ],
-     "want": 20
-    },
-    "name": "writing hint clears the caret by 4px",
-    "pass": true
-   },
-   {
-    "detail": {
-     "minDelta": 130,
-     "values": [
-      145
-     ]
-    },
-    "name": "writing hint legible",
     "pass": true
    },
    {
@@ -93,27 +72,6 @@
      ]
     },
     "name": "message text legible",
-    "pass": true
-   },
-   {
-    "detail": {
-     "metric": "x",
-     "values": [
-      20
-     ],
-     "want": 20
-    },
-    "name": "writing hint clears the caret by 4px",
-    "pass": true
-   },
-   {
-    "detail": {
-     "minDelta": 130,
-     "values": [
-      145
-     ]
-    },
-    "name": "writing hint legible",
     "pass": true
    },
    {

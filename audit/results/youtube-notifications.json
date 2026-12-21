@@ -2,7 +2,7 @@
  "spec": "youtube-notifications",
  "surface": "YouTube notifications panel (refracting glass pick)",
  "style": "youtube",
- "version": "1.1.26",
+ "version": "1.1.27",
  "ran": "2026-12-20",
  "viewports": {
   "1440x900": [

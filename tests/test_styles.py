@@ -100,6 +100,26 @@ class StyleSuiteValidationTests(unittest.TestCase):
 class StaticUiRegressionTests(unittest.TestCase):
     """Lock down specific visual regressions diagnosed & verified during development."""
 
+    def test_button_press_is_consistent_in_every_document(self) -> None:
+        reference = None
+        for path in sorted(STYLES_DIR.glob("*.user.css")):
+            for section in parse_moz_document_sections(path.read_text()):
+                with self.subTest(style=path.name, targets=section.targets):
+                    match = re.search(
+                        r"@media \(prefers-reduced-motion: no-preference\) \{.*?^  \}",
+                        section.body, re.M | re.S,
+                    )
+                    self.assertIsNotNone(match)
+                    block = match.group()
+                    reference = reference or block
+                    self.assertEqual(block, reference)
+                    self.assertIn("transition: scale 150ms", block)
+                    self.assertIn("scale: 0.97 !important", block)
+                    self.assertIn(":active:not(:focus-visible):not(:has(", block)
+                    self.assertIn(":disabled", block)
+                    self.assertIn('[aria-disabled="true"]', block)
+                    self.assertNotIn("transform:", block)
+
     def test_shared_google_workspace_popovers_are_order_independent(self) -> None:
         gmail = parse_moz_document_sections(read_style("gmail-oled.user.css"))[1]
         calendar = parse_moz_document_sections(read_style("calendar-oled.user.css"))[1]
