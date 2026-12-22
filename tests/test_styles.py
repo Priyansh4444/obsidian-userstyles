@@ -6,6 +6,7 @@ import base64
 import json
 import re
 import struct
+import subprocess
 import sys
 import unittest
 import urllib.parse
@@ -100,25 +101,26 @@ class StyleSuiteValidationTests(unittest.TestCase):
 class StaticUiRegressionTests(unittest.TestCase):
     """Lock down specific visual regressions diagnosed & verified during development."""
 
-    def test_button_press_is_consistent_in_every_document(self) -> None:
-        reference = None
+    def test_motion_blocks_match_their_generator(self) -> None:
+        result = subprocess.run(
+            [sys.executable, str(STYLES_DIR.parent / "scripts" / "apply_motion.py"), "--check"],
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_motion_is_shared_by_every_document(self) -> None:
         for path in sorted(STYLES_DIR.glob("*.user.css")):
             for section in parse_moz_document_sections(path.read_text()):
                 with self.subTest(style=path.name, targets=section.targets):
-                    match = re.search(
-                        r"@media \(prefers-reduced-motion: no-preference\) \{.*?^  \}",
-                        section.body, re.M | re.S,
-                    )
-                    self.assertIsNotNone(match)
-                    block = match.group()
-                    reference = reference or block
-                    self.assertEqual(block, reference)
-                    self.assertIn("transition: scale 150ms", block)
-                    self.assertIn("scale: 0.97 !important", block)
-                    self.assertIn(":active:not(:focus-visible):not(:has(", block)
+                    block = section.body.split("/* motion:start", 1)[1].split("/* motion:end */", 1)[0]
+                    self.assertIn("prefers-reduced-motion: no-preference", block)
+                    self.assertIn(":active:not(:focus-visible", block)
                     self.assertIn(":disabled", block)
                     self.assertIn('[aria-disabled="true"]', block)
-                    self.assertNotIn("transform:", block)
+                    # Three depths, so an icon and a full-width row move by about the same distance.
+                    self.assertEqual(set(re.findall(r"--obs-press: ([\d.]+)", block)) - {"0.94", "0.97", "0.985"}, set())
+                    # The site keeps `transform` for its own layout.
+                    self.assertNotRegex(block, r"[\s;{]transform:")
 
     def test_shared_google_workspace_popovers_are_order_independent(self) -> None:
         gmail = parse_moz_document_sections(read_style("gmail-oled.user.css"))[1]
@@ -380,7 +382,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn(".J09ahd.TanRXd:has(.Fgl6fe-fmcmS-yrriRe)", cal)
         self.assertIn(".Fgl6fe-fmcmS-BdhkG-ksKsZd", cal)
         self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', cal)
-        chips = re.search(r"\.GTG3wb[^{}]*\[data-eventchip\]:not\(\.vEJ0bc\)[^{}]*\{[^}]*background-color:\s*#141414\s*!important;[^}]*transition:\s*none", cal)
+        chips = re.search(r"\.GTG3wb[^{}]*\[data-eventchip\]:not\(\.vEJ0bc\)[^{}]*\{[^}]*background-color:\s*#141414\s*!important;", cal)
         self.assertIsNotNone(chips)
 
         gmail = read_style("gmail-oled.user.css")
@@ -409,7 +411,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         gem = read_style("gemini-oled.user.css")
         self.assertRegex(
             gem,
-            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*rgb\(10 10 10 / 0\.88\)\s*!important;",
+            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#0a0a0a\s*!important;",
         )
 
         gpt = read_style("chatgpt-oled.user.css")

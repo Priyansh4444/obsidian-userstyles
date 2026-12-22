@@ -141,6 +141,8 @@ await injectPage();
 await setup();
 if (FRAME_CSS) await injectFrame();
 await wait(600);
+// A tab in the background can hold a menu on the first frame of its entrance. Measure it once it has arrived.
+await page.evaluate(() => document.getAnimations().forEach(a => /^obsidian-(pop|fade)$/.test(a.animationName) && a.finish()));
 // Opening a panel can detach emulation. Restore the size without replaying clicks.
 if (VIEWPORT && !matchesSize(await readSize())) {
   const finalError = await ensureViewport();
@@ -170,7 +172,26 @@ def set_viewport(tab: str, w: int, h: int) -> None:
     raise SystemExit(f"tab {tab}: the browser never accepted a {w}x{h} viewport")
 
 
+INTERRUPTED = "nother extension's"
+
+
+def interrupted(checks: list[dict]) -> bool:
+    """A password manager or passkey popup took the tab over, so nothing was measured."""
+    return any(c["name"] == "run" and INTERRUPTED in str(c.get("detail")) for c in checks)
+
+
 def run_spec(spec: dict, reuse_tab: str | None = None) -> dict:
+    out = measure_spec(spec, reuse_tab)
+    for _ in range(6):
+        again = [vp for vp, checks in out["viewports"].items() if interrupted(checks)]
+        if not again:
+            break
+        out["viewports"].update(measure_spec({**spec, "viewports": again}, reuse_tab)["viewports"])
+    out["pass"] = all(c["pass"] for cs in out["viewports"].values() for c in cs) and bool(out["viewports"])
+    return out
+
+
+def measure_spec(spec: dict, reuse_tab: str | None = None) -> dict:
     script = AUDIT / ".run.js"
     out = {
         "spec": spec["name"], "surface": spec["surface"], "style": spec["style"],
@@ -201,7 +222,7 @@ def run_spec(spec: dict, reuse_tab: str | None = None) -> dict:
             try:
                 checks, _ = json.JSONDecoder().raw_decode(raw[raw.index("[{"):])
             except (ValueError, json.JSONDecodeError):
-                checks = [{"name": "run", "pass": False, "detail": {"error": raw.strip().splitlines()[-1][:200] if raw.strip() else "no output"}}]
+                checks = [{"name": "run", "pass": False, "detail": {"error": " ".join(raw.strip().splitlines()[-4:])[:300] if raw.strip() else "no output"}}]
             out["viewports"][vp] = checks
         finally:
             if not reuse_tab:
