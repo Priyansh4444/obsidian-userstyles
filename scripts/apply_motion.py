@@ -92,6 +92,10 @@ SITES: dict[str, list[dict]] = {
                  'a[role="link"]:is([href="/"], [href="/reels/"], [href="/direct/inbox/"], [href="/explore/"], [href="#"]) > div',
                  "button._afxw"],
         "row": ['[role="button"]:has([title])'],
+        # Instagram eases these itself (hover 105%, press 93-98%, then the heart pops); a second dip fights the like.
+        # The last two are the photo and the comments, which are "buttons" only so a double tap can like them.
+        "still": [".x1jplu5e", ".x51sbo7", ".xgwqcfx", ".xk4oym4", ".xpzwpp9", ".xvruv2t", ".x19kf12q", ".xd3so5o",
+                  ".x11s1u7o", "._aagu", ".xggy1nq.x11njtxf.x1qjc9v5"],
     }],
     "youtube": [{
         "icon": ["button.yt-icon-button", "button.ytd-topbar-menu-button-renderer", ".ytSpecButtonShapeNextIconButton",

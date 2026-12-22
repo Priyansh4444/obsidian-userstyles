@@ -197,7 +197,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertRegex(css, r"yt-button-renderer#confirm-button button\s*\{[^}]*background-color:\s*#f1f1f1\s*!important;")
         self.assertRegex(
             css,
-            r"tp-yt-paper-listbox\.yt-dropdown-menu\.yt-dropdown-menu\s*\{[^}]*background-color:\s*#090909\s*!important;",
+            r"tp-yt-paper-listbox\.yt-dropdown-menu\.yt-dropdown-menu\s*\{[^}]*background-color:\s*#060606\s*!important;",
         )
         self.assertIn("display: none !important;", decls(css, "#shorts-cinematic-container"))
         self.assertRegex(css, r"ytd-reel-video-renderer #cinematic-container, ytd-shorts #cinematics\)\s*\{[^}]*display:\s*none\s*!important;")
@@ -208,7 +208,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         for sel in (".ytThumbnailViewModelCinematic", "ytd-playlist-custom-thumbnail-renderer[watch-feed-thumbnail]"):
             self.assertRegex(decls(css, sel), r"border-radius:\s*12px\s*!important;[^}]*overflow:\s*hidden\s*!important;")
         self.assertIn("yt-list-view-model", css)
-        self.assertIn("--yt-active-playlist-panel-background-color: #101010 !important;", css)
+        self.assertIn("--yt-active-playlist-panel-background-color: #0b0b0b !important;", css)
         self.assertRegex(
             css,
             r"\.ytSearchboxComponentHostIsFocused\.ytSearchboxComponentHostUnified\s*\{[^}]*margin-top:\s*4px\s*!important;",
@@ -307,7 +307,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Studio notice banner must clear the native purple-blue linear-gradient.
         self.assertRegex(
             css,
-            r"\.artifact-callout\s*\{[^}]*background-color:\s*#101010\s*!important;[^}]*background-image:\s*var\(--oled-sheen\)\s*!important;",
+            r"\.artifact-callout\s*\{[^}]*background-color:\s*#0b0b0b\s*!important;[^}]*background-image:\s*var\(--oled-sheen\)\s*!important;",
         )
         self.assertIn("button.jump-to-bottom-button", css)
 
@@ -334,7 +334,7 @@ class StaticUiRegressionTests(unittest.TestCase):
         # Both homepage and autocomplete dropdown Google Search / I'm Feeling Lucky buttons must be dark glass.
         self.assertRegex(css, r"\.eemHY,\s*\.T14B5e\)\s+input:is\(\.gNO89b")
         # AI Mode composer glassy OLED surface & compact + ghost icon + comparison table card + citation stacks + ogs alignment.
-        self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*rgb\(10 10 10 / 0\.88\)\s*!important;")
+        self.assertRegex(css, r"\.G8GJkb\s*\{[^}]*background-color:\s*rgb\(7 7 7 / 0\.88\)\s*!important;")
         self.assertIn("button.uMMzHc:not(.vpw7Fc, .u7hiGb)", css)
         self.assertIn('button.uMMzHc[aria-label*="Add files"]', css)
         # + glyph wrapper (.wilSz, 36px) and .A918Hf (34.5px) pinned to 32px so +, mic and Send share one centre line.
@@ -370,19 +370,31 @@ class StaticUiRegressionTests(unittest.TestCase):
             r'body\[data-dt="1"\] \.u987h\.cp7uzb\s*\{[^}]*rgb\(255 255 255 / 0\.055\)',
         )
 
+    def test_instagram_popups_beat_inline_tokens_and_leave_likes_alone(self):
+        ig = (STYLES_DIR / "instagram-oled.user.css").read_text()
+        # Instagram writes its blue-grey tokens in the pop-up wrapper's style attribute; only !important beats those.
+        block = re.search(r'\[style\*="--fds-black:"\]:not\(\.__fb-light-mode\) \{([^}]*)\}', ig).group(1)
+        tokens = [line for line in block.split(";") if "--" in line]
+        self.assertGreater(len(tokens), 40)
+        self.assertTrue(all("!important" in line for line in tokens))
+        # The heart, the photo and the comments keep Instagram's own motion.
+        motion = ig[ig.index("motion:start"):ig.index("motion:end")]
+        for still in (".x1jplu5e", "._aagu", ".xggy1nq.x11njtxf.x1qjc9v5"):
+            self.assertIn(still, motion)
+
     def test_obsidian_unified_inputs_and_dark_highlights(self) -> None:
         ig = read_style("instagram-oled.user.css")
         self.assertIn('input[aria-label="Search input"]', ig)
         self.assertIn('input[placeholder*="comment" i]', ig)
         self.assertIn('[role="textbox"][contenteditable="true"]', ig)
-        self.assertIn("--comment-background: #161616;", ig)
+        self.assertIn("--comment-background: #101010 !important;", ig)
 
         cal = read_style("calendar-oled.user.css")
         self.assertIn("body.DO879e.CcsDpe .Fgl6fe-fmcmS-yrriRe", cal)
         self.assertIn(".J09ahd.TanRXd:has(.Fgl6fe-fmcmS-yrriRe)", cal)
         self.assertIn(".Fgl6fe-fmcmS-BdhkG-ksKsZd", cal)
         self.assertIn('iframe[src*="ogs.google.com"]:is([src*="/widget/app"], [src*="/widget/account"])', cal)
-        chips = re.search(r"\.GTG3wb[^{}]*\[data-eventchip\]:not\(\.vEJ0bc\)[^{}]*\{[^}]*background-color:\s*#141414\s*!important;", cal)
+        chips = re.search(r"\.GTG3wb[^{}]*\[data-eventchip\]:not\(\.vEJ0bc\)[^{}]*\{[^}]*background-color:\s*#0e0e0e\s*!important;", cal)
         self.assertIsNotNone(chips)
 
         gmail = read_style("gmail-oled.user.css")
@@ -405,13 +417,13 @@ class StaticUiRegressionTests(unittest.TestCase):
         self.assertIn("body.dark-theme .chat-panel-bottom-fade", nb)
         self.assertRegex(
             nb,
-            r"body\.dark-theme \.input-group\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#121212\s*!important;",
+            r"body\.dark-theme \.input-group\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#0d0d0d\s*!important;",
         )
 
         gem = read_style("gemini-oled.user.css")
         self.assertRegex(
             gem,
-            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#0a0a0a\s*!important;",
+            r"body\.dark-theme input-area-v2\s*\{[^}]*border-radius:\s*12px\s*!important;[^}]*background-color:\s*#070707\s*!important;",
         )
 
         gpt = read_style("chatgpt-oled.user.css")

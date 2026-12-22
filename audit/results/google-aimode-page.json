@@ -1,10 +1,88 @@
 {
  "spec": "google-aimode-page",
- "surface": "Google AI Mode page (header, collapsed rail, loading glow)",
+ "surface": "Google AI Mode page (header, collapsed rail, loading glow, centring)",
  "style": "google",
- "version": "1.0.20",
+ "version": "1.0.21",
  "ran": "2026-12-22",
  "viewports": {
+  "1800x1100": [
+   {
+    "detail": {},
+    "name": "header is #000",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 62,
+     "worst": 0
+    },
+    "name": "no tinted surface in the header",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 16,
+     "worst": 0
+    },
+    "name": "loading glow is neutral (no blue/red/yellow/green sweep)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cx",
+     "values": [
+      31.99
+     ]
+    },
+    "name": "rail icons share one column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cy",
+     "values": [
+      50,
+      49.98
+     ]
+    },
+    "name": "rail button and tabs share one centre line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      47.99
+     ],
+     "want": 48
+    },
+    "name": "tabs 48px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "box": 899.9925842285156,
+     "text": 899.9852600097656
+    },
+    "name": "answer and box share one centre",
+    "pass": true
+   },
+   {
+    "detail": {
+     "middle": 900,
+     "text": 899.9852600097656
+    },
+    "name": "answer sits in the middle of the page",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "tabs start on the answer's left edge",
+    "pass": true
+   }
+  ],
   "1440x900": [
    {
     "detail": {},
@@ -59,6 +137,105 @@
      "want": 48
     },
     "name": "tabs 48px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "box": 719.9926147460938,
+     "text": 719.9852905273438
+    },
+    "name": "answer and box share one centre",
+    "pass": true
+   },
+   {
+    "detail": {
+     "middle": 720,
+     "text": 719.9852905273438
+    },
+    "name": "answer sits in the middle of the page",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "tabs start on the answer's left edge",
+    "pass": true
+   }
+  ],
+  "1280x800": [
+   {
+    "detail": {},
+    "name": "header is #000",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 62,
+     "worst": 0
+    },
+    "name": "no tinted surface in the header",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 16,
+     "worst": 0
+    },
+    "name": "loading glow is neutral (no blue/red/yellow/green sweep)",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cx",
+     "values": [
+      31.99
+     ]
+    },
+    "name": "rail icons share one column",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cy",
+     "values": [
+      50,
+      49.98
+     ]
+    },
+    "name": "rail button and tabs share one centre line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      47.99
+     ],
+     "want": 48
+    },
+    "name": "tabs 48px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "box": 640.3051147460938,
+     "text": 640.2977905273438
+    },
+    "name": "answer and box share one centre",
+    "pass": true
+   },
+   {
+    "detail": {
+     "middle": 640.5,
+     "text": 640.2977905273438
+    },
+    "name": "answer sits in the middle of the page",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "tabs start on the answer's left edge",
     "pass": true
    }
   ],
@@ -116,6 +293,27 @@
      "want": 48
     },
     "name": "tabs 48px tall",
+    "pass": true
+   },
+   {
+    "detail": {
+     "box": 494.99263763427734,
+     "text": 494.9853057861328
+    },
+    "name": "answer and box share one centre",
+    "pass": true
+   },
+   {
+    "detail": {
+     "middle": 495,
+     "text": 494.9853057861328
+    },
+    "name": "answer sits in the middle of the page",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "tabs start on the answer's left edge",
     "pass": true
    }
   ]

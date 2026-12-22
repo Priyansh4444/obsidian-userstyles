@@ -2,7 +2,7 @@
  "spec": "gemini-upload-menu",
  "surface": "Gemini upload and tools menu",
  "style": "gemini",
- "version": "1.3.23",
+ "version": "1.3.24",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [

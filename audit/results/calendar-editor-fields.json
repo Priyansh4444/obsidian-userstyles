@@ -2,7 +2,7 @@
  "spec": "calendar-editor-fields",
  "surface": "Calendar event editor fields",
  "style": "calendar",
- "version": "1.0.15",
+ "version": "1.0.16",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [

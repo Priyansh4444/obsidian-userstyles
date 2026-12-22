@@ -2,21 +2,21 @@
  "spec": "gemini-agent",
  "surface": "Gemini Agent page (replies, composer, activity panel)",
  "style": "gemini",
- "version": "1.3.23",
+ "version": "1.3.24",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [
    {
     "detail": {
      "min": 1,
-     "n": 13
+     "n": 12
     },
     "name": "replies shown",
     "pass": true
    },
    {
     "detail": {
-     "brightest": 12,
+     "brightest": 8,
      "limit": 12
     },
     "name": "replies near-black",
@@ -33,7 +33,7 @@
    },
    {
     "detail": {
-     "bubbles": 2
+     "bubbles": 6
     },
     "name": "blue prompts have a continuous 1px inset rim",
     "pass": true
@@ -57,7 +57,7 @@
    },
    {
     "detail": {
-     "brightest": 10,
+     "brightest": 7,
      "limit": 10
     },
     "name": "composer near-black",

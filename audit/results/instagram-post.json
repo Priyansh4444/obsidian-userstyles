@@ -1,0 +1,78 @@
+{
+ "spec": "instagram-post",
+ "surface": "Instagram opened post (dialog colours, like button, double-tap areas)",
+ "style": "instagram",
+ "version": "1.1.18",
+ "ran": "2026-12-22",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 1,
+     "n": 3
+    },
+    "name": "comments panel open",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 0,
+     "n": 749,
+     "worst": 0
+    },
+    "name": "no blue-grey surface in the post",
+    "pass": true
+   },
+   {
+    "detail": {
+     "fill": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "name": "comments panel is near black",
+    "pass": true
+   },
+   {
+    "detail": {
+     "wrapper": [
+      "10, 10, 10",
+      "10, 10, 10"
+     ]
+    },
+    "name": "pop-up wrappers use our colours",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "no frame around the whole page",
+    "pass": true
+   },
+   {
+    "detail": {
+     "transition": "transform"
+    },
+    "name": "the like button keeps Instagram's own easing",
+    "pass": true
+   },
+   {
+    "detail": {
+     "taps": 16
+    },
+    "name": "the photo and comments don't shrink on a double tap",
+    "pass": true
+   },
+   {
+    "detail": {
+     "box": 726.5477905273438,
+     "icon": 726.5477905273438
+    },
+    "name": "comment box starts under the icons",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

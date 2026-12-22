@@ -108,7 +108,8 @@ const injectFrame = async () => { for (let i = 0; i < 25; i++) { try { await pag
 // Popup dismissal can reset emulation. Browser zoom also scales the requested size.
 const VIEWPORT = %s;
 const readSize = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio }));
-const matchesSize = s => s.width === VIEWPORT.width && s.height === VIEWPORT.height;
+// At a fractional zoom some sizes only exist one pixel off (zoom 0.8 on a 1.33x display: 1281, never 1280).
+const matchesSize = s => Math.abs(s.width - VIEWPORT.width) <= 1 && Math.abs(s.height - VIEWPORT.height) <= 1;
 const wrongSize = s => [{ name: "CSS viewport", pass: false, detail: s }];
 async function ensureViewport() {
   if (!VIEWPORT) return;

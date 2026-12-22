@@ -2,7 +2,7 @@
  "spec": "gemini-model-menu",
  "surface": "Gemini model picker corners",
  "style": "gemini",
- "version": "1.3.23",
+ "version": "1.3.24",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [

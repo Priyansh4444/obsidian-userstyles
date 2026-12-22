@@ -1,8 +1,8 @@
 /* audit-spec
-surface: Google AI Mode page (header, collapsed rail, loading glow)
+surface: Google AI Mode page (header, collapsed rail, loading glow, centring)
 style: google
 url: https://www.google.com/search?udm=50&q=what+is+an+oled+display
-viewports: 1440x900 990x700
+viewports: 1800x1100 1440x900 1280x800 990x700
 */
 async function setup() {
   await wait(6000);
@@ -24,4 +24,12 @@ function checks(P) {
   P.align("rail icons share one column", [open, newThread], "cx");
   P.align("rail button and tabs share one centre line", [open, tabs], "cy");
   P.equals("tabs 48px tall", tabs, "h", 48);
+  // The page's own middle; with source cards on a narrower window the column gives way so the cards fit.
+  const mid = sel => { const e = P.all(sel).find(e => e.offsetWidth > 100), r = e && e.getBoundingClientRect(); return r && (r.left + r.right) / 2; };
+  const width = document.documentElement.clientWidth, cards = P.all(".WzWwpc .hJYS7c > li").some(e => e.offsetWidth);
+  const text = mid(".ilZyRc"), box = mid(".esoFne");
+  P.check("answer and box share one centre", Math.abs(text - box) <= 1, { text, box });
+  if (!cards || width >= 1540 || width < 1204) P.check("answer sits in the middle of the page", Math.abs(text - width / 2) <= 1, { text, middle: width / 2 });
+  const tab = P.all(".DZ13He a, .DZ13He [aria-current]").find(e => /AI Mode/.test(e.textContent) && e.offsetWidth > 20);
+  P.check("tabs start on the answer's left edge", Math.abs(tab.getBoundingClientRect().left + 12 - P.all(".ilZyRc")[0].getBoundingClientRect().left) <= 1.5, {});
 }

@@ -2,7 +2,7 @@
  "spec": "youtube-search",
  "surface": "YouTube search field + suggestions",
  "style": "youtube",
- "version": "1.1.28",
+ "version": "1.1.29",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [
@@ -114,7 +114,7 @@
     "detail": {
      "minDelta": 120,
      "values": [
-      220
+      224
      ]
     },
     "name": "action icons legible",
@@ -238,7 +238,7 @@
     "detail": {
      "minDelta": 120,
      "values": [
-      220
+      224
      ]
     },
     "name": "action icons legible",
@@ -362,7 +362,7 @@
     "detail": {
      "minDelta": 120,
      "values": [
-      220
+      224
      ]
     },
     "name": "action icons legible",
