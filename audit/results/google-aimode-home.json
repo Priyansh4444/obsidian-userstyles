@@ -1,0 +1,50 @@
+{
+ "spec": "google-aimode-home",
+ "surface": "Google AI Mode start page (centring)",
+ "style": "google",
+ "version": "1.0.21",
+ "ran": "2026-12-22",
+ "viewports": {
+  "1800x1100": [
+   {
+    "detail": {
+     "left": 524.9921875,
+     "right": 525.0078735351562
+    },
+    "name": "box sits in the middle of the page",
+    "pass": true
+   }
+  ],
+  "1440x900": [
+   {
+    "detail": {
+     "left": 344.9921569824219,
+     "right": 345.0079040527344
+    },
+    "name": "box sits in the middle of the page",
+    "pass": true
+   }
+  ],
+  "1280x800": [
+   {
+    "detail": {
+     "left": 265.3046875,
+     "right": 265.69537353515625
+    },
+    "name": "box sits in the middle of the page",
+    "pass": true
+   }
+  ],
+  "990x700": [
+   {
+    "detail": {
+     "left": 119.99217987060547,
+     "right": 120.00788116455078
+    },
+    "name": "box sits in the middle of the page",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

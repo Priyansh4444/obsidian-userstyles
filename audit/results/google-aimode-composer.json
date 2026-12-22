@@ -2,7 +2,7 @@
  "spec": "google-aimode-composer",
  "surface": "Google AI Mode composer (+, mic, Send)",
  "style": "google",
- "version": "1.0.20",
+ "version": "1.0.21",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [

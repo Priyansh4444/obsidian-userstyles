@@ -2,7 +2,7 @@
  "spec": "notebook-home",
  "surface": "Gemini Notebook home (featured covers)",
  "style": "gemini-notebook",
- "version": "1.1.11",
+ "version": "1.1.12",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [

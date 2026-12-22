@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         Instagram Obsidian
 @namespace    github.com/Priyansh4444/oled-userstyles
-@version      1.1.17
+@version      1.1.18
 @description  Pure black Instagram with neutral panels and T3 Code-style glass touches.
 @preprocessor default
 @var          select obsidian-glass "Glass" {"OLED black, original*": "0", "T3 Code liquid glass, refracting (Chromium)": "2", "Clear glass": "1", "Ultra clear (experimental)": "1.35"}
@@ -25,7 +25,7 @@
       [role="button"]:has(> svg, > div:only-child > svg:only-child, > div:only-child > div:only-child > svg, > div:only-child > span:only-child > svg),
       a[role="link"]:is([href="/"], [href="/reels/"], [href="/direct/inbox/"], [href="/explore/"], [href="#"]) > div,
       button._afxw
-    ):not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"]) {
+    ):not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"], .x1jplu5e, .x51sbo7, .xgwqcfx, .xk4oym4, .xpzwpp9, .xvruv2t, .x19kf12q, .xd3so5o, .x11s1u7o, ._aagu, .xggy1nq.x11njtxf.x1qjc9v5) {
       --obs-press: 0.97;
       --obs-keep: initial;
       transition: scale 220ms cubic-bezier(0.23, 1, 0.32, 1),
@@ -59,7 +59,7 @@
     }
 
     /* Rows and cards: their highlight follows the pointer without a fade. */
-    :where([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"], [role="button"]:has([title])):not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"]) {
+    :where([role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"], [role="button"]:has([title])):not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"], .x1jplu5e, .x51sbo7, .xgwqcfx, .xk4oym4, .xpzwpp9, .xvruv2t, .x19kf12q, .xd3so5o, .x11s1u7o, ._aagu, .xggy1nq.x11njtxf.x1qjc9v5) {
       --obs-press: 0.985;
       transition: scale 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease, var(--obs-keep, --obs-none 0s) !important;
     }
@@ -68,7 +68,7 @@
       [role="button"]:has(> svg, > div:only-child > svg:only-child, > div:only-child > div:only-child > svg, > div:only-child > span:only-child > svg),
       a[role="link"]:is([href="/"], [href="/reels/"], [href="/direct/inbox/"], [href="/explore/"], [href="#"]) > div,
       button._afxw
-    ):not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"]) {
+    ):not(:disabled, [disabled], [aria-disabled="true"], [contenteditable], [role="textbox"], .x1jplu5e, .x51sbo7, .xgwqcfx, .xk4oym4, .xpzwpp9, .xvruv2t, .x19kf12q, .xd3so5o, .x11s1u7o, ._aagu, .xggy1nq.x11njtxf.x1qjc9v5) {
       --obs-press: 0.94;
     }
   }
@@ -80,7 +80,7 @@
   :root {
     --obs-g: var(--obsidian-glass, 0);
     --obs-lens: min(1, var(--obs-g));
-    --obs-ink: calc(10 * (1 - var(--obs-lens)));
+    --obs-ink: calc(7 * (1 - var(--obs-lens)));
     --obs-float-tint: rgb(var(--obs-ink) var(--obs-ink) var(--obs-ink) / max(0.14, calc(0.96 - 0.66 * var(--obs-g))));
     --obs-list-tint: rgb(var(--obs-ink) var(--obs-ink) var(--obs-ink) / max(0.36, calc(0.94 - 0.44 * var(--obs-g))));
     --obs-float-filter: blur(clamp(4px, calc(28px - 19px * var(--obs-g)), 28px)) saturate(min(calc(0.6 + 1.2 * var(--obs-g)), calc(1.4 + 0.4 * var(--obs-g)))) brightness(calc(1 + 0.04 * var(--obs-g)));
@@ -102,7 +102,8 @@
   }
   /* lens:end */
 
-  /* Specificity (0,3,1) beats Instagram's .x19zaf39.x19zaf39:root / .x1fi1vna.x1fi1vna:root (0,3,0) tokens. */
+  /* Every pop-up (post, menu, tooltip) sits in a wrapper that carries Instagram's blue-grey tokens in its inline style,
+     and only !important beats those. Specificity (0,3,1) beats Instagram's .x19zaf39.x19zaf39:root / .x1fi1vna.x1fi1vna:root (0,3,0) tokens. */
   html.__fb-dark-mode.__fb-dark-mode:root,
   html.__fb-dark-mode.__fb-dark-mode,
   html.__fb-dark-mode.__fb-dark-mode .__fb-dark-mode:not(.__fb-light-mode),
@@ -110,77 +111,78 @@
   html.__fb-dark-mode.__fb-dark-mode .x9wf97o:not(.__fb-light-mode),
   html.__fb-dark-mode.__fb-dark-mode .x1uwsscb:not(.__fb-light-mode),
   html.__fb-dark-mode.__fb-dark-mode ._aa4c:not(.__fb-light-mode),
-  html.__fb-dark-mode.__fb-dark-mode ._aa4d:not(.__fb-light-mode) {
-    --ig-primary-background: 0, 0, 0;
-    --ig-stroke-prism: 0, 0, 0;
-    --ig-secondary-background: 14, 14, 14;
-    --ig-elevated-background: 14, 14, 14;
-    --ig-secondary-elevated-background: 18, 18, 18;
-    --ig-bubble-background: 30, 30, 30;
-    --ig-banner-background: 14, 14, 14;
-    --ig-highlight-background: 12, 12, 12;
-    --ig-dropdown-background: 14, 14, 14;
-    --ig-menu-background-color: 14, 14, 14;
-    --ig-separator: 30, 30, 30;
-    --ig-elevated-separator: 36, 36, 36;
-    --ig-incoming-message-bubble: 20, 20, 20;
-    --ig-input-disabled-background-color: 14, 14, 14;
-    --ig-colors-button-secondary-background: 18, 18, 18;
-    --ig-colors-button-secondary-background--hover: 26, 26, 26;
-    --ig-colors-button-secondary-background--pressed: 26, 26, 26;
-    --ig-colors-button-secondary-elevated-background: 22, 22, 22;
-    --ig-background-blur: 16, 16, 16, 1;
-    --ig-background-always-dark-blur: rgb(16 16 16 / 0.82);
-    --ig-toast-prism-background-color: rgba(16, 16, 16, .95);
-    --ig-toggle-background-off-prism: 40, 40, 40;
+  html.__fb-dark-mode.__fb-dark-mode ._aa4d:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [style*="--fds-black:"]:not(.__fb-light-mode) {
+    --ig-primary-background: 0, 0, 0 !important;
+    --ig-stroke-prism: 0, 0, 0 !important;
+    --ig-secondary-background: 10, 10, 10 !important;
+    --ig-elevated-background: 10, 10, 10 !important;
+    --ig-secondary-elevated-background: 13, 13, 13 !important;
+    --ig-bubble-background: 30, 30, 30 !important;
+    --ig-banner-background: 10, 10, 10 !important;
+    --ig-highlight-background: 8, 8, 8 !important;
+    --ig-dropdown-background: 10, 10, 10 !important;
+    --ig-menu-background-color: 10, 10, 10 !important;
+    --ig-separator: 30, 30, 30 !important;
+    --ig-elevated-separator: 36, 36, 36 !important;
+    --ig-incoming-message-bubble: 20, 20, 20 !important;
+    --ig-input-disabled-background-color: 10, 10, 10 !important;
+    --ig-colors-button-secondary-background: 18, 18, 18 !important;
+    --ig-colors-button-secondary-background--hover: 26, 26, 26 !important;
+    --ig-colors-button-secondary-background--pressed: 26, 26, 26 !important;
+    --ig-colors-button-secondary-elevated-background: 22, 22, 22 !important;
+    --ig-background-blur: 11, 11, 11, 1 !important;
+    --ig-background-always-dark-blur: rgb(11 11 11 / 0.82) !important;
+    --ig-toast-prism-background-color: rgba(11, 11, 11, .95) !important;
+    --ig-toggle-background-off-prism: 40, 40, 40 !important;
 
     /* Meta Prism & BSLDS bluish-slate dark tokens (#0c1014, #191c1f, #25292e, #2b3036, #323435). */
-    --background-primary: #000000;
-    --background-elevated: #0a0a0a;
-    --background-raised: #101010;
-    --background-secondary: #101010;
-    --background-secondary-strong: #181818;
-    --background-secondary-stronger: #222222;
-    --background-inverse-weakest: #161616;
-    --background-blur: rgb(16 16 16 / 0.72);
-    --background-blur-fallback: rgb(8 8 8 / 0.94);
-    --background-blur-hover: rgb(26 26 26 / 0.8);
-    --background-blur-hover-fallback: rgb(26 26 26 / 0.94);
-    --background-blur-menu: rgb(16 16 16 / 0.85);
-    --background-blur-strong: rgb(12 12 12 / 0.88);
-    --background-blur-strong-fallback: rgb(12 12 12 / 0.95);
-    --fixed-always-dark-blur: rgb(16 16 16 / 0.78);
-    --fixed-always-dark-blur-fallback: rgb(12 12 12 / 0.95);
-    --overlay-primary: rgb(0 0 0 / 0.75);
-    --overlay-secondary: rgb(0 0 0 / 0.55);
-    --bslds-gray-0300: #141414;
-    --bslds-gray-0400: #1a1a1a;
-    --base-colors-legacy-grayscale-gray-08: #1a1a1a;
-    --border-secondary: #222222;
-    --border-primary-weaker: #444444;
-    --toast-background-web: #101010;
-    --tooltip-background: rgb(16 16 16 / 0.92);
-    --callout-background: #121212;
-    --button-filled-secondary-background: #181818;
-    --igds-dialog-border-radius: 16px;
-    --igds-menu-border-radius: 14px;
+    --background-primary: #000000 !important;
+    --background-elevated: #070707 !important;
+    --background-raised: #0b0b0b !important;
+    --background-secondary: #0b0b0b !important;
+    --background-secondary-strong: #121212 !important;
+    --background-secondary-stronger: #222222 !important;
+    --background-inverse-weakest: #161616 !important;
+    --background-blur: rgb(11 11 11 / 0.72) !important;
+    --background-blur-fallback: rgb(6 6 6 / 0.94) !important;
+    --background-blur-hover: rgb(21 21 21 / 0.8) !important;
+    --background-blur-hover-fallback: rgb(21 21 21 / 0.94) !important;
+    --background-blur-menu: rgb(11 11 11 / 0.85) !important;
+    --background-blur-strong: rgb(8 8 8 / 0.88) !important;
+    --background-blur-strong-fallback: rgb(8 8 8 / 0.95) !important;
+    --fixed-always-dark-blur: rgb(11 11 11 / 0.78) !important;
+    --fixed-always-dark-blur-fallback: rgb(8 8 8 / 0.95) !important;
+    --overlay-primary: rgb(0 0 0 / 0.75) !important;
+    --overlay-secondary: rgb(0 0 0 / 0.55) !important;
+    --bslds-gray-0300: #0e0e0e !important;
+    --bslds-gray-0400: #151515 !important;
+    --base-colors-legacy-grayscale-gray-08: #151515 !important;
+    --border-secondary: #222222 !important;
+    --border-primary-weaker: #444444 !important;
+    --toast-background-web: #0b0b0b !important;
+    --tooltip-background: rgb(11 11 11 / 0.92) !important;
+    --callout-background: #0d0d0d !important;
+    --button-filled-secondary-background: #181818 !important;
+    --igds-dialog-border-radius: 16px !important;
+    --igds-menu-border-radius: 14px !important;
 
-    --web-wash: #000;
-    --wash: #161616;
-    --surface-background: #101010;
-    --card-background: #101010;
-    --card-background-flat: #161616;
-    --popover-background: #161616;
-    --popover-card-background: #101010;
-    --messenger-card-background: #101010;
-    --input-background: #101010;
-    --input-background-hover: #101010;
-    --nav-bar-background: #000;
-    --comment-background: #161616;
-    --chat-incoming-message-bubble-background-color: #181818;
-    --toast-background: #101010;
-    --overlay-alpha-80: rgba(0, 0, 0, .7);
-    --always-dark-overlay: rgba(16, 16, 16, .8);
+    --web-wash: #000 !important;
+    --wash: #101010 !important;
+    --surface-background: #0b0b0b !important;
+    --card-background: #0b0b0b !important;
+    --card-background-flat: #101010 !important;
+    --popover-background: #101010 !important;
+    --popover-card-background: #0b0b0b !important;
+    --messenger-card-background: #0b0b0b !important;
+    --input-background: #0b0b0b !important;
+    --input-background-hover: #0b0b0b !important;
+    --nav-bar-background: #000 !important;
+    --comment-background: #101010 !important;
+    --chat-incoming-message-bubble-background-color: #121212 !important;
+    --toast-background: #0b0b0b !important;
+    --overlay-alpha-80: rgba(0, 0, 0, .82) !important;
+    --always-dark-overlay: rgba(11, 11, 11, .8) !important;
   }
 
   :root.__fb-dark-mode body {
@@ -206,14 +208,16 @@
   }
 
   /* Post and reel dialogs: a neutral near-black panel instead of blue-grey. */
-  .__fb-dark-mode [role="dialog"],
-  .__fb-dark-mode [role="dialog"] .__fb-dark-mode:not(.__fb-light-mode),
-  .__fb-dark-mode [role="dialog"] .x9wf97o:not(.__fb-light-mode),
-  .__fb-dark-mode [role="dialog"] .x1uwsscb:not(.__fb-light-mode),
-  .__fb-dark-mode [role="dialog"] ._aa4c:not(.__fb-light-mode),
-  .__fb-dark-mode [role="dialog"] ._aa4d:not(.__fb-light-mode),
-  .__fb-dark-mode [role="dialog"] .x1fi1vna:not(.__fb-light-mode) {
-    --ig-primary-background: 10, 10, 10;
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"],
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] [style*="--fds-black:"]:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] .__fb-dark-mode:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] .x9wf97o:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] .x1uwsscb:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] ._aa4c:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] ._aa4d:not(.__fb-light-mode),
+  html.__fb-dark-mode.__fb-dark-mode [role="dialog"] .x1fi1vna:not(.__fb-light-mode) {
+    --ig-primary-background: 5, 5, 5 !important;
+    --ig-elevated-background: 5, 5, 5 !important;
   }
 
   :root.__fb-dark-mode,
@@ -222,46 +226,118 @@
   .__fb-dark-mode ._aa4c:not(.__fb-light-mode),
   .__fb-dark-mode ._aa4d:not(.__fb-light-mode),
   .__fb-dark-mode .x1fi1vna:not(.__fb-light-mode) {
-    --web-always-black: 0, 0, 0;
-    --overlay-alpha-80: rgba(0, 0, 0, .78);
+    --web-always-black: 0, 0, 0 !important;
   }
 
-  /* Hard-coded #212328 surfaces (post dialog side panel, header, and fixed dark overlays). */
+  /* Hard-coded blue-grey surfaces (post side panel, header, chips and fixed overlays). */
   .__fb-dark-mode .x1b5io7h, .__fb-dark-mode ._at8n {
     background-color: rgb(var(--ig-elevated-background)) !important;
   }
 
-  .__fb-dark-mode .x3fzhgg {
-    background-color: rgb(16 16 16 / 0.65) !important;
+  .__fb-dark-mode .x1l3j42d,
+  .__fb-dark-mode .xkmk92b {
+    background-color: #000 !important;
   }
 
-  .__fb-dark-mode .xiey6ah {
-    background-color: rgb(12 12 12 / 0.95) !important;
+  .__fb-dark-mode .x1p0y1ox {
+    background-color: #0a0a0a !important;
   }
 
-  /* Post dialog: a hairline glass rim so its edge reads against the backdrop. */
-  .__fb-dark-mode [role="dialog"] [role="presentation"]:has([role="presentation"]) {
-    border-radius: 16px;
+  .__fb-dark-mode .x3fzhgg,
+  .__fb-dark-mode .x9gvhnt,
+  .__fb-dark-mode .xen3vte,
+  .__fb-dark-mode .xx7lb7 {
+    background-color: rgb(6 6 6 / 0.62) !important;
+  }
+
+  .__fb-dark-mode .xiey6ah,
+  .__fb-dark-mode .x1m6ubzp,
+  .__fb-dark-mode .x1p9sodx,
+  .__fb-dark-mode .xiuqj03 {
+    background-color: rgb(6 6 6 / 0.90) !important;
+  }
+
+  /* Opened post: the photo and its comments each take a lit hairline, so the pair reads as one glass card. */
+  .__fb-dark-mode [role="dialog"] article ._aatk {
     outline: 1px solid rgb(255 255 255 / 0.08);
     outline-offset: -1px;
   }
 
-  .__fb-dark-mode [role="dialog"] [role="presentation"] [role="presentation"] {
-    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.06), var(--obs-lens-rim);
+  .__fb-dark-mode [role="dialog"] article[role="presentation"] [role="presentation"] {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.028) 3px, rgb(255 255 255 / 0.010) 20px, transparent 64px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset -1px 0 0 rgb(255 255 255 / 0.09), inset 0 -1px 0 rgb(255 255 255 / 0.05);
+  }
+
+  .__fb-dark-mode [role="dialog"] article[role="presentation"] [role="presentation"] .x1b5io7h,
+  .__fb-dark-mode [role="dialog"] article[role="presentation"] [role="presentation"] ._at8n {
+    background-color: transparent !important;
+  }
+
+  /* The comment box starts on the same line as the icons above it. */
+  .__fb-dark-mode [role="dialog"] article section form:has(> div > textarea[aria-label*="comment" i]) {
+    margin-inline-start: 16px !important;
+  }
+
+  /* Arrows: dark glass with a light chevron, instead of a white disc that outshines the photo. */
+  .__fb-dark-mode ._aaqh {
+    background-color: rgb(8 8 8 / 0.80) !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 55%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.12) !important;
+  }
+
+  .__fb-dark-mode ._aaqh svg {
+    color: #f5f5f5 !important;
+  }
+
+  /* The small arrows are pictures with a see-through chevron, so they are redrawn: same glass, both directions. */
+  .__fb-dark-mode button._afxv > ._9zs1,
+  .__fb-dark-mode button._afxw > ._9zs2 {
+    --obs-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.5 9l5 5-5 5'/%3E%3C/svg%3E");
+    width: 28px !important;
+    height: 28px !important;
+    margin: 8px !important;
+    border-radius: 50%;
+    background: var(--obs-chevron) center / 28px no-repeat, linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 55%), rgb(8 8 8 / 0.80) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.30), inset 0 0 0 1px rgb(255 255 255 / 0.22);
+  }
+
+  .__fb-dark-mode button._afxv > ._9zs1 {
+    --obs-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 9l-5 5 5 5'/%3E%3C/svg%3E");
+  }
+
+  /* Story highlights sit on the page, not in a floating menu; their rings are grey, not slate. The arrows line up with
+     the circles instead of with the circles and names together. */
+  .__fb-dark-mode [role="menu"]:has(a[href^="/stories/highlights/"]) button > ._9zs1,
+  .__fb-dark-mode [role="menu"]:has(a[href^="/stories/highlights/"]) button > ._9zs2 {
+    translate: 0 -16px;
+  }
+
+  .__fb-dark-mode a[href^="/stories/highlights/"] canvas {
+    filter: grayscale(1);
+  }
+
+  /* Pop-ups: a lit edge, so a near-black panel still stands off the page behind it. */
+  .__fb-dark-mode [role="dialog"] .x7r02ix.x5fp0pe {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.028) 3px, rgb(255 255 255 / 0.010) 20px, transparent 64px);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.085);
+  }
+
+  /* Instagram's text buttons already jump to 98% with no easing; ours eases, so only one of them moves. */
+  .__fb-dark-mode button._aswp:active {
+    transform: none !important;
   }
 
   /* Dropdown menus & listboxes: follow Stylus Glass pick. */
-  .__fb-dark-mode [role="menu"]:not(nav [role="menu"], nav [role="listbox"]),
+  .__fb-dark-mode [role="menu"]:not(nav [role="menu"], nav [role="listbox"], [role="menu"]:has(a[href^="/stories/"])),
   .__fb-dark-mode [role="listbox"]:not(nav [role="menu"], nav [role="listbox"]) {
     background-color: var(--obs-list-tint) !important;
-    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent 120px) !important;
+    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.028) 3px, rgb(255 255 255 / 0.010) 20px, transparent 64px) !important;
     -webkit-backdrop-filter: var(--obs-list-filter);
     backdrop-filter: var(--obs-list-filter);
     border-radius: 14px !important;
     box-shadow:
-      inset 1px 1px 0 rgb(255 255 255 / 0.14),
-      inset -1px -1px 0 rgb(255 255 255 / 0.05),
-      inset 0 0 0 0.5px rgb(255 255 255 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      inset 0 0 0 1px rgb(255 255 255 / 0.095),
       var(--obs-lens-rim),
       0 20px 50px -10px rgb(0 0 0 / 0.9) !important;
   }
@@ -314,7 +390,7 @@
 
   /* The menu opens over the page in the same black, so it looked like a tear. Give the open menu an edge. */
   .__fb-dark-mode .x1cy8zhl.x1qughib.x1gvbg2u:not(.xwxc41k):has(> div a[href="/direct/inbox/"]):hover {
-    background-color: #080808 !important;
+    background-color: #060606 !important;
     box-shadow: 1px 0 0 rgb(255 255 255 / 0.11), 16px 0 32px rgb(0 0 0 / 0.60);
   }
 
@@ -327,10 +403,10 @@
   .__fb-dark-mode form:has(> textarea[aria-label*="comment" i]),
   .__fb-dark-mode div:has(> div > div > div > div > [role="textbox"][contenteditable="true"]) {
     border-radius: 12px !important;
-    background-color: #121212 !important;
-    background-image: none !important;
+    background-color: #0d0d0d !important;
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.034) 3px, rgb(255 255 255 / 0.010) min(50%, 18px), transparent min(100%, 40px)) !important;
     border-color: transparent !important;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.06) !important;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.17) !important;
   }
 
   .__fb-dark-mode div:has(> div > div > input[placeholder*="comment" i]):not(._):not(_),
@@ -377,13 +453,13 @@
   }
 
   /* Floating chat resets these tokens inline, independently of the inbox theme. */
-  html.__fb-dark-mode [data-pagelet^="IGDChatTabsRootContent"] > div {
+  html.__fb-dark-mode.__fb-dark-mode.__fb-dark-mode.__fb-dark-mode [data-pagelet^="IGDChatTabsRootContent"] > div {
     --ig-primary-background: 0, 0, 0 !important;
-    --ig-elevated-background: 10, 10, 10 !important;
-    --ig-secondary-background: 18, 18, 18 !important;
-    --ig-highlight-background: 24, 24, 24 !important;
+    --ig-elevated-background: 7, 7, 7 !important;
+    --ig-secondary-background: 13, 13, 13 !important;
+    --ig-highlight-background: 18, 18, 18 !important;
     --ig-separator: 32, 32, 32 !important;
-    --messenger-card-background: #101010 !important;
+    --messenger-card-background: #0b0b0b !important;
     --secondary-text: #ababab !important;
   }
 
@@ -396,12 +472,12 @@
   /* Floating Messages pill: dark glass with a top-lit rim. */
   .__fb-dark-mode div[role="button"]:has(svg[aria-label="Messages"]):not(nav div[role="button"], a div[role="button"]) {
     background-color: var(--obs-float-tint) !important;
-    background-image: var(--obs-hotspot), linear-gradient(175deg, rgb(255 255 255 / 0.055), transparent 65%);
+    background-image: var(--obs-hotspot), linear-gradient(180deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.034) 3px, rgb(255 255 255 / 0.012) min(50%, 24px), transparent min(100%, 64px));
     -webkit-backdrop-filter: var(--obs-float-filter);
     backdrop-filter: var(--obs-float-filter);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.08),
-      inset 0 1px 0 rgb(255 255 255 / 0.10),
+      inset 0 1px 0 rgb(255 255 255 / 0.20),
       var(--obs-lens-rim),
       0 10px 28px -8px rgb(0 0 0 / 0.85) !important;
   }

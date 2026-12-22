@@ -14,6 +14,7 @@ if (!chrome) throw new Error("pass a Chromium path");
 
 const profile = mkdtempSync(path.join(tmpdir(), "obsidian-motion-"));
 const proc = spawn(chrome, ["--headless", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--window-size=1000,700", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+process.on("exit", () => proc.kill()); // also when a check throws
 const port = await new Promise((ok, no) => {
   let log = "";
   proc.stderr.on("data", (d) => { log += d; const m = log.match(/127\.0\.0\.1:(\d+)/); if (m) ok(m[1]); });
@@ -49,6 +50,16 @@ const page = (css) => `<!doctype html><style>
 <div id=menu style="width:300px;max-height:120px;overflow:auto;margin:20px 0"><div id=item role=menuitem style="height:60px">A</div><div role=menuitem style="height:60px">B</div></div>
 <span id=inline role=button>Inline</span>
 <div id=outer role=button><button id=inner>i</button></div>`;
+
+// Instagram's own classes and rules: the heart grows on hover and dips to 95% on press, and the photo is a "button" so
+// a double tap can like it. Our press must not add to the first or shrink the second.
+const instagram = `<!doctype html><style>body { margin: 40px } .x1epzrsm { transition: transform 0.15s ease-out }
+  .x14snt5h:hover { transform: scale(1.05) } .x1jplu5e:active { transform: scale(0.95) }</style>
+<div id=like role=button class="x1epzrsm x14snt5h x1jplu5e" style="width:100px;height:100px"><div><span><svg width=24 height=24></svg></span></div></div>
+<div id=photo role=button class="xggy1nq x11njtxf x1qjc9v5" style="width:400px;height:300px"></div>`;
+const sizes = `(ID) => new Promise((ok) => { const e = document.getElementById(ID), out = [], t0 = performance.now();
+  const step = (now) => { out.push([Math.round(now - t0), +(e.getBoundingClientRect().width / e.offsetWidth).toFixed(4)]); now - t0 < 320 ? requestAnimationFrame(step) : ok(out); };
+  requestAnimationFrame(step); })`;
 
 const sample = `new Promise((ok) => { const e = document.getElementById(ID), out = [], t0 = performance.now();
   const step = (now) => { const s = getComputedStyle(e).scale; out.push([Math.round(now - t0), s === "none" ? 1 : Number(s)]); now - t0 < 320 ? requestAnimationFrame(step) : ok(out); };
@@ -138,6 +149,25 @@ for (const file of globSync(path.join(root, "styles/*.user.css")).sort()) {
     await wait(150);
     check("reduced motion stays still", (await scaleOf("plain")) === "none");
     await mouse("mouseReleased", cx, cy);
+  }
+  if (file.includes("instagram")) {
+    await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+    const { frameTree } = await send("Page.getFrameTree");
+    await send("Page.setDocumentContent", { frameId: frameTree.frame.id, html: `${instagram}<style>${blocks.join("")}</style>` });
+    for (const [name, want, fits] of [
+      ["like", "the heart dips to Instagram's 95%, eased, and no further", (c) => Math.min(...c.map(([, v]) => v)) === 0.95 && c.filter(([, v]) => v > 0.951 && v < 1.049).length >= 3],
+      ["photo", "the photo stays still under a double tap", (c) => c.every(([, v]) => v === 1)],
+    ]) {
+      const b = await box(name);
+      await mouse("mouseMoved", b.x + b.w / 2, b.y + b.h / 2);
+      await wait(250);
+      const down = run(`(${sizes})("${name}")`);
+      await mouse("mousePressed", b.x + b.w / 2, b.y + b.h / 2);
+      const pressed = await down;
+      if (process.env.CURVES) console.log(name, JSON.stringify(pressed));
+      check(want, fits(pressed), pressed.slice(0, 14).join(" "));
+      await mouse("mouseReleased", b.x + b.w / 2, b.y + b.h / 2);
+    }
   }
   const bad = results.filter((c) => !c.pass);
   failed += bad.length;

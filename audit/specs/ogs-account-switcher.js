@@ -12,12 +12,15 @@ async function setup() {
   const open = () => page.evaluate(() => [...document.querySelectorAll('iframe[src="about:blank"]')].some((e) => e.getBoundingClientRect().height > 200));
   const avatar = page.locator('[aria-label^="Google Account:"]').first();
   await avatar.waitFor({ state: "visible", timeout: 30000 });
-  for (let i = 0; i < 5 && !(await open()); i++) { await avatar.click(); await wait(4000); }
+  // A slow first open must not be clicked shut again, so give each click ten seconds.
+  for (let i = 0; i < 3 && !(await open()); i++) { await avatar.click(); for (let t = 0; t < 20 && !(await open()); t++) await wait(500); }
+  await wait(1500);
   await page.mouse.move(150, 400);
   const frame = page.frameLocator('iframe[src="about:blank"] >> visible=true');
   await injectFrame();
   const toggle = frame.locator(".HEN9Lb .agfK1d[aria-expanded]");
-  if (await toggle.getAttribute("aria-expanded") === "false") await toggle.evaluate(button => button.click());
+  // Google wires the toggle up a moment after it is drawn, so click until the list is open.
+  for (let i = 0; i < 5 && await toggle.getAttribute("aria-expanded") === "false"; i++) { await toggle.evaluate(button => button.click()); await wait(3000); }
   await frame.locator(".fHnZse a.Agku8b").first().waitFor({ state: "visible" });
   await page.mouse.move(150, 400);
   await wait(600);

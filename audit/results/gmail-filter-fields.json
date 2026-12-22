@@ -2,7 +2,7 @@
  "spec": "gmail-filter-fields",
  "surface": "Gmail advanced-search form fields",
  "style": "gmail",
- "version": "1.1.25",
+ "version": "1.1.26",
  "ran": "2026-12-22",
  "viewports": {
   "1440x900": [
@@ -18,7 +18,7 @@
     "detail": {
      "metric": "h",
      "values": [
-      39.94
+      39.99
      ],
      "want": 40
     },
@@ -29,7 +29,7 @@
     "detail": {
      "metric": "h",
      "values": [
-      39.94
+      39.99
      ],
      "want": 40
     },
@@ -40,7 +40,7 @@
     "detail": {
      "metric": "h",
      "values": [
-      39.94
+      39.99
      ],
      "want": 40
     },
@@ -50,7 +50,7 @@
    {
     "detail": {
      "values": [
-      7.99
+      8
      ],
      "want": 8
     },
@@ -61,7 +61,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      159.78
+      159.99
      ]
     },
     "name": "every field starts on one column",
@@ -71,7 +71,7 @@
     "detail": {
      "metric": "x",
      "values": [
-      23.96
+      23.99
      ]
     },
     "name": "label column",

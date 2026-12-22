@@ -15,7 +15,7 @@ async function setup() {
     const heights = [box, button, button.previousElementSibling].map(e => e.offsetHeight);
     const placeholder = getComputedStyle(button.previousElementSibling, "::placeholder");
     return {
-      heights, painted: style.backgroundColor === "rgb(18, 18, 18)" && style.boxShadow !== "none",
+      heights, painted: style.backgroundColor === "rgb(13, 13, 13)" && style.boxShadow !== "none",
       singleLabel: placeholder.opacity === "0" && !!button.innerText.trim()
     };
   });
@@ -42,7 +42,7 @@ function checks(P) {
   const clear = '[aria-label="Clear the search box"]';
   P.origin(box);
   const style = getComputedStyle(P.all(box)[0]);
-  P.check("active field stays painted", style.backgroundColor === "rgb(18, 18, 18)" &&
+  P.check("active field stays painted", style.backgroundColor === "rgb(13, 13, 13)" &&
     style.boxShadow !== "none", { radius: parseFloat(style.borderRadius) });
   P.inside("input stays in its wrapper", input, box, 0);
   P.centered("icons centered on query", [clear, box + ' svg[aria-label="Search"]'], box, "y");

@@ -34,7 +34,7 @@ function checks(P) {
   const behind = backgrounds.filter(s => Number(s.zIndex) < 0);
   const above = backgrounds.filter(s => Number(s.zIndex) > 1);
   P.check("draft background stays near black", behind.length && behind.every(s =>
-    s.backgroundColor === "rgb(8, 8, 8)"), { layers: behind.length });
+    s.backgroundColor === "rgb(6, 6, 6)"), { layers: behind.length });
   P.check("draft outline leaves text visible", above.length && above.every(s =>
     s.backgroundColor === "rgba(0, 0, 0, 0)" && s.backgroundImage === "none"), { layers: above.length });
 }

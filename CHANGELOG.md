@@ -6,6 +6,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.29
+- The search box, its buttons and the filter chips share the same sheen.
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
+
 ### 1.1.28
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
   220 ms. Only the innermost control moves, and a click on the very edge still lands.
@@ -78,6 +83,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.21
+- AI Mode is centred: the answer, tabs, prompt and box share the middle of the page, or of the space beside an open
+  sidebar. Google kept 372px free on the right for source cards even when there were none. With cards on a narrower
+  window, the answer still gives way so they fit, and glides there instead of jumping. Audits: `google-aimode-home`, `google-aimode-page`.
+- The main search bar has the same lit glass as the other fields.
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
+
 ### 1.0.20
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
   220 ms. Only the innermost control moves, and a click on the very edge still lands.
@@ -137,6 +150,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.26
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
 
 ### 1.1.25
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
@@ -210,6 +227,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.16
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
+
 ### 1.0.15
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
   220 ms. Only the innermost control moves, and a click on the very edge still lands.
@@ -258,6 +279,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Apps launcher and Account switcher popovers shared with Gmail, on the 4px grid.
 
 ## Gemini Obsidian
+
+### 1.3.24
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
 
 ### 1.3.23
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
@@ -324,6 +349,11 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.17
+- The composer has a lit top lip.
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
+
 ### 1.1.16
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
   220 ms. Only the innermost control moves, and a click on the very edge still lands.
@@ -367,6 +397,10 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Notebook Obsidian
 
+### 1.1.12
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
+
 ### 1.1.11
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
   220 ms. Only the innermost control moves, and a click on the very edge still lands.
@@ -409,6 +443,17 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.18
+- Liking feels like Instagram again: the heart follows its own 95% press and pop. Ours stacked a second dip on it (down
+  to 89%) and shrank the whole photo on a double tap. Audit: `instagram-post`.
+- An opened post is near black. Instagram sets its blue-grey (33, 35, 40) inside each pop-up, which beat our colours.
+- Pop-ups have a lit glass edge, and the stray frame around the whole page is gone.
+- Both carousel arrows are the same dark glass, and the ones on highlights line up with the circles.
+- Profile highlights sit on the page instead of in a menu box that crowded their rings.
+- The comment box lines up with the icons above it.
+- Darker: every grey surface drops a step closer to black, with no tint.
+- Glossier: a brighter, tighter lit top edge on panels, menus, fields and buttons, and black below it. No added blur.
 
 ### 1.1.17
 - Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
