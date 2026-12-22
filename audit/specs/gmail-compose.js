@@ -5,8 +5,16 @@ url: https://mail.google.com/mail/u/1/#inbox?compose=new
 viewports: 1440x900 1024x768
 */
 async function setup() {
+  // Dismissing another extension's popup with Escape can also close Compose. Open it again.
+  const editor = page.locator(".nH.Hd .Am.Al.editable");
+  for (let i = 0; i < 3 && !(await editor.count()); i++) {
+    await page.evaluate(() => { location.hash = "#inbox"; });
+    await wait(800);
+    await page.evaluate(() => { location.hash = "#inbox?compose=new"; });
+    await wait(3000);
+  }
   // Focus the empty editor so Gmail collapses To/Cc into the Recipients label.
-  await page.locator(".nH.Hd .Am.Al.editable").evaluate(editor => editor.focus());
+  await editor.evaluate(e => e.focus());
   await page.locator(".nH.Hd .hl .oL").waitFor({ state: "visible" });
 }
 

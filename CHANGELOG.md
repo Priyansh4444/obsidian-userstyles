@@ -6,6 +6,15 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## YouTube Obsidian
 
+### 1.1.28
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Menus grow out of their button in 160 ms; dialogs fade in. Off with reduced motion.
+- Hovering a video lifts it in neutral grey. YouTube tinted the card and its text brown or plum from the thumbnail.
+- Filter chips fade out under the scroll arrows instead of being cut by a black disc.
+- One thin, soft focus ring that follows each control's shape. The description box has an edge, the search hint is easier
+  to read, and the header's loading discs are dark.
+
 ### 1.1.27
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
@@ -69,6 +78,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Search Obsidian
 
+### 1.0.20
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Menus grow out of their button in 160 ms instead of blinking in. Off with reduced motion.
+- Filter chips, site links and *Show more* are filled glass like the search box instead of hollow outlines.
+  Audit: `google-results`.
+- Share is bare like the icons beside it, focus rings in the tab bar are no longer clipped, and the page scrollbar is dark.
+
 ### 1.0.19
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
@@ -120,6 +137,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Account switcher on the 4px grid (shared with Gmail and Calendar).
 
 ## Gmail Obsidian
+
+### 1.1.25
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Menus grow out of their button in 160 ms instead of blinking in. Off with reduced motion.
+- *Unsubscribe* and *Undo* use a light blue that reads on black; "5 new" tab badges and message header icons are lighter too.
+- Empty checkboxes and stars in the list are bright enough to find.
+- Attachment chips are filled glass, and the emoji button matches Reply and Forward.
 
 ### 1.1.24
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
@@ -185,6 +210,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Google Calendar Obsidian
 
+### 1.0.15
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Icon buttons have one thin focus ring instead of a 3px near-white one.
+- An open event no longer darkens the event beside it. The scrollbar is quieter.
+
 ### 1.0.14
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
@@ -227,6 +258,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 - Google Apps launcher and Account switcher popovers shared with Gmail, on the 4px grid.
 
 ## Gemini Obsidian
+
+### 1.3.23
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Menus grow out of their button in 160 ms instead of blinking in. Off with reduced motion.
+- Every sidebar highlight ends at the same edge. Audit: `gemini-sidebar`.
+- *Edit* and ⋯ on generated images share one height and one glass; *Share* matches them.
+- Pictures no longer show through the message box.
 
 ### 1.3.22
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
@@ -285,6 +324,13 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## ChatGPT Obsidian
 
+### 1.1.16
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Menus grow out of their button in 160 ms instead of blinking in. Off with reduced motion.
+- The collapsed sidebar is black from top to bottom, and its selected icon is a rounded square with an edge.
+- The voice button has the same gap on every side. The locked model pill has one outline instead of two.
+
 ### 1.1.15
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
@@ -321,6 +367,14 @@ Every user-visible change, newest first, per style. Measured invariants for each
 
 ## Gemini Notebook Obsidian
 
+### 1.1.11
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- Featured covers have one smooth shade, so author and title read on any picture. Audit: `notebook-home`.
+- Sources and Studio headers, icons and first cards line up. Audit: `notebook-page`.
+- Suggestions dissolve above the ask box instead of being cut flat, and clear up when you reach the end.
+- Thin focus ring, neutral scrollbar, easier-to-read ask hint.
+
 ### 1.1.10
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.
 
@@ -355,6 +409,12 @@ Every user-visible change, newest first, per style. Measured invariants for each
 Older history: `git log`.
 
 ## Instagram Obsidian
+
+### 1.1.17
+- Every press is now sized to the control: icons to 94%, buttons to 97%, rows and cards to 98.5%. Down in 100 ms, back in
+  220 ms. Only the innermost control moves, and a click on the very edge still lands.
+- The side menu has an edge and a soft shadow when it opens over a page. Black on black, it looked like a tear.
+- Note bubbles in Messages stand out from the background.
 
 ### 1.1.16
 - Buttons shrink to 97% while pressed and ease back on release. Keyboard focus and reduced motion keep them still.

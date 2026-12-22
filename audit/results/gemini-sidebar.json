@@ -1,0 +1,51 @@
+{
+ "spec": "gemini-sidebar",
+ "surface": "Gemini sidebar rows",
+ "style": "gemini",
+ "version": "1.3.23",
+ "ran": "2026-12-22",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 6,
+     "n": 49
+    },
+    "name": "expanded sidebar rows",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "x",
+     "values": [
+      8
+     ]
+    },
+    "name": "highlights share one left edge",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "r",
+     "values": [
+      1160.01
+     ]
+    },
+    "name": "highlights share one right edge",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "h",
+     "values": [
+      31.99
+     ],
+     "want": 32
+    },
+    "name": "row height",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

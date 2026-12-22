@@ -17,5 +17,6 @@ jobs:
         run: |
           python3 scripts/validate_styles.py
           python3 scripts/build_bundle.py --check
+          python3 scripts/apply_motion.py --check
       - name: Run static regression test suite
         run: python3 -m unittest discover -s tests -v

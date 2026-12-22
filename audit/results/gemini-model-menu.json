@@ -2,14 +2,14 @@
  "spec": "gemini-model-menu",
  "surface": "Gemini model picker corners",
  "style": "gemini",
- "version": "1.3.22",
- "ran": "2026-12-20",
+ "version": "1.3.23",
+ "ran": "2026-12-22",
  "viewports": {
   "1440x900": [
    {
     "detail": {
      "min": 2,
-     "n": 4
+     "n": 5
     },
     "name": "model choices shown",
     "pass": true

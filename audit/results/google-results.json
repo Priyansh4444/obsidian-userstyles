@@ -1,0 +1,44 @@
+{
+ "spec": "google-results",
+ "surface": "Google results (filter chips, Show more)",
+ "style": "google",
+ "version": "1.0.20",
+ "ran": "2026-12-22",
+ "viewports": {
+  "1440x900": [
+   {
+    "detail": {
+     "min": 4,
+     "n": 24
+    },
+    "name": "filter chips",
+    "pass": true
+   },
+   {
+    "detail": {
+     "metric": "cy",
+     "values": [
+      165.96
+     ]
+    },
+    "name": "chips share one centre line",
+    "pass": true
+   },
+   {
+    "detail": {
+     "maxSpread": 10,
+     "n": 24,
+     "worst": 0
+    },
+    "name": "chips are neutral glass",
+    "pass": true
+   },
+   {
+    "detail": {},
+    "name": "chips are filled 8px glass",
+    "pass": true
+   }
+  ]
+ },
+ "pass": true
+}

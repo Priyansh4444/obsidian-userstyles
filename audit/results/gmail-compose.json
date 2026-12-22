@@ -2,8 +2,8 @@
  "spec": "gmail-compose",
  "surface": "Gmail Compose (Workspace, empty message)",
  "style": "gmail",
- "version": "1.1.24",
- "ran": "2026-12-20",
+ "version": "1.1.25",
+ "ran": "2026-12-22",
  "viewports": {
   "1440x900": [
    {
